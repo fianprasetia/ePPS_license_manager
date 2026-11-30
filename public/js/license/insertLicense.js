@@ -85,25 +85,25 @@ async function insertLicense() {
   // ==========================================
   // XHR
   // ==========================================
-  // var xhr = new XMLHttpRequest();
-  // var url = mainUrl + "partners/insert";
+  var xhr = new XMLHttpRequest();
+  var url = mainUrl + "license/insert";
 
-  // xhr.onloadstart = function () {
-  //   document.getElementById("load").innerHTML = "<button class='btn btn-hero btn-primary shadow' type='button' disabled>" + "<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>" + loading + "...</button>";
-  // };
+  xhr.onloadstart = function () {
+    document.getElementById("load").innerHTML = "<button class='btn btn-hero btn-primary shadow' type='button' disabled>" + "<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>" + loading + "...</button>";
+  };
 
-  // xhr.onerror = function () {
-  //   Dashmix.helpers("jq-notify", {
-  //     z_index: 2000,
-  //     type: "danger",
-  //     icon: "fa fa-exclamation me-1",
-  //     message: overload,
-  //   });
+  xhr.onerror = function () {
+    Dashmix.helpers("jq-notify", {
+      z_index: 2000,
+      type: "danger",
+      icon: "fa fa-exclamation me-1",
+      message: overload,
+    });
 
-  //   setTimeout(async function () {
-  //     await keluar();
-  //   }, 3000);
-  // };
+    setTimeout(async function () {
+      await keluar();
+    }, 3000);
+  };
 
   // ==========================================
   // DATA JSON
@@ -118,8 +118,6 @@ async function insertLicense() {
     max_license_POST: maxLicense,
     instalationID_POST: instalationIDs,
   });
-  console.log(data);
-  return false;
   xhr.onloadend = function () {
     if (this.readyState == 4 && this.status == 200) {
       var responseLogin = JSON.parse(xhr.response);
@@ -135,7 +133,7 @@ async function insertLicense() {
         });
 
         setTimeout(function () {
-          window.location.href = "/partners";
+          window.location.href = "/license";
         }, 3000);
       } else if (responseLogin["access"] == "failed") {
         message = responseLogin["message"];
@@ -148,7 +146,7 @@ async function insertLicense() {
         });
 
         setTimeout(function () {
-          window.location.href = "/partners";
+          window.location.href = "/license";
         }, 3000);
       }
     }
