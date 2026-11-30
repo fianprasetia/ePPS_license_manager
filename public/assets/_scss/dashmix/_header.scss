@@ -18,7 +18,9 @@
   left: 0;
   background-color: $white;
   opacity: 0;
-  transition: transform .2s ease-in-out, opacity .2s ease-in-out;
+  transition:
+    transform 0.2s ease-in-out,
+    opacity 0.2s ease-in-out;
   transform: translateY(-100%);
   will-change: opacity, transform;
   z-index: 1;
@@ -48,7 +50,7 @@
   }
 
   @at-root #sidebar &,
-  #side-overlay & {
+    #side-overlay & {
     padding-left: $space-side;
     padding-right: $space-side;
   }

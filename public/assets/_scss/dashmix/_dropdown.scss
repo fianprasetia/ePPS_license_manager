@@ -3,13 +3,13 @@
 // --------------------------------------------------
 
 .dropdown-menu {
-  padding-right: .5rem;
-  padding-left: .5rem;
+  padding-right: 0.5rem;
+  padding-left: 0.5rem;
   box-shadow: $dropdown-box-shadow;
 
   &.dropdown-menu-md {
     min-width: 200px;
-  }  
+  }
 
   &.dropdown-menu-lg,
   &.dropdown-menu-xl,
@@ -18,11 +18,13 @@
   }
 
   &.dropdown-menu-mega {
-    transition: transform .3s ease-out, opacity .3s ease-out;
+    transition:
+      transform 0.3s ease-out,
+      opacity 0.3s ease-out;
     opacity: 0;
     display: block;
     visibility: hidden;
-    transform: translateY(10px) scale(.98);
+    transform: translateY(10px) scale(0.98);
     transform-origin: top left;
 
     &.show {
@@ -43,6 +45,6 @@
 }
 
 .dropdown-item {
-  margin-bottom: .25rem;
+  margin-bottom: 0.25rem;
   border-radius: $border-radius;
 }

@@ -1,12 +1,12 @@
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 const model = require("../models/index");
 const messages = require("./message");
 const koneksi = require("../config/database");
 const { Op } = require("sequelize");
 const { Sequelize } = require("sequelize");
-const logger = require('./logger');
-const responseHelper = require('../helpers/responseHelper');
+const logger = require("./logger");
+const responseHelper = require("../helpers/responseHelper");
 
 const controller = {};
 
@@ -15,9 +15,7 @@ controller.selectEmployee = async function (req, res) {
     const language = req.body.language_POST;
     const selectEmployeeData = await model.employee.findAll({
       attributes: ["employee_id", "fullname"],
-      order: [
-        ['fullname', 'ASC'],
-      ],
+      order: [["fullname", "ASC"]],
     });
     if (selectEmployeeData.length > 0) {
       return responseHelper.success(res, "employee data", selectEmployeeData);
@@ -42,8 +40,8 @@ controller.selectEmployeeByType = async function (req, res) {
     } else {
       location = {
         worksite: {
-          [Op.like]: companyCode + "%"
-        }
+          [Op.like]: companyCode + "%",
+        },
       };
     }
     const selectEmployeeByTypeData = await model.employee.findAll({
@@ -55,9 +53,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_department_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_job_title,
@@ -66,9 +64,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_job_title_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.company,
@@ -86,9 +84,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_catu_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_education,
@@ -97,9 +95,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_education_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_employee_type,
@@ -108,9 +106,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_employee_type_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_religion,
@@ -119,9 +117,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_religion_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_employee_status,
@@ -130,9 +128,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_employee_status_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_employee_tax,
@@ -141,9 +139,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_employee_tax_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_grade,
@@ -152,9 +150,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_grade_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_employee_marital,
@@ -163,9 +161,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_employee_marital_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_gender,
@@ -174,9 +172,9 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_gender_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_employee_salary,
@@ -185,15 +183,13 @@ controller.selectEmployeeByType = async function (req, res) {
             model: model.hrd_employee_salary_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
       ],
       where: location,
-      order: [
-        ['fullname', 'ASC'],
-      ],
+      order: [["fullname", "ASC"]],
     });
     if (selectEmployeeByTypeData.length > 0) {
       return responseHelper.success(res, "employee data", selectEmployeeByTypeData);
@@ -218,8 +214,8 @@ controller.selectEmployeeByWorksite = async function (req, res) {
     } else {
       location = {
         worksite: {
-          [Op.like]: companyCode + "%"
-        }
+          [Op.like]: companyCode + "%",
+        },
       };
     }
     const selectEmployeeByTypeData = await model.hrd_employee.findAll({
@@ -235,9 +231,7 @@ controller.selectEmployeeByWorksite = async function (req, res) {
         },
       ],
       where: location,
-      order: [
-        ['fullname', 'ASC'],
-      ],
+      order: [["fullname", "ASC"]],
     });
     if (selectEmployeeByTypeData.length > 0) {
       return responseHelper.success(res, "employee data", selectEmployeeByTypeData);
@@ -302,9 +296,9 @@ controller.insertEmployee = async function (req, res) {
 
     const selectEmployeeCodeData = await model.company_employee_code.findAll({
       where: {
-        code_company: company
+        code_company: company,
       },
-      transaction
+      transaction,
     });
 
     if (!selectEmployeeCodeData || selectEmployeeCodeData.length === 0) {
@@ -313,27 +307,24 @@ controller.insertEmployee = async function (req, res) {
     }
 
     const employeeCode = selectEmployeeCodeData[0]["employee_code"];
-    const splitDate = dateJoining.split('-');
+    const splitDate = dateJoining.split("-");
     const nikbulan = splitDate[0] + splitDate[1];
     const substring = nikbulan.substring(2, 6);
     const idsubstring = substring + employeeCode;
 
     const selectEmployeeIDData = await model.hrd_employee.findAll({
-      attributes: ['employee_id'],
-      where: Sequelize.where(
-        Sequelize.cast(Sequelize.col('employee_id'), 'TEXT'),
-        {
-          [Op.like]: idsubstring + "%"
-        }
-      ),
-      transaction
+      attributes: ["employee_id"],
+      where: Sequelize.where(Sequelize.cast(Sequelize.col("employee_id"), "TEXT"), {
+        [Op.like]: idsubstring + "%",
+      }),
+      transaction,
     });
 
     let NikEmployee;
     if (selectEmployeeIDData.length > 0) {
       const idsubstringEmployeePush = [];
       for (let i = 0; i < selectEmployeeIDData.length; i++) {
-        const idsubstringEmployee = JSON.parse(selectEmployeeIDData[i]['employee_id']);
+        const idsubstringEmployee = JSON.parse(selectEmployeeIDData[i]["employee_id"]);
         idsubstringEmployeePush.push(idsubstringEmployee);
       }
       const idsubstringEmployeeMax = Math.max.apply(null, idsubstringEmployeePush);
@@ -341,7 +332,7 @@ controller.insertEmployee = async function (req, res) {
       const endsubstringNik = substringNik.substring(6, 9);
       const startsubstringNik = substringNik.substring(0, 6);
       const endsubstringNikEmployee = parseInt(endsubstringNik) + 1;
-      const noUrut = (endsubstringNikEmployee.toString()).padStart(3, "0");
+      const noUrut = endsubstringNikEmployee.toString().padStart(3, "0");
       const stratsubstringNikEmployee = parseInt(startsubstringNik);
       NikEmployee = stratsubstringNikEmployee + "" + noUrut;
     } else {
@@ -355,8 +346,8 @@ controller.insertEmployee = async function (req, res) {
       const photoFile = req.file;
       const fileExtension = path.extname(photoFile.originalname);
       const newFileName = `${NikEmployee}${fileExtension}`;
-      const oldFilePath = path.join(__dirname, '../assets/image/employee/', photoFile.filename);
-      const newFilePath = path.join(__dirname, '../assets/image/employee/', newFileName);
+      const oldFilePath = path.join(__dirname, "../assets/image/employee/", photoFile.filename);
+      const newFilePath = path.join(__dirname, "../assets/image/employee/", newFileName);
       fs.renameSync(oldFilePath, newFilePath);
       namaPhoto = newFileName;
     } else {
@@ -413,17 +404,17 @@ controller.insertEmployee = async function (req, res) {
         employee_salary_code: salarySystem,
       },
       {
-        transaction
+        transaction,
       },
     );
 
     if (insertEmployeeNewData) {
       await transaction.commit();
-      logger.info('Insert Employee', {
+      logger.info("Insert Employee", {
         "1.username": `${username}`,
-        "2.module": 'insertEmployee',
-        "3.status": 'success',
-        "4.action": req.body
+        "2.module": "insertEmployee",
+        "3.status": "success",
+        "4.action": req.body,
       });
       return responseHelper.success(res, messages[language]?.insertData, insertEmployeeNewData);
     } else {
@@ -450,9 +441,9 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_department_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
-            }
-          }
+              language_code: language,
+            },
+          },
         },
         {
           model: model.hrd_job_title,
@@ -461,9 +452,9 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_job_title_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.company,
@@ -476,9 +467,9 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_catu_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_education,
@@ -487,9 +478,9 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_education_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_employee_type,
@@ -498,9 +489,9 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_employee_type_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_religion,
@@ -509,9 +500,9 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_religion_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_employee_status,
@@ -520,9 +511,9 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_employee_status_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_employee_tax,
@@ -531,9 +522,9 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_employee_tax_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_grade,
@@ -542,9 +533,9 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_grade_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_employee_marital,
@@ -552,7 +543,7 @@ controller.selectEmployeeByID = async function (req, res) {
           include: {
             model: model.hrd_employee_marital_translations,
             where: {
-              language_code: language
+              language_code: language,
             },
           },
         },
@@ -563,9 +554,9 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_employee_salary_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_gender,
@@ -574,15 +565,15 @@ controller.selectEmployeeByID = async function (req, res) {
             model: model.hrd_gender_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
       ],
       where: {
-        employee_id: employeeID
+        employee_id: employeeID,
       },
-      transaction
+      transaction,
     });
     if (selectEmployeeData.length > 0) {
       await transaction.commit();
@@ -654,16 +645,16 @@ controller.updateEmployee = async function (req, res) {
       const photoFile = req.file;
       const fileExtension = path.extname(photoFile.originalname);
       const newFileName = `${id}${fileExtension}`;
-      const oldFilePath = path.join(__dirname, '../assets/image/employee/', photoFile.filename);
-      const newFilePath = path.join(__dirname, '../assets/image/employee/', newFileName);
+      const oldFilePath = path.join(__dirname, "../assets/image/employee/", photoFile.filename);
+      const newFilePath = path.join(__dirname, "../assets/image/employee/", newFileName);
       fs.renameSync(oldFilePath, newFilePath);
       namaPhoto = newFileName;
     } else {
       const selectEmployeeData = await model.hrd_employee.findAll({
         where: {
-          employee_id: id
+          employee_id: id,
         },
-        transaction
+        transaction,
       });
       if (selectEmployeeData.length > 0) {
         namaPhoto = selectEmployeeData[0]["photo"];
@@ -723,19 +714,19 @@ controller.updateEmployee = async function (req, res) {
       },
       {
         where: {
-          employee_id: id
+          employee_id: id,
         },
-        transaction
+        transaction,
       },
     );
 
     if (updateEmployeeData) {
       await transaction.commit();
-      logger.info('Update Employee', {
+      logger.info("Update Employee", {
         "1.username": `${username}`,
-        "2.module": 'updateEmployee',
-        "3.status": 'success',
-        "4.action": req.body
+        "2.module": "updateEmployee",
+        "3.status": "success",
+        "4.action": req.body,
       });
       return responseHelper.success(res, messages[language]?.updateData, updateEmployeeData);
     } else {
@@ -754,14 +745,9 @@ controller.selectEmployeeByPUR = async function (req, res) {
     const selectEmployeeData = await model.hrd_employee.findAll({
       attributes: ["employee_id", "fullname", "code_company"],
       where: {
-        [Op.and]: [
-          { date_of_exit: null },
-          { department_code: "PUR" },
-        ]
+        [Op.and]: [{ date_of_exit: null }, { department_code: "PUR" }],
       },
-      order: [
-        ['fullname', 'ASC'],
-      ],
+      order: [["fullname", "ASC"]],
     });
     if (selectEmployeeData.length > 0) {
       return responseHelper.success(res, "employee data", selectEmployeeData);
@@ -780,14 +766,9 @@ controller.selectEmployeeByGI = async function (req, res) {
     const selectEmployeeData = await model.hrd_employee.findAll({
       attributes: ["employee_id", "fullname", "code_company"],
       where: {
-        [Op.and]: [
-          { date_of_exit: null },
-          { worksite: worksite },
-        ]
+        [Op.and]: [{ date_of_exit: null }, { worksite: worksite }],
       },
-      order: [
-        ['fullname', 'ASC'],
-      ],
+      order: [["fullname", "ASC"]],
     });
     if (selectEmployeeData.length > 0) {
       return responseHelper.success(res, "employee data", selectEmployeeData);
@@ -802,12 +783,7 @@ controller.selectEmployeeByGI = async function (req, res) {
 controller.selectEmployeeByBasicSalary = async function (req, res) {
   try {
     const requestData = req.body;
-    const {
-      language_POST: language,
-      location_POST: location,
-      employee_type_POST: employeeType,
-      period_date_POST: periodDate,
-    } = requestData;
+    const { language_POST: language, location_POST: location, employee_type_POST: employeeType, period_date_POST: periodDate } = requestData;
 
     const selectEmployeeData = await model.hrd_employee.findAll({
       attributes: ["employee_id", "fullname", "employee_type_code", "id_job_title"],
@@ -819,9 +795,9 @@ controller.selectEmployeeByBasicSalary = async function (req, res) {
             model: model.hrd_job_title_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
         {
           model: model.hrd_employee_type,
@@ -830,27 +806,25 @@ controller.selectEmployeeByBasicSalary = async function (req, res) {
             model: model.hrd_employee_type_translations,
             attributes: ["language_code", "translation"],
             where: {
-              language_code: language
+              language_code: language,
             },
-          }
+          },
         },
       ],
       where: {
         [Op.and]: [
           {
-            employee_type_code: employeeType
+            employee_type_code: employeeType,
           },
           {
-            worksite: { [Op.like]: `${location}%` }
+            worksite: { [Op.like]: `${location}%` },
           },
           {
-            date_of_exit: null
-          }
-        ]
+            date_of_exit: null,
+          },
+        ],
       },
-      order: [
-        ["fullname", "ASC"]
-      ]
+      order: [["fullname", "ASC"]],
     });
 
     if (selectEmployeeData.length === 0) {
@@ -883,20 +857,18 @@ controller.selectEmployeeByHaverst = async function (req, res) {
         [Op.and]: [
           {
             worksite: {
-              [Op.like]: companyCode + "%"
-            }
+              [Op.like]: companyCode + "%",
+            },
           },
           {
-            date_of_exit: null
+            date_of_exit: null,
           },
           {
-            employee_type_code: { [Op.in]: [1, 2, 3, 4] }
+            employee_type_code: { [Op.in]: [1, 2, 3, 4] },
           },
-        ]
+        ],
       },
-      order: [
-        ['fullname', 'ASC'],
-      ],
+      order: [["fullname", "ASC"]],
     });
     if (selectEmployeeByTypeData.length > 0) {
       return responseHelper.success(res, "employee data", selectEmployeeByTypeData);

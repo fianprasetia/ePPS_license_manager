@@ -1,4 +1,3 @@
-
 # FullCalendar Standard Bundle
 
 Easily render a full-sized drag & drop calendar with a combination of standard plugins
@@ -20,21 +19,19 @@ Load the `index.global.min.js` file and use the `FullCalendar` global namespace:
 <!DOCTYPE html>
 <html>
   <head>
-    <script src='https://cdn.jsdelivr.net/npm/fullcalendar/index.global.min.js'></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar/index.global.min.js"></script>
     <script>
-
-      document.addEventListener('DOMContentLoaded', function() {
-        const calendarEl = document.getElementById('calendar')
+      document.addEventListener("DOMContentLoaded", function () {
+        const calendarEl = document.getElementById("calendar");
         const calendar = new FullCalendar.Calendar(calendarEl, {
-          initialView: 'dayGridMonth'
-        })
-        calendar.render()
-      })
-
+          initialView: "dayGridMonth",
+        });
+        calendar.render();
+      });
     </script>
   </head>
   <body>
-    <div id='calendar'></div>
+    <div id="calendar"></div>
   </body>
 </html>
 ```
@@ -46,13 +43,13 @@ npm install fullcalendar
 ```
 
 ```js
-import { Calendar } from 'fullcalendar'
+import { Calendar } from "fullcalendar";
 
-document.addEventListener('DOMContentLoaded', function() {
-  const calendarEl = document.getElementById('calendar')
+document.addEventListener("DOMContentLoaded", function () {
+  const calendarEl = document.getElementById("calendar");
   const calendar = new Calendar(calendarEl, {
-    initialView: 'dayGridMonth'
-  })
-  calendar.render()
-})
+    initialView: "dayGridMonth",
+  });
+  calendar.render();
+});
 ```

@@ -11,30 +11,30 @@ class pageAuthSignIn {
    */
   static initValidation() {
     // Load default options for jQuery Validation plugin
-    Dashmix.helpers('jq-validation');
+    Dashmix.helpers("jq-validation");
 
     // Init Form Validation
-    jQuery('.js-validation-signin').validate({
+    jQuery(".js-validation-signin").validate({
       rules: {
-        'login-username': {
+        "login-username": {
           required: true,
-          minlength: 3
+          minlength: 3,
         },
-        'login-password': {
+        "login-password": {
           required: true,
-          minlength: 5
-        }
+          minlength: 5,
+        },
       },
       messages: {
-        'login-username': {
-          required: 'Please enter a username',
-          minlength: 'Your username must consist of at least 3 characters'
+        "login-username": {
+          required: "Please enter a username",
+          minlength: "Your username must consist of at least 3 characters",
         },
-        'login-password': {
-          required: 'Please provide a password',
-          minlength: 'Your password must be at least 5 characters long'
-        }
-      }
+        "login-password": {
+          required: "Please provide a password",
+          minlength: "Your password must be at least 5 characters long",
+        },
+      },
     });
   }
 

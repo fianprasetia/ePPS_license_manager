@@ -18,5 +18,4 @@ router.post("/update/authentication", controller.users.insertAuthByUsername);
 // router.put("/updateworksite/:username", controller.users.updateWorksite);
 // // router.post("/update/password", controller.users.updatePasswordUser);
 
-
 module.exports = router;

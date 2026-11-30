@@ -11,5 +11,4 @@ router.put("/update/:code", controller.menu.updateMenu);
 // router.post("/insert", controller.karyawan.insertKaryawan);
 // router.post("/selectbynik", controller.karyawan.selectKaryawanByNIK);
 
-
 module.exports = router;

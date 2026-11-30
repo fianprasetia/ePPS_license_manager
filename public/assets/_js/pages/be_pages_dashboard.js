@@ -12,52 +12,52 @@ class pageDashboard {
    */
   static initChartsBars() {
     // Set Global Chart.js configuration
-    Chart.defaults.color = '#818d96';
-    Chart.defaults.scale.grid.color = 'transparent';
-    Chart.defaults.scale.grid.zeroLineColor = 'transparent';
+    Chart.defaults.color = "#818d96";
+    Chart.defaults.scale.grid.color = "transparent";
+    Chart.defaults.scale.grid.zeroLineColor = "transparent";
     Chart.defaults.scale.beginAtZero = true;
     Chart.defaults.elements.line.borderWidth = 1;
     Chart.defaults.plugins.legend.labels.boxWidth = 12;
 
     // Get Chart Containers
-    let chartBarsCon = document.getElementById('js-chartjs-analytics-bars');
+    let chartBarsCon = document.getElementById("js-chartjs-analytics-bars");
 
     // Set Chart and Chart Data variables
     let chartBars, chartLinesBarsData;
 
     // Bars Chart Data
     chartLinesBarsData = {
-      labels: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],
+      labels: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
       datasets: [
         {
-          label: 'This Week',
+          label: "This Week",
           fill: true,
-          backgroundColor: 'rgba(6, 101, 208, .6)',
-          borderColor: 'transparent',
-          pointBackgroundColor: 'rgba(6, 101, 208, 1)',
-          pointBorderColor: '#fff',
-          pointHoverBackgroundColor: '#fff',
-          pointHoverBorderColor: 'rgba(6, 101, 208, 1)',
-          data: [73, 68, 69, 53, 60, 72, 82]
+          backgroundColor: "rgba(6, 101, 208, .6)",
+          borderColor: "transparent",
+          pointBackgroundColor: "rgba(6, 101, 208, 1)",
+          pointBorderColor: "#fff",
+          pointHoverBackgroundColor: "#fff",
+          pointHoverBorderColor: "rgba(6, 101, 208, 1)",
+          data: [73, 68, 69, 53, 60, 72, 82],
         },
         {
-          label: 'Last Week',
+          label: "Last Week",
           fill: true,
-          backgroundColor: 'rgba(6, 101, 208, .2)',
-          borderColor: 'transparent',
-          pointBackgroundColor: 'rgba(6, 101, 208, .2)',
-          pointBorderColor: '#fff',
-          pointHoverBackgroundColor: '#fff',
-          pointHoverBorderColor: 'rgba(6, 101, 208, .2)',
-          data: [62, 32, 59, 55, 52, 56, 73]
-        }
-      ]
+          backgroundColor: "rgba(6, 101, 208, .2)",
+          borderColor: "transparent",
+          pointBackgroundColor: "rgba(6, 101, 208, .2)",
+          pointBorderColor: "#fff",
+          pointHoverBackgroundColor: "#fff",
+          pointHoverBorderColor: "rgba(6, 101, 208, .2)",
+          data: [62, 32, 59, 55, 52, 56, 73],
+        },
+      ],
     };
 
     // Init Chart
     if (chartBarsCon !== null) {
       chartBars = new Chart(chartBarsCon, {
-        type: 'bar',
+        type: "bar",
         data: chartLinesBarsData,
         options: {
           responsive: true,
@@ -66,12 +66,17 @@ class pageDashboard {
             tooltip: {
               callbacks: {
                 label: function (context) {
-                  return context.dataset.label + ': ' + context.parsed.y + ' Customers';
-                }
-              }
-            }
-          }
-        }
+                  return (
+                    context.dataset.label +
+                    ": " +
+                    context.parsed.y +
+                    " Customers"
+                  );
+                },
+              },
+            },
+          },
+        },
       });
     }
   }

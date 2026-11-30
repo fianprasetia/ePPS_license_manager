@@ -10,20 +10,23 @@ class pageProgress {
    *
    */
   static barsRandomize() {
-    document.querySelectorAll('.js-bar-randomize').forEach(item => {
-      item.addEventListener('click', e => {
-        item.closest('.block').querySelectorAll('.progress-bar').forEach(bar => {
-          let random = Math.floor((Math.random() * 91) + 10);
-          let content = bar.querySelector('span');
+    document.querySelectorAll(".js-bar-randomize").forEach((item) => {
+      item.addEventListener("click", (e) => {
+        item
+          .closest(".block")
+          .querySelectorAll(".progress-bar")
+          .forEach((bar) => {
+            let random = Math.floor(Math.random() * 91 + 10);
+            let content = bar.querySelector("span");
 
-          // Update progress width
-          bar.style.width = random + '%';
+            // Update progress width
+            bar.style.width = random + "%";
 
-          // Update progress label
-          if (content) {
-            content.textContent = random + '%';
-          }
-        });
+            // Update progress label
+            if (content) {
+              content.textContent = random + "%";
+            }
+          });
       });
     });
   }

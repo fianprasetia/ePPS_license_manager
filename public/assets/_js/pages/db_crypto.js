@@ -12,9 +12,9 @@ class pageDashboardCrypto {
    */
   static initChartsBitcoin() {
     // Set Global Chart.js configuration
-    Chart.defaults.color = '#818d96';
-    Chart.defaults.scale.grid.color = 'transparent';
-    Chart.defaults.scale.grid.zeroLineColor = 'transparent';
+    Chart.defaults.color = "#818d96";
+    Chart.defaults.scale.grid.color = "transparent";
+    Chart.defaults.scale.grid.zeroLineColor = "transparent";
     Chart.defaults.scale.beginAtZero = true;
     Chart.defaults.elements.point.radius = 0;
     Chart.defaults.elements.point.hoverRadius = 0;
@@ -22,46 +22,50 @@ class pageDashboardCrypto {
     Chart.defaults.plugins.legend.display = false;
 
     // Get Chart Container
-    let chartBitcoinCon = document.getElementById('js-chartjs-bitcoin');
+    let chartBitcoinCon = document.getElementById("js-chartjs-bitcoin");
 
     // Set up labels
     let chartBitcoinlabels = [];
     for (let i = 0; i < 30; i++) {
-      chartBitcoinlabels[i] = (i === 29) ? '1 day ago' : (30 - i) + ' days ago';
+      chartBitcoinlabels[i] = i === 29 ? "1 day ago" : 30 - i + " days ago";
     }
 
     // Crypto Data
-    let chartBitcoinData = [10500, 10400, 9500, 8268, 10218, 8250, 8707, 9284, 9718, 9950, 9879, 10147, 10883, 11071, 11332, 11584, 11878, 13540, 16501, 16007, 15142, 14869, 16762, 17276, 16808, 16678, 16771, 12900, 13100, 14000];
+    let chartBitcoinData = [
+      10500, 10400, 9500, 8268, 10218, 8250, 8707, 9284, 9718, 9950, 9879,
+      10147, 10883, 11071, 11332, 11584, 11878, 13540, 16501, 16007, 15142,
+      14869, 16762, 17276, 16808, 16678, 16771, 12900, 13100, 14000,
+    ];
 
     // Init Chart
     if (chartBitcoinCon !== null) {
       let chartBitcoin = new Chart(chartBitcoinCon, {
-        type: 'line',
+        type: "line",
         data: {
           labels: chartBitcoinlabels,
           datasets: [
             {
-              label: 'Bitcoin Price',
+              label: "Bitcoin Price",
               fill: true,
-              backgroundColor: 'rgba(255,193,7,.25)',
-              borderColor: 'rgba(255,193,7,1)',
-              pointBackgroundColor: 'rgba(255,193,7,1)',
-              pointBorderColor: '#fff',
-              pointHoverBackgroundColor: '#fff',
-              pointHoverBorderColor: 'rgba(255,193,7,1)',
-              data: chartBitcoinData
-            }
-          ]
+              backgroundColor: "rgba(255,193,7,.25)",
+              borderColor: "rgba(255,193,7,1)",
+              pointBackgroundColor: "rgba(255,193,7,1)",
+              pointBorderColor: "#fff",
+              pointHoverBackgroundColor: "#fff",
+              pointHoverBorderColor: "rgba(255,193,7,1)",
+              data: chartBitcoinData,
+            },
+          ],
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          tension: .4,
+          tension: 0.4,
           scales: {
             y: {
               suggestedMin: 6000,
-              suggestedMax: 20000
-            }
+              suggestedMax: 20000,
+            },
           },
           interaction: {
             intersect: false,
@@ -70,12 +74,12 @@ class pageDashboardCrypto {
             tooltip: {
               callbacks: {
                 label: function (context) {
-                  return ' $' + context.parsed.y;
-                }
-              }
-            }
-          }
-        }
+                  return " $" + context.parsed.y;
+                },
+              },
+            },
+          },
+        },
       });
     }
   }

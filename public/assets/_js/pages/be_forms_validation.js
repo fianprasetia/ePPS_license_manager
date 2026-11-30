@@ -12,101 +12,101 @@ class pageFormsValidation {
    */
   static initValidation() {
     // Load default options for jQuery Validation plugin
-    Dashmix.helpers('jq-validation');
+    Dashmix.helpers("jq-validation");
 
     // Init Form Validation
-    jQuery('.js-validation').validate({
+    jQuery(".js-validation").validate({
       ignore: [],
       rules: {
-        'val-username': {
+        "val-username": {
           required: true,
-          minlength: 3
+          minlength: 3,
         },
-        'val-email': {
+        "val-email": {
           required: true,
-          emailWithDot: true
+          emailWithDot: true,
         },
-        'val-password': {
+        "val-password": {
           required: true,
-          minlength: 5
+          minlength: 5,
         },
-        'val-confirm-password': {
+        "val-confirm-password": {
           required: true,
-          equalTo: '#val-password'
+          equalTo: "#val-password",
         },
-        'val-suggestions': {
+        "val-suggestions": {
           required: true,
-          minlength: 5
+          minlength: 5,
         },
-        'val-skill': {
-          required: true
-        },
-        'val-currency': {
+        "val-skill": {
           required: true,
-          currency: ['$', true]
         },
-        'val-website': {
+        "val-currency": {
           required: true,
-          url: true
+          currency: ["$", true],
         },
-        'val-phoneus': {
+        "val-website": {
           required: true,
-          phoneUS: true
+          url: true,
         },
-        'val-digits': {
+        "val-phoneus": {
           required: true,
-          digits: true
+          phoneUS: true,
         },
-        'val-number': {
+        "val-digits": {
           required: true,
-          number: true
+          digits: true,
         },
-        'val-range': {
+        "val-number": {
           required: true,
-          range: [1, 5]
+          number: true,
         },
-        'val-terms': {
-          required: true
-        },
-        'val-select2': {
-          required: true
-        },
-        'val-select2-multiple': {
+        "val-range": {
           required: true,
-          minlength: 2
-        }
+          range: [1, 5],
+        },
+        "val-terms": {
+          required: true,
+        },
+        "val-select2": {
+          required: true,
+        },
+        "val-select2-multiple": {
+          required: true,
+          minlength: 2,
+        },
       },
       messages: {
-        'val-username': {
-          required: 'Please enter a username',
-          minlength: 'Your username must consist of at least 3 characters'
+        "val-username": {
+          required: "Please enter a username",
+          minlength: "Your username must consist of at least 3 characters",
         },
-        'val-email': 'Please enter a valid email address',
-        'val-password': {
-          required: 'Please provide a password',
-          minlength: 'Your password must be at least 5 characters long'
+        "val-email": "Please enter a valid email address",
+        "val-password": {
+          required: "Please provide a password",
+          minlength: "Your password must be at least 5 characters long",
         },
-        'val-confirm-password': {
-          required: 'Please provide a password',
-          minlength: 'Your password must be at least 5 characters long',
-          equalTo: 'Please enter the same password as above'
+        "val-confirm-password": {
+          required: "Please provide a password",
+          minlength: "Your password must be at least 5 characters long",
+          equalTo: "Please enter the same password as above",
         },
-        'val-select2': 'Please select a value!',
-        'val-select2-multiple': 'Please select at least 2 values!',
-        'val-suggestions': 'What can we do to become better?',
-        'val-skill': 'Please select a skill!',
-        'val-currency': 'Please enter a price!',
-        'val-website': 'Please enter your website!',
-        'val-phoneus': 'Please enter a US phone!',
-        'val-digits': 'Please enter only digits!',
-        'val-number': 'Please enter a number!',
-        'val-range': 'Please enter a number between 1 and 5!',
-        'val-terms': 'You must agree to the service terms!'
-      }
+        "val-select2": "Please select a value!",
+        "val-select2-multiple": "Please select at least 2 values!",
+        "val-suggestions": "What can we do to become better?",
+        "val-skill": "Please select a skill!",
+        "val-currency": "Please enter a price!",
+        "val-website": "Please enter your website!",
+        "val-phoneus": "Please enter a US phone!",
+        "val-digits": "Please enter only digits!",
+        "val-number": "Please enter a number!",
+        "val-range": "Please enter a number between 1 and 5!",
+        "val-terms": "You must agree to the service terms!",
+      },
     });
 
     // Init Validation on Select2 change
-    jQuery('.js-select2').on('change', e => {
+    jQuery(".js-select2").on("change", (e) => {
       jQuery(e.currentTarget).valid();
     });
   }

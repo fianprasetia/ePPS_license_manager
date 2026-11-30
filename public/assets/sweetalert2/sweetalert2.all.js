@@ -1,12 +1,17 @@
 /*!
-* sweetalert2 v11.7.20
-* Released under the MIT License.
-*/
+ * sweetalert2 v11.7.20
+ * Released under the MIT License.
+ */
 (function (global, factory) {
-  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
-  typeof define === 'function' && define.amd ? define(factory) :
-  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.Sweetalert2 = factory());
-})(this, (function () { 'use strict';
+  typeof exports === "object" && typeof module !== "undefined"
+    ? (module.exports = factory())
+    : typeof define === "function" && define.amd
+      ? define(factory)
+      : ((global =
+          typeof globalThis !== "undefined" ? globalThis : global || self),
+        (global.Sweetalert2 = factory()));
+})(this, function () {
+  "use strict";
 
   const RESTORE_FOCUS_TIMEOUT = 100;
 
@@ -27,8 +32,8 @@
    * @param {boolean} returnFocus
    * @returns {Promise<void>}
    */
-  const restoreActiveElement = returnFocus => {
-    return new Promise(resolve => {
+  const restoreActiveElement = (returnFocus) => {
+    return new Promise((resolve) => {
       if (!returnFocus) {
         return resolve();
       }
@@ -56,10 +61,10 @@
   var privateProps = {
     promise: new WeakMap(),
     innerParams: new WeakMap(),
-    domCache: new WeakMap()
+    domCache: new WeakMap(),
   };
 
-  const swalPrefix = 'swal2-';
+  const swalPrefix = "swal2-";
 
   /**
    * @typedef
@@ -142,20 +147,96 @@
    */
 
   /** @type {SwalClass[]} */
-  const classNames = ['container', 'shown', 'height-auto', 'iosfix', 'popup', 'modal', 'no-backdrop', 'no-transition', 'toast', 'toast-shown', 'show', 'hide', 'close', 'title', 'html-container', 'actions', 'confirm', 'deny', 'cancel', 'default-outline', 'footer', 'icon', 'icon-content', 'image', 'input', 'file', 'range', 'select', 'radio', 'checkbox', 'label', 'textarea', 'inputerror', 'input-label', 'validation-message', 'progress-steps', 'active-progress-step', 'progress-step', 'progress-step-line', 'loader', 'loading', 'styled', 'top', 'top-start', 'top-end', 'top-left', 'top-right', 'center', 'center-start', 'center-end', 'center-left', 'center-right', 'bottom', 'bottom-start', 'bottom-end', 'bottom-left', 'bottom-right', 'grow-row', 'grow-column', 'grow-fullscreen', 'rtl', 'timer-progress-bar', 'timer-progress-bar-container', 'scrollbar-measure', 'icon-success', 'icon-warning', 'icon-info', 'icon-question', 'icon-error'];
-  const swalClasses = classNames.reduce((acc, className) => {
-    acc[className] = swalPrefix + className;
-    return acc;
-  }, /** @type {SwalClasses} */{});
+  const classNames = [
+    "container",
+    "shown",
+    "height-auto",
+    "iosfix",
+    "popup",
+    "modal",
+    "no-backdrop",
+    "no-transition",
+    "toast",
+    "toast-shown",
+    "show",
+    "hide",
+    "close",
+    "title",
+    "html-container",
+    "actions",
+    "confirm",
+    "deny",
+    "cancel",
+    "default-outline",
+    "footer",
+    "icon",
+    "icon-content",
+    "image",
+    "input",
+    "file",
+    "range",
+    "select",
+    "radio",
+    "checkbox",
+    "label",
+    "textarea",
+    "inputerror",
+    "input-label",
+    "validation-message",
+    "progress-steps",
+    "active-progress-step",
+    "progress-step",
+    "progress-step-line",
+    "loader",
+    "loading",
+    "styled",
+    "top",
+    "top-start",
+    "top-end",
+    "top-left",
+    "top-right",
+    "center",
+    "center-start",
+    "center-end",
+    "center-left",
+    "center-right",
+    "bottom",
+    "bottom-start",
+    "bottom-end",
+    "bottom-left",
+    "bottom-right",
+    "grow-row",
+    "grow-column",
+    "grow-fullscreen",
+    "rtl",
+    "timer-progress-bar",
+    "timer-progress-bar-container",
+    "scrollbar-measure",
+    "icon-success",
+    "icon-warning",
+    "icon-info",
+    "icon-question",
+    "icon-error",
+  ];
+  const swalClasses = classNames.reduce(
+    (acc, className) => {
+      acc[className] = swalPrefix + className;
+      return acc;
+    },
+    /** @type {SwalClasses} */ {},
+  );
 
   /** @type {SwalIcon[]} */
-  const icons = ['success', 'warning', 'info', 'question', 'error'];
-  const iconTypes = icons.reduce((acc, icon) => {
-    acc[icon] = swalPrefix + icon;
-    return acc;
-  }, /** @type {SwalIcons} */{});
+  const icons = ["success", "warning", "info", "question", "error"];
+  const iconTypes = icons.reduce(
+    (acc, icon) => {
+      acc[icon] = swalPrefix + icon;
+      return acc;
+    },
+    /** @type {SwalIcons} */ {},
+  );
 
-  const consolePrefix = 'SweetAlert2:';
+  const consolePrefix = "SweetAlert2:";
 
   /**
    * Capitalize the first letter of a string
@@ -163,15 +244,18 @@
    * @param {string} str
    * @returns {string}
    */
-  const capitalizeFirstLetter = str => str.charAt(0).toUpperCase() + str.slice(1);
+  const capitalizeFirstLetter = (str) =>
+    str.charAt(0).toUpperCase() + str.slice(1);
 
   /**
    * Standardize console warnings
    *
    * @param {string | string[]} message
    */
-  const warn = message => {
-    console.warn(`${consolePrefix} ${typeof message === 'object' ? message.join(' ') : message}`);
+  const warn = (message) => {
+    console.warn(
+      `${consolePrefix} ${typeof message === "object" ? message.join(" ") : message}`,
+    );
   };
 
   /**
@@ -179,7 +263,7 @@
    *
    * @param {string} message
    */
-  const error = message => {
+  const error = (message) => {
     console.error(`${consolePrefix} ${message}`);
   };
 
@@ -196,7 +280,7 @@
    *
    * @param {string} message
    */
-  const warnOnce = message => {
+  const warnOnce = (message) => {
     if (!previousWarnOnceMessages.includes(message)) {
       previousWarnOnceMessages.push(message);
       warn(message);
@@ -210,7 +294,9 @@
    * @param {string} useInstead
    */
   const warnAboutDeprecation = (deprecatedParam, useInstead) => {
-    warnOnce(`"${deprecatedParam}" is deprecated and will be removed in the next major release. Please use "${useInstead}" instead.`);
+    warnOnce(
+      `"${deprecatedParam}" is deprecated and will be removed in the next major release. Please use "${useInstead}" instead.`,
+    );
   };
 
   /**
@@ -220,38 +306,40 @@
    * @param {Function | any} arg
    * @returns {any}
    */
-  const callIfFunction = arg => typeof arg === 'function' ? arg() : arg;
+  const callIfFunction = (arg) => (typeof arg === "function" ? arg() : arg);
 
   /**
    * @param {any} arg
    * @returns {boolean}
    */
-  const hasToPromiseFn = arg => arg && typeof arg.toPromise === 'function';
+  const hasToPromiseFn = (arg) => arg && typeof arg.toPromise === "function";
 
   /**
    * @param {any} arg
    * @returns {Promise<any>}
    */
-  const asPromise = arg => hasToPromiseFn(arg) ? arg.toPromise() : Promise.resolve(arg);
+  const asPromise = (arg) =>
+    hasToPromiseFn(arg) ? arg.toPromise() : Promise.resolve(arg);
 
   /**
    * @param {any} arg
    * @returns {boolean}
    */
-  const isPromise = arg => arg && Promise.resolve(arg) === arg;
+  const isPromise = (arg) => arg && Promise.resolve(arg) === arg;
 
   /**
    * Gets the popup container which contains the backdrop and the popup itself.
    *
    * @returns {HTMLElement | null}
    */
-  const getContainer = () => document.body.querySelector(`.${swalClasses.container}`);
+  const getContainer = () =>
+    document.body.querySelector(`.${swalClasses.container}`);
 
   /**
    * @param {string} selectorString
    * @returns {HTMLElement | null}
    */
-  const elementBySelector = selectorString => {
+  const elementBySelector = (selectorString) => {
     const container = getContainer();
     return container ? container.querySelector(selectorString) : null;
   };
@@ -260,7 +348,7 @@
    * @param {string} className
    * @returns {HTMLElement | null}
    */
-  const elementByClass = className => {
+  const elementByClass = (className) => {
     return elementBySelector(`.${className}`);
   };
 
@@ -277,7 +365,7 @@
   /**
    * @returns {HTMLElement | null}
    */
-  const getIconContent = () => elementByClass(swalClasses['icon-content']);
+  const getIconContent = () => elementByClass(swalClasses["icon-content"]);
 
   /**
    * @returns {HTMLElement | null}
@@ -287,7 +375,7 @@
   /**
    * @returns {HTMLElement | null}
    */
-  const getHtmlContainer = () => elementByClass(swalClasses['html-container']);
+  const getHtmlContainer = () => elementByClass(swalClasses["html-container"]);
 
   /**
    * @returns {HTMLElement | null}
@@ -297,32 +385,42 @@
   /**
    * @returns {HTMLElement | null}
    */
-  const getProgressSteps = () => elementByClass(swalClasses['progress-steps']);
+  const getProgressSteps = () => elementByClass(swalClasses["progress-steps"]);
 
   /**
    * @returns {HTMLElement | null}
    */
-  const getValidationMessage = () => elementByClass(swalClasses['validation-message']);
+  const getValidationMessage = () =>
+    elementByClass(swalClasses["validation-message"]);
 
   /**
    * @returns {HTMLButtonElement | null}
    */
-  const getConfirmButton = () => /** @type {HTMLButtonElement} */elementBySelector(`.${swalClasses.actions} .${swalClasses.confirm}`);
+  const getConfirmButton = () =>
+    /** @type {HTMLButtonElement} */ elementBySelector(
+      `.${swalClasses.actions} .${swalClasses.confirm}`,
+    );
 
   /**
    * @returns {HTMLButtonElement | null}
    */
-  const getCancelButton = () => /** @type {HTMLButtonElement} */elementBySelector(`.${swalClasses.actions} .${swalClasses.cancel}`);
+  const getCancelButton = () =>
+    /** @type {HTMLButtonElement} */ elementBySelector(
+      `.${swalClasses.actions} .${swalClasses.cancel}`,
+    );
 
   /**
    * @returns {HTMLButtonElement | null}
    */
-  const getDenyButton = () => /** @type {HTMLButtonElement} */elementBySelector(`.${swalClasses.actions} .${swalClasses.deny}`);
+  const getDenyButton = () =>
+    /** @type {HTMLButtonElement} */ elementBySelector(
+      `.${swalClasses.actions} .${swalClasses.deny}`,
+    );
 
   /**
    * @returns {HTMLElement | null}
    */
-  const getInputLabel = () => elementByClass(swalClasses['input-label']);
+  const getInputLabel = () => elementByClass(swalClasses["input-label"]);
 
   /**
    * @returns {HTMLElement | null}
@@ -342,7 +440,8 @@
   /**
    * @returns {HTMLElement | null}
    */
-  const getTimerProgressBar = () => elementByClass(swalClasses['timer-progress-bar']);
+  const getTimerProgressBar = () =>
+    elementByClass(swalClasses["timer-progress-bar"]);
 
   /**
    * @returns {HTMLElement | null}
@@ -375,31 +474,47 @@
       return [];
     }
     /** @type {NodeListOf<HTMLElement>} */
-    const focusableElementsWithTabindex = popup.querySelectorAll('[tabindex]:not([tabindex="-1"]):not([tabindex="0"])');
-    const focusableElementsWithTabindexSorted = Array.from(focusableElementsWithTabindex)
-    // sort according to tabindex
-    .sort((a, b) => {
-      const tabindexA = parseInt(a.getAttribute('tabindex') || '0');
-      const tabindexB = parseInt(b.getAttribute('tabindex') || '0');
-      if (tabindexA > tabindexB) {
-        return 1;
-      } else if (tabindexA < tabindexB) {
-        return -1;
-      }
-      return 0;
-    });
+    const focusableElementsWithTabindex = popup.querySelectorAll(
+      '[tabindex]:not([tabindex="-1"]):not([tabindex="0"])',
+    );
+    const focusableElementsWithTabindexSorted = Array.from(
+      focusableElementsWithTabindex,
+    )
+      // sort according to tabindex
+      .sort((a, b) => {
+        const tabindexA = parseInt(a.getAttribute("tabindex") || "0");
+        const tabindexB = parseInt(b.getAttribute("tabindex") || "0");
+        if (tabindexA > tabindexB) {
+          return 1;
+        } else if (tabindexA < tabindexB) {
+          return -1;
+        }
+        return 0;
+      });
 
     /** @type {NodeListOf<HTMLElement>} */
     const otherFocusableElements = popup.querySelectorAll(focusable);
-    const otherFocusableElementsFiltered = Array.from(otherFocusableElements).filter(el => el.getAttribute('tabindex') !== '-1');
-    return [...new Set(focusableElementsWithTabindexSorted.concat(otherFocusableElementsFiltered))].filter(el => isVisible$1(el));
+    const otherFocusableElementsFiltered = Array.from(
+      otherFocusableElements,
+    ).filter((el) => el.getAttribute("tabindex") !== "-1");
+    return [
+      ...new Set(
+        focusableElementsWithTabindexSorted.concat(
+          otherFocusableElementsFiltered,
+        ),
+      ),
+    ].filter((el) => isVisible$1(el));
   };
 
   /**
    * @returns {boolean}
    */
   const isModal = () => {
-    return hasClass(document.body, swalClasses.shown) && !hasClass(document.body, swalClasses['toast-shown']) && !hasClass(document.body, swalClasses['no-backdrop']);
+    return (
+      hasClass(document.body, swalClasses.shown) &&
+      !hasClass(document.body, swalClasses["toast-shown"]) &&
+      !hasClass(document.body, swalClasses["no-backdrop"])
+    );
   };
 
   /**
@@ -421,7 +536,7 @@
     if (!popup) {
       return false;
     }
-    return popup.hasAttribute('data-loading');
+    return popup.hasAttribute("data-loading");
   };
 
   /**
@@ -432,22 +547,27 @@
    * @param {string} html
    */
   const setInnerHtml = (elem, html) => {
-    elem.textContent = '';
+    elem.textContent = "";
     if (html) {
       const parser = new DOMParser();
       const parsed = parser.parseFromString(html, `text/html`);
-      const head = parsed.querySelector('head');
-      head && Array.from(head.childNodes).forEach(child => {
-        elem.appendChild(child);
-      });
-      const body = parsed.querySelector('body');
-      body && Array.from(body.childNodes).forEach(child => {
-        if (child instanceof HTMLVideoElement || child instanceof HTMLAudioElement) {
-          elem.appendChild(child.cloneNode(true)); // https://github.com/sweetalert2/sweetalert2/issues/2507
-        } else {
+      const head = parsed.querySelector("head");
+      head &&
+        Array.from(head.childNodes).forEach((child) => {
           elem.appendChild(child);
-        }
-      });
+        });
+      const body = parsed.querySelector("body");
+      body &&
+        Array.from(body.childNodes).forEach((child) => {
+          if (
+            child instanceof HTMLVideoElement ||
+            child instanceof HTMLAudioElement
+          ) {
+            elem.appendChild(child.cloneNode(true)); // https://github.com/sweetalert2/sweetalert2/issues/2507
+          } else {
+            elem.appendChild(child);
+          }
+        });
     }
   };
 
@@ -474,8 +594,12 @@
    * @param {SweetAlertOptions} params
    */
   const removeCustomClasses = (elem, params) => {
-    Array.from(elem.classList).forEach(className => {
-      if (!Object.values(swalClasses).includes(className) && !Object.values(iconTypes).includes(className) && !Object.values(params.showClass || {}).includes(className)) {
+    Array.from(elem.classList).forEach((className) => {
+      if (
+        !Object.values(swalClasses).includes(className) &&
+        !Object.values(iconTypes).includes(className) &&
+        !Object.values(params.showClass || {}).includes(className)
+      ) {
         elem.classList.remove(className);
       }
     });
@@ -489,8 +613,13 @@
   const applyCustomClass = (elem, params, className) => {
     removeCustomClasses(elem, params);
     if (params.customClass && params.customClass[className]) {
-      if (typeof params.customClass[className] !== 'string' && !params.customClass[className].forEach) {
-        warn(`Invalid type of customClass.${className}! Expected string or iterable object, got "${typeof params.customClass[className]}"`);
+      if (
+        typeof params.customClass[className] !== "string" &&
+        !params.customClass[className].forEach
+      ) {
+        warn(
+          `Invalid type of customClass.${className}! Expected string or iterable object, got "${typeof params.customClass[className]}"`,
+        );
         return;
       }
       addClass(elem, params.customClass[className]);
@@ -507,32 +636,47 @@
       return null;
     }
     switch (inputClass) {
-      case 'select':
-      case 'textarea':
-      case 'file':
-        return popup.querySelector(`.${swalClasses.popup} > .${swalClasses[inputClass]}`);
-      case 'checkbox':
-        return popup.querySelector(`.${swalClasses.popup} > .${swalClasses.checkbox} input`);
-      case 'radio':
-        return popup.querySelector(`.${swalClasses.popup} > .${swalClasses.radio} input:checked`) || popup.querySelector(`.${swalClasses.popup} > .${swalClasses.radio} input:first-child`);
-      case 'range':
-        return popup.querySelector(`.${swalClasses.popup} > .${swalClasses.range} input`);
+      case "select":
+      case "textarea":
+      case "file":
+        return popup.querySelector(
+          `.${swalClasses.popup} > .${swalClasses[inputClass]}`,
+        );
+      case "checkbox":
+        return popup.querySelector(
+          `.${swalClasses.popup} > .${swalClasses.checkbox} input`,
+        );
+      case "radio":
+        return (
+          popup.querySelector(
+            `.${swalClasses.popup} > .${swalClasses.radio} input:checked`,
+          ) ||
+          popup.querySelector(
+            `.${swalClasses.popup} > .${swalClasses.radio} input:first-child`,
+          )
+        );
+      case "range":
+        return popup.querySelector(
+          `.${swalClasses.popup} > .${swalClasses.range} input`,
+        );
       default:
-        return popup.querySelector(`.${swalClasses.popup} > .${swalClasses.input}`);
+        return popup.querySelector(
+          `.${swalClasses.popup} > .${swalClasses.input}`,
+        );
     }
   };
 
   /**
    * @param {HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement} input
    */
-  const focusInput = input => {
+  const focusInput = (input) => {
     input.focus();
 
     // place cursor at end of text in text input
-    if (input.type !== 'file') {
+    if (input.type !== "file") {
       // http://stackoverflow.com/a/2345915
       const val = input.value;
-      input.value = '';
+      input.value = "";
       input.value = val;
     }
   };
@@ -546,16 +690,20 @@
     if (!target || !classList) {
       return;
     }
-    if (typeof classList === 'string') {
+    if (typeof classList === "string") {
       classList = classList.split(/\s+/).filter(Boolean);
     }
-    classList.forEach(className => {
+    classList.forEach((className) => {
       if (Array.isArray(target)) {
-        target.forEach(elem => {
-          condition ? elem.classList.add(className) : elem.classList.remove(className);
+        target.forEach((elem) => {
+          condition
+            ? elem.classList.add(className)
+            : elem.classList.remove(className);
         });
       } else {
-        condition ? target.classList.add(className) : target.classList.remove(className);
+        condition
+          ? target.classList.add(className)
+          : target.classList.remove(className);
       }
     });
   };
@@ -603,7 +751,7 @@
       value = parseInt(value);
     }
     if (value || parseInt(value) === 0) {
-      elem.style[property] = typeof value === 'number' ? `${value}px` : value;
+      elem.style[property] = typeof value === "number" ? `${value}px` : value;
     } else {
       elem.style.removeProperty(property);
     }
@@ -614,15 +762,18 @@
    * @param {string} display
    */
   const show = function (elem) {
-    let display = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'flex';
+    let display =
+      arguments.length > 1 && arguments[1] !== undefined
+        ? arguments[1]
+        : "flex";
     elem && (elem.style.display = display);
   };
 
   /**
    * @param {HTMLElement | null} elem
    */
-  const hide = elem => {
-    elem && (elem.style.display = 'none');
+  const hide = (elem) => {
+    elem && (elem.style.display = "none");
   };
 
   /**
@@ -645,7 +796,10 @@
    * @param {string} display
    */
   const toggle = function (elem, condition) {
-    let display = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'flex';
+    let display =
+      arguments.length > 2 && arguments[2] !== undefined
+        ? arguments[2]
+        : "flex";
     condition ? show(elem, display) : hide(elem);
   };
 
@@ -655,18 +809,25 @@
    * @param {HTMLElement} elem
    * @returns {boolean}
    */
-  const isVisible$1 = elem => !!(elem && (elem.offsetWidth || elem.offsetHeight || elem.getClientRects().length));
+  const isVisible$1 = (elem) =>
+    !!(
+      elem &&
+      (elem.offsetWidth || elem.offsetHeight || elem.getClientRects().length)
+    );
 
   /**
    * @returns {boolean}
    */
-  const allButtonsAreHidden = () => !isVisible$1(getConfirmButton()) && !isVisible$1(getDenyButton()) && !isVisible$1(getCancelButton());
+  const allButtonsAreHidden = () =>
+    !isVisible$1(getConfirmButton()) &&
+    !isVisible$1(getDenyButton()) &&
+    !isVisible$1(getCancelButton());
 
   /**
    * @param {HTMLElement} elem
    * @returns {boolean}
    */
-  const isScrollable = elem => !!(elem.scrollHeight > elem.clientHeight);
+  const isScrollable = (elem) => !!(elem.scrollHeight > elem.clientHeight);
 
   /**
    * borrowed from https://stackoverflow.com/a/46352119
@@ -674,10 +835,14 @@
    * @param {HTMLElement} elem
    * @returns {boolean}
    */
-  const hasCssAnimation = elem => {
+  const hasCssAnimation = (elem) => {
     const style = window.getComputedStyle(elem);
-    const animDuration = parseFloat(style.getPropertyValue('animation-duration') || '0');
-    const transDuration = parseFloat(style.getPropertyValue('transition-duration') || '0');
+    const animDuration = parseFloat(
+      style.getPropertyValue("animation-duration") || "0",
+    );
+    const transDuration = parseFloat(
+      style.getPropertyValue("transition-duration") || "0",
+    );
     return animDuration > 0 || transDuration > 0;
   };
 
@@ -686,26 +851,32 @@
    * @param {boolean} reset
    */
   const animateTimerProgressBar = function (timer) {
-    let reset = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+    let reset =
+      arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
     const timerProgressBar = getTimerProgressBar();
     if (isVisible$1(timerProgressBar)) {
       if (reset) {
-        timerProgressBar.style.transition = 'none';
-        timerProgressBar.style.width = '100%';
+        timerProgressBar.style.transition = "none";
+        timerProgressBar.style.width = "100%";
       }
       setTimeout(() => {
         timerProgressBar.style.transition = `width ${timer / 1000}s linear`;
-        timerProgressBar.style.width = '0%';
+        timerProgressBar.style.width = "0%";
       }, 10);
     }
   };
   const stopTimerProgressBar = () => {
     const timerProgressBar = getTimerProgressBar();
-    const timerProgressBarWidth = parseInt(window.getComputedStyle(timerProgressBar).width);
-    timerProgressBar.style.removeProperty('transition');
-    timerProgressBar.style.width = '100%';
-    const timerProgressBarFullWidth = parseInt(window.getComputedStyle(timerProgressBar).width);
-    const timerProgressBarPercent = timerProgressBarWidth / timerProgressBarFullWidth * 100;
+    const timerProgressBarWidth = parseInt(
+      window.getComputedStyle(timerProgressBar).width,
+    );
+    timerProgressBar.style.removeProperty("transition");
+    timerProgressBar.style.width = "100%";
+    const timerProgressBarFullWidth = parseInt(
+      window.getComputedStyle(timerProgressBar).width,
+    );
+    const timerProgressBarPercent =
+      (timerProgressBarWidth / timerProgressBarFullWidth) * 100;
     timerProgressBar.style.width = `${timerProgressBarPercent}%`;
   };
 
@@ -714,16 +885,17 @@
    *
    * @returns {boolean}
    */
-  const isNodeEnv = () => typeof window === 'undefined' || typeof document === 'undefined';
+  const isNodeEnv = () =>
+    typeof window === "undefined" || typeof document === "undefined";
 
   const sweetHTML = `
- <div aria-labelledby="${swalClasses.title}" aria-describedby="${swalClasses['html-container']}" class="${swalClasses.popup}" tabindex="-1">
+ <div aria-labelledby="${swalClasses.title}" aria-describedby="${swalClasses["html-container"]}" class="${swalClasses.popup}" tabindex="-1">
    <button type="button" class="${swalClasses.close}"></button>
-   <ul class="${swalClasses['progress-steps']}"></ul>
+   <ul class="${swalClasses["progress-steps"]}"></ul>
    <div class="${swalClasses.icon}"></div>
    <img class="${swalClasses.image}" />
    <h2 class="${swalClasses.title}" id="${swalClasses.title}"></h2>
-   <div class="${swalClasses['html-container']}" id="${swalClasses['html-container']}"></div>
+   <div class="${swalClasses["html-container"]}" id="${swalClasses["html-container"]}"></div>
    <input class="${swalClasses.input}" id="${swalClasses.input}" />
    <input type="file" class="${swalClasses.file}" />
    <div class="${swalClasses.range}">
@@ -737,7 +909,7 @@
      <span class="${swalClasses.label}"></span>
    </label>
    <textarea class="${swalClasses.textarea}" id="${swalClasses.textarea}"></textarea>
-   <div class="${swalClasses['validation-message']}" id="${swalClasses['validation-message']}"></div>
+   <div class="${swalClasses["validation-message"]}" id="${swalClasses["validation-message"]}"></div>
    <div class="${swalClasses.actions}">
      <div class="${swalClasses.loader}"></div>
      <button type="button" class="${swalClasses.confirm}"></button>
@@ -745,11 +917,11 @@
      <button type="button" class="${swalClasses.cancel}"></button>
    </div>
    <div class="${swalClasses.footer}"></div>
-   <div class="${swalClasses['timer-progress-bar-container']}">
-     <div class="${swalClasses['timer-progress-bar']}"></div>
+   <div class="${swalClasses["timer-progress-bar-container"]}">
+     <div class="${swalClasses["timer-progress-bar"]}"></div>
    </div>
  </div>
-`.replace(/(^|\n)\s*/g, '');
+`.replace(/(^|\n)\s*/g, "");
 
   /**
    * @returns {boolean}
@@ -760,7 +932,14 @@
       return false;
     }
     oldContainer.remove();
-    removeClass([document.documentElement, document.body], [swalClasses['no-backdrop'], swalClasses['toast-shown'], swalClasses['has-column']]);
+    removeClass(
+      [document.documentElement, document.body],
+      [
+        swalClasses["no-backdrop"],
+        swalClasses["toast-shown"],
+        swalClasses["has-column"],
+      ],
+    );
     return true;
   };
   const resetValidationMessage$1 = () => {
@@ -797,25 +976,26 @@
    * @param {string | HTMLElement} target
    * @returns {HTMLElement}
    */
-  const getTarget = target => typeof target === 'string' ? document.querySelector(target) : target;
+  const getTarget = (target) =>
+    typeof target === "string" ? document.querySelector(target) : target;
 
   /**
    * @param {SweetAlertOptions} params
    */
-  const setupAccessibility = params => {
+  const setupAccessibility = (params) => {
     const popup = getPopup();
-    popup.setAttribute('role', params.toast ? 'alert' : 'dialog');
-    popup.setAttribute('aria-live', params.toast ? 'polite' : 'assertive');
+    popup.setAttribute("role", params.toast ? "alert" : "dialog");
+    popup.setAttribute("aria-live", params.toast ? "polite" : "assertive");
     if (!params.toast) {
-      popup.setAttribute('aria-modal', 'true');
+      popup.setAttribute("aria-modal", "true");
     }
   };
 
   /**
    * @param {HTMLElement} targetElement
    */
-  const setupRTL = targetElement => {
-    if (window.getComputedStyle(targetElement).direction === 'rtl') {
+  const setupRTL = (targetElement) => {
+    if (window.getComputedStyle(targetElement).direction === "rtl") {
       addClass(getContainer(), swalClasses.rtl);
     }
   };
@@ -825,19 +1005,19 @@
    *
    * @param {SweetAlertOptions} params
    */
-  const init = params => {
+  const init = (params) => {
     // Clean up the old popup container if it exists
     const oldContainerExisted = resetOldContainer();
 
     /* istanbul ignore if */
     if (isNodeEnv()) {
-      error('SweetAlert2 requires document to initialize');
+      error("SweetAlert2 requires document to initialize");
       return;
     }
-    const container = document.createElement('div');
+    const container = document.createElement("div");
     container.className = swalClasses.container;
     if (oldContainerExisted) {
-      addClass(container, swalClasses['no-transition']);
+      addClass(container, swalClasses["no-transition"]);
     }
     setInnerHtml(container, sweetHTML);
     const targetElement = getTarget(params.target);
@@ -858,7 +1038,7 @@
     }
 
     // Object
-    else if (typeof param === 'object') {
+    else if (typeof param === "object") {
       handleObject(param, target);
     }
 
@@ -889,9 +1069,9 @@
    * @param {any} elem
    */
   const handleJqueryElem = (target, elem) => {
-    target.textContent = '';
+    target.textContent = "";
     if (0 in elem) {
-      for (let i = 0; (i in elem); i++) {
+      for (let i = 0; i in elem; i++) {
         target.appendChild(elem[i].cloneNode(true));
       }
     } else {
@@ -908,15 +1088,18 @@
     if (isNodeEnv()) {
       return false;
     }
-    const testEl = document.createElement('div');
+    const testEl = document.createElement("div");
     const transEndEventNames = {
-      WebkitAnimation: 'webkitAnimationEnd',
+      WebkitAnimation: "webkitAnimationEnd",
       // Chrome, Safari and Opera
-      animation: 'animationend' // Standard syntax
+      animation: "animationend", // Standard syntax
     };
 
     for (const i in transEndEventNames) {
-      if (Object.prototype.hasOwnProperty.call(transEndEventNames, i) && typeof testEl.style[i] !== 'undefined') {
+      if (
+        Object.prototype.hasOwnProperty.call(transEndEventNames, i) &&
+        typeof testEl.style[i] !== "undefined"
+      ) {
         return transEndEventNames[i];
       }
     }
@@ -935,21 +1118,25 @@
     }
 
     // Actions (buttons) wrapper
-    if (!params.showConfirmButton && !params.showDenyButton && !params.showCancelButton) {
+    if (
+      !params.showConfirmButton &&
+      !params.showDenyButton &&
+      !params.showCancelButton
+    ) {
       hide(actions);
     } else {
       show(actions);
     }
 
     // Custom class
-    applyCustomClass(actions, params, 'actions');
+    applyCustomClass(actions, params, "actions");
 
     // Render all the buttons
     renderButtons(actions, loader, params);
 
     // Loader
-    setInnerHtml(loader, params.loaderHtml || '');
-    applyCustomClass(loader, params, 'loader');
+    setInnerHtml(loader, params.loaderHtml || "");
+    applyCustomClass(loader, params, "loader");
   };
 
   /**
@@ -966,9 +1153,9 @@
     }
 
     // Render buttons
-    renderButton(confirmButton, 'confirm', params);
-    renderButton(denyButton, 'deny', params);
-    renderButton(cancelButton, 'cancel', params);
+    renderButton(confirmButton, "confirm", params);
+    renderButton(denyButton, "deny", params);
+    renderButton(cancelButton, "cancel", params);
     handleButtonsStyling(confirmButton, denyButton, cancelButton, params);
     if (params.reverseButtons) {
       if (params.toast) {
@@ -988,9 +1175,17 @@
    * @param {HTMLElement} cancelButton
    * @param {SweetAlertOptions} params
    */
-  function handleButtonsStyling(confirmButton, denyButton, cancelButton, params) {
+  function handleButtonsStyling(
+    confirmButton,
+    denyButton,
+    cancelButton,
+    params,
+  ) {
     if (!params.buttonsStyling) {
-      removeClass([confirmButton, denyButton, cancelButton], swalClasses.styled);
+      removeClass(
+        [confirmButton, denyButton, cancelButton],
+        swalClasses.styled,
+      );
       return;
     }
     addClass([confirmButton, denyButton, cancelButton], swalClasses.styled);
@@ -998,15 +1193,15 @@
     // Buttons background colors
     if (params.confirmButtonColor) {
       confirmButton.style.backgroundColor = params.confirmButtonColor;
-      addClass(confirmButton, swalClasses['default-outline']);
+      addClass(confirmButton, swalClasses["default-outline"]);
     }
     if (params.denyButtonColor) {
       denyButton.style.backgroundColor = params.denyButtonColor;
-      addClass(denyButton, swalClasses['default-outline']);
+      addClass(denyButton, swalClasses["default-outline"]);
     }
     if (params.cancelButtonColor) {
       cancelButton.style.backgroundColor = params.cancelButtonColor;
-      addClass(cancelButton, swalClasses['default-outline']);
+      addClass(cancelButton, swalClasses["default-outline"]);
     }
   }
 
@@ -1016,10 +1211,16 @@
    * @param {SweetAlertOptions} params
    */
   function renderButton(button, buttonType, params) {
-    const buttonName = /** @type {'Confirm' | 'Deny' | 'Cancel'} */capitalizeFirstLetter(buttonType);
-    toggle(button, params[`show${buttonName}Button`], 'inline-block');
-    setInnerHtml(button, params[`${buttonType}ButtonText`] || ''); // Set caption text
-    button.setAttribute('aria-label', params[`${buttonType}ButtonAriaLabel`] || ''); // ARIA label
+    const buttonName =
+      /** @type {'Confirm' | 'Deny' | 'Cancel'} */ capitalizeFirstLetter(
+        buttonType,
+      );
+    toggle(button, params[`show${buttonName}Button`], "inline-block");
+    setInnerHtml(button, params[`${buttonType}ButtonText`] || ""); // Set caption text
+    button.setAttribute(
+      "aria-label",
+      params[`${buttonType}ButtonAriaLabel`] || "",
+    ); // ARIA label
 
     // Add buttons custom classes
     button.className = swalClasses[buttonType];
@@ -1035,12 +1236,12 @@
     if (!closeButton) {
       return;
     }
-    setInnerHtml(closeButton, params.closeButtonHtml || '');
+    setInnerHtml(closeButton, params.closeButtonHtml || "");
 
     // Custom class
-    applyCustomClass(closeButton, params, 'closeButton');
+    applyCustomClass(closeButton, params, "closeButton");
     toggle(closeButton, params.showCloseButton);
-    closeButton.setAttribute('aria-label', params.closeButtonAriaLabel || '');
+    closeButton.setAttribute("aria-label", params.closeButtonAriaLabel || "");
   };
 
   /**
@@ -1057,7 +1258,7 @@
     handleGrowParam(container, params.grow);
 
     // Custom class
-    applyCustomClass(container, params, 'container');
+    applyCustomClass(container, params, "container");
   };
 
   /**
@@ -1065,10 +1266,13 @@
    * @param {SweetAlertOptions['backdrop']} backdrop
    */
   function handleBackdropParam(container, backdrop) {
-    if (typeof backdrop === 'string') {
+    if (typeof backdrop === "string") {
       container.style.background = backdrop;
     } else if (!backdrop) {
-      addClass([document.documentElement, document.body], swalClasses['no-backdrop']);
+      addClass(
+        [document.documentElement, document.body],
+        swalClasses["no-backdrop"],
+      );
     }
   }
 
@@ -1101,9 +1305,16 @@
 
   /// <reference path="../../../../sweetalert2.d.ts"/>
 
-
   /** @type {InputClass[]} */
-  const inputClasses = ['input', 'file', 'range', 'select', 'radio', 'checkbox', 'textarea'];
+  const inputClasses = [
+    "input",
+    "file",
+    "range",
+    "select",
+    "radio",
+    "checkbox",
+    "textarea",
+  ];
 
   /**
    * @param {SweetAlert} instance
@@ -1113,8 +1324,11 @@
     const popup = getPopup();
     const innerParams = privateProps.innerParams.get(instance);
     const rerender = !innerParams || params.input !== innerParams.input;
-    inputClasses.forEach(inputClass => {
-      const inputContainer = getDirectChildByClass(popup, swalClasses[inputClass]);
+    inputClasses.forEach((inputClass) => {
+      const inputContainer = getDirectChildByClass(
+        popup,
+        swalClasses[inputClass],
+      );
 
       // set attributes
       setAttributes(inputClass, params.inputAttributes);
@@ -1137,9 +1351,11 @@
   /**
    * @param {SweetAlertOptions} params
    */
-  const showInput = params => {
+  const showInput = (params) => {
     if (!renderInputType[params.input]) {
-      error(`Unexpected type of input! Expected "text", "email", "password", "number", "tel", "select", "radio", "checkbox", "textarea", "file" or "url", got "${params.input}"`);
+      error(
+        `Unexpected type of input! Expected "text", "email", "password", "number", "tel", "select", "radio", "checkbox", "textarea", "file" or "url", got "${params.input}"`,
+      );
       return;
     }
     const inputContainer = getInputContainer(params.input);
@@ -1157,10 +1373,10 @@
   /**
    * @param {HTMLInputElement} input
    */
-  const removeAttributes = input => {
+  const removeAttributes = (input) => {
     for (let i = 0; i < input.attributes.length; i++) {
       const attrName = input.attributes[i].name;
-      if (!['id', 'type', 'value', 'style'].includes(attrName)) {
+      if (!["id", "type", "value", "style"].includes(attrName)) {
         input.removeAttribute(attrName);
       }
     }
@@ -1184,9 +1400,9 @@
   /**
    * @param {SweetAlertOptions} params
    */
-  const setCustomClass = params => {
+  const setCustomClass = (params) => {
     const inputContainer = getInputContainer(params.input);
-    if (typeof params.customClass === 'object') {
+    if (typeof params.customClass === "object") {
       addClass(inputContainer, params.customClass.input);
     }
   };
@@ -1208,15 +1424,15 @@
    */
   const setInputLabel = (input, prependTo, params) => {
     if (params.inputLabel) {
-      const label = document.createElement('label');
-      const labelClass = swalClasses['input-label'];
-      label.setAttribute('for', input.id);
+      const label = document.createElement("label");
+      const labelClass = swalClasses["input-label"];
+      label.setAttribute("for", input.id);
       label.className = labelClass;
-      if (typeof params.customClass === 'object') {
+      if (typeof params.customClass === "object") {
         addClass(label, params.customClass.inputLabel);
       }
       label.innerText = params.inputLabel;
-      prependTo.insertAdjacentElement('beforebegin', label);
+      prependTo.insertAdjacentElement("beforebegin", label);
     }
   };
 
@@ -1224,8 +1440,11 @@
    * @param {SweetAlertOptions['input']} inputType
    * @returns {HTMLElement}
    */
-  const getInputContainer = inputType => {
-    return getDirectChildByClass(getPopup(), swalClasses[inputType] || swalClasses.input);
+  const getInputContainer = (inputType) => {
+    return getDirectChildByClass(
+      getPopup(),
+      swalClasses[inputType] || swalClasses.input,
+    );
   };
 
   /**
@@ -1233,10 +1452,12 @@
    * @param {SweetAlertOptions['inputValue']} inputValue
    */
   const checkAndSetInputValue = (input, inputValue) => {
-    if (['string', 'number'].includes(typeof inputValue)) {
+    if (["string", "number"].includes(typeof inputValue)) {
       input.value = `${inputValue}`;
     } else if (!isPromise(inputValue)) {
-      warn(`Unexpected type of inputValue! Expected "string", "number" or "Promise", got "${typeof inputValue}"`);
+      warn(
+        `Unexpected type of inputValue! Expected "string", "number" or "Promise", got "${typeof inputValue}"`,
+      );
     }
   };
 
@@ -1248,13 +1469,19 @@
    * @param {SweetAlertOptions} params
    * @returns {HTMLInputElement}
    */
-  renderInputType.text = renderInputType.email = renderInputType.password = renderInputType.number = renderInputType.tel = renderInputType.url = (input, params) => {
-    checkAndSetInputValue(input, params.inputValue);
-    setInputLabel(input, input, params);
-    setInputPlaceholder(input, params);
-    input.type = params.input;
-    return input;
-  };
+  renderInputType.text =
+    renderInputType.email =
+    renderInputType.password =
+    renderInputType.number =
+    renderInputType.tel =
+    renderInputType.url =
+      (input, params) => {
+        checkAndSetInputValue(input, params.inputValue);
+        setInputLabel(input, input, params);
+        setInputPlaceholder(input, params);
+        input.type = params.input;
+        return input;
+      };
 
   /**
    * @param {HTMLInputElement} input
@@ -1273,8 +1500,8 @@
    * @returns {HTMLInputElement}
    */
   renderInputType.range = (range, params) => {
-    const rangeInput = range.querySelector('input');
-    const rangeOutput = range.querySelector('output');
+    const rangeInput = range.querySelector("input");
+    const rangeOutput = range.querySelector("output");
     checkAndSetInputValue(rangeInput, params.inputValue);
     rangeInput.type = params.input;
     checkAndSetInputValue(rangeOutput, params.inputValue);
@@ -1288,11 +1515,11 @@
    * @returns {HTMLSelectElement}
    */
   renderInputType.select = (select, params) => {
-    select.textContent = '';
+    select.textContent = "";
     if (params.inputPlaceholder) {
-      const placeholder = document.createElement('option');
+      const placeholder = document.createElement("option");
       setInnerHtml(placeholder, params.inputPlaceholder);
-      placeholder.value = '';
+      placeholder.value = "";
       placeholder.disabled = true;
       placeholder.selected = true;
       select.appendChild(placeholder);
@@ -1305,8 +1532,8 @@
    * @param {HTMLInputElement} radio
    * @returns {HTMLInputElement}
    */
-  renderInputType.radio = radio => {
-    radio.textContent = '';
+  renderInputType.radio = (radio) => {
+    radio.textContent = "";
     return radio;
   };
 
@@ -1316,10 +1543,10 @@
    * @returns {HTMLInputElement}
    */
   renderInputType.checkbox = (checkboxContainer, params) => {
-    const checkbox = getInput$1(getPopup(), 'checkbox');
-    checkbox.value = '1';
+    const checkbox = getInput$1(getPopup(), "checkbox");
+    checkbox.value = "1";
     checkbox.checked = Boolean(params.inputValue);
-    const label = checkboxContainer.querySelector('span');
+    const label = checkboxContainer.querySelector("span");
     setInnerHtml(label, params.inputPlaceholder);
     return checkbox;
   };
@@ -1338,13 +1565,17 @@
      * @param {HTMLElement} el
      * @returns {number}
      */
-    const getMargin = el => parseInt(window.getComputedStyle(el).marginLeft) + parseInt(window.getComputedStyle(el).marginRight);
+    const getMargin = (el) =>
+      parseInt(window.getComputedStyle(el).marginLeft) +
+      parseInt(window.getComputedStyle(el).marginRight);
 
     // https://github.com/sweetalert2/sweetalert2/issues/2291
     setTimeout(() => {
       // https://github.com/sweetalert2/sweetalert2/issues/1699
-      if ('MutationObserver' in window) {
-        const initialPopupWidth = parseInt(window.getComputedStyle(getPopup()).width);
+      if ("MutationObserver" in window) {
+        const initialPopupWidth = parseInt(
+          window.getComputedStyle(getPopup()).width,
+        );
         const textareaResizeHandler = () => {
           // check if texarea is still in document (i.e. popup wasn't closed in the meantime)
           if (!document.body.contains(textarea)) {
@@ -1354,12 +1585,12 @@
           if (textareaWidth > initialPopupWidth) {
             getPopup().style.width = `${textareaWidth}px`;
           } else {
-            applyNumericalStyle(getPopup(), 'width', params.width);
+            applyNumericalStyle(getPopup(), "width", params.width);
           }
         };
         new MutationObserver(textareaResizeHandler).observe(textarea, {
           attributes: true,
-          attributeFilter: ['style']
+          attributeFilter: ["style"],
         });
       }
     });
@@ -1375,18 +1606,18 @@
     if (!htmlContainer) {
       return;
     }
-    applyCustomClass(htmlContainer, params, 'htmlContainer');
+    applyCustomClass(htmlContainer, params, "htmlContainer");
 
     // Content as HTML
     if (params.html) {
       parseHtmlToContainer(params.html, htmlContainer);
-      show(htmlContainer, 'block');
+      show(htmlContainer, "block");
     }
 
     // Content as plain text
     else if (params.text) {
       htmlContainer.textContent = params.text;
-      show(htmlContainer, 'block');
+      show(htmlContainer, "block");
     }
 
     // No content
@@ -1411,7 +1642,7 @@
     }
 
     // Custom class
-    applyCustomClass(footer, params, 'footer');
+    applyCustomClass(footer, params, "footer");
   };
 
   /**
@@ -1437,7 +1668,9 @@
       return;
     }
     if (params.icon && Object.keys(iconTypes).indexOf(params.icon) === -1) {
-      error(`Unknown icon! Expected "success", "error", "warning", "info" or "question", got "${params.icon}"`);
+      error(
+        `Unknown icon! Expected "success", "error", "warning", "info" or "question", got "${params.icon}"`,
+      );
       hide(icon);
       return;
     }
@@ -1470,7 +1703,7 @@
     adjustSuccessIconBackgroundColor();
 
     // Custom class
-    applyCustomClass(icon, params, 'icon');
+    applyCustomClass(icon, params, "icon");
   };
 
   // Adjust success icon background color to match the popup background color
@@ -1479,9 +1712,13 @@
     if (!popup) {
       return;
     }
-    const popupBackgroundColor = window.getComputedStyle(popup).getPropertyValue('background-color');
+    const popupBackgroundColor = window
+      .getComputedStyle(popup)
+      .getPropertyValue("background-color");
     /** @type {NodeListOf<HTMLElement>} */
-    const successIconParts = popup.querySelectorAll('[class^=swal2-success-circular-line], .swal2-success-fix');
+    const successIconParts = popup.querySelectorAll(
+      "[class^=swal2-success-circular-line], .swal2-success-fix",
+    );
     for (let i = 0; i < successIconParts.length; i++) {
       successIconParts[i].style.backgroundColor = popupBackgroundColor;
     }
@@ -1508,19 +1745,19 @@
       return;
     }
     let oldContent = icon.innerHTML;
-    let newContent = '';
+    let newContent = "";
     if (params.iconHtml) {
       newContent = iconContent(params.iconHtml);
-    } else if (params.icon === 'success') {
+    } else if (params.icon === "success") {
       newContent = successIconHtml;
-      oldContent = oldContent.replace(/ style=".*?"/g, ''); // undo adjustSuccessIconBackgroundColor()
-    } else if (params.icon === 'error') {
+      oldContent = oldContent.replace(/ style=".*?"/g, ""); // undo adjustSuccessIconBackgroundColor()
+    } else if (params.icon === "error") {
       newContent = errorIconHtml;
     } else if (params.icon) {
       const defaultIconHtml = {
-        question: '?',
-        warning: '!',
-        info: 'i'
+        question: "?",
+        warning: "!",
+        info: "i",
       };
       newContent = iconContent(defaultIconHtml[params.icon]);
     }
@@ -1539,17 +1776,23 @@
     }
     icon.style.color = params.iconColor;
     icon.style.borderColor = params.iconColor;
-    for (const sel of ['.swal2-success-line-tip', '.swal2-success-line-long', '.swal2-x-mark-line-left', '.swal2-x-mark-line-right']) {
-      setStyle(icon, sel, 'backgroundColor', params.iconColor);
+    for (const sel of [
+      ".swal2-success-line-tip",
+      ".swal2-success-line-long",
+      ".swal2-x-mark-line-left",
+      ".swal2-x-mark-line-right",
+    ]) {
+      setStyle(icon, sel, "backgroundColor", params.iconColor);
     }
-    setStyle(icon, '.swal2-success-ring', 'borderColor', params.iconColor);
+    setStyle(icon, ".swal2-success-ring", "borderColor", params.iconColor);
   };
 
   /**
    * @param {string} content
    * @returns {string}
    */
-  const iconContent = content => `<div class="${swalClasses['icon-content']}">${content}</div>`;
+  const iconContent = (content) =>
+    `<div class="${swalClasses["icon-content"]}">${content}</div>`;
 
   /**
    * @param {SweetAlert} instance
@@ -1564,19 +1807,19 @@
       hide(image);
       return;
     }
-    show(image, '');
+    show(image, "");
 
     // Src, alt
-    image.setAttribute('src', params.imageUrl);
-    image.setAttribute('alt', params.imageAlt || '');
+    image.setAttribute("src", params.imageUrl);
+    image.setAttribute("alt", params.imageAlt || "");
 
     // Width, height
-    applyNumericalStyle(image, 'width', params.imageWidth);
-    applyNumericalStyle(image, 'height', params.imageHeight);
+    applyNumericalStyle(image, "width", params.imageWidth);
+    applyNumericalStyle(image, "height", params.imageHeight);
 
     // Class
     image.className = swalClasses.image;
-    applyCustomClass(image, params, 'image');
+    applyCustomClass(image, params, "image");
   };
 
   /**
@@ -1593,16 +1836,16 @@
     // Width
     // https://github.com/sweetalert2/sweetalert2/issues/2170
     if (params.toast) {
-      applyNumericalStyle(container, 'width', params.width);
-      popup.style.width = '100%';
+      applyNumericalStyle(container, "width", params.width);
+      popup.style.width = "100%";
       const loader = getLoader();
       loader && popup.insertBefore(loader, getIcon());
     } else {
-      applyNumericalStyle(popup, 'width', params.width);
+      applyNumericalStyle(popup, "width", params.width);
     }
 
     // Padding
-    applyNumericalStyle(popup, 'padding', params.padding);
+    applyNumericalStyle(popup, "padding", params.padding);
 
     // Color
     if (params.color) {
@@ -1626,17 +1869,20 @@
   const addClasses$1 = (popup, params) => {
     const showClass = params.showClass || {};
     // Default Class + showClass when updating Swal.update({})
-    popup.className = `${swalClasses.popup} ${isVisible$1(popup) ? showClass.popup : ''}`;
+    popup.className = `${swalClasses.popup} ${isVisible$1(popup) ? showClass.popup : ""}`;
     if (params.toast) {
-      addClass([document.documentElement, document.body], swalClasses['toast-shown']);
+      addClass(
+        [document.documentElement, document.body],
+        swalClasses["toast-shown"],
+      );
       addClass(popup, swalClasses.toast);
     } else {
       addClass(popup, swalClasses.modal);
     }
 
     // Custom class
-    applyCustomClass(popup, params, 'popup');
-    if (typeof params.customClass === 'string') {
+    applyCustomClass(popup, params, "popup");
+    if (typeof params.customClass === "string") {
       addClass(popup, params.customClass);
     }
 
@@ -1655,24 +1901,28 @@
     if (!progressStepsContainer) {
       return;
     }
-    const {
-      progressSteps,
-      currentProgressStep
-    } = params;
-    if (!progressSteps || progressSteps.length === 0 || currentProgressStep === undefined) {
+    const { progressSteps, currentProgressStep } = params;
+    if (
+      !progressSteps ||
+      progressSteps.length === 0 ||
+      currentProgressStep === undefined
+    ) {
       hide(progressStepsContainer);
       return;
     }
     show(progressStepsContainer);
-    progressStepsContainer.textContent = '';
+    progressStepsContainer.textContent = "";
     if (currentProgressStep >= progressSteps.length) {
-      warn('Invalid currentProgressStep parameter, it should be less than progressSteps.length ' + '(currentProgressStep like JS arrays starts from 0)');
+      warn(
+        "Invalid currentProgressStep parameter, it should be less than progressSteps.length " +
+          "(currentProgressStep like JS arrays starts from 0)",
+      );
     }
     progressSteps.forEach((step, index) => {
       const stepEl = createStepElement(step);
       progressStepsContainer.appendChild(stepEl);
       if (index === currentProgressStep) {
-        addClass(stepEl, swalClasses['active-progress-step']);
+        addClass(stepEl, swalClasses["active-progress-step"]);
       }
       if (index !== progressSteps.length - 1) {
         const lineEl = createLineElement(params);
@@ -1685,9 +1935,9 @@
    * @param {string} step
    * @returns {HTMLLIElement}
    */
-  const createStepElement = step => {
-    const stepEl = document.createElement('li');
-    addClass(stepEl, swalClasses['progress-step']);
+  const createStepElement = (step) => {
+    const stepEl = document.createElement("li");
+    addClass(stepEl, swalClasses["progress-step"]);
     setInnerHtml(stepEl, step);
     return stepEl;
   };
@@ -1696,11 +1946,11 @@
    * @param {SweetAlertOptions} params
    * @returns {HTMLLIElement}
    */
-  const createLineElement = params => {
-    const lineEl = document.createElement('li');
-    addClass(lineEl, swalClasses['progress-step-line']);
+  const createLineElement = (params) => {
+    const lineEl = document.createElement("li");
+    addClass(lineEl, swalClasses["progress-step-line"]);
     if (params.progressStepsDistance) {
-      applyNumericalStyle(lineEl, 'width', params.progressStepsDistance);
+      applyNumericalStyle(lineEl, "width", params.progressStepsDistance);
     }
     return lineEl;
   };
@@ -1714,7 +1964,7 @@
     if (!title) {
       return;
     }
-    toggle(title, params.title || params.titleText, 'block');
+    toggle(title, params.title || params.titleText, "block");
     if (params.title) {
       parseHtmlToContainer(params.title, title);
     }
@@ -1723,7 +1973,7 @@
     }
 
     // Custom class
-    applyCustomClass(title, params, 'title');
+    applyCustomClass(title, params, "title");
   };
 
   /**
@@ -1742,7 +1992,7 @@
     renderActions(instance, params);
     renderFooter(instance, params);
     const popup = getPopup();
-    if (typeof params.didRender === 'function' && popup) {
+    if (typeof params.didRender === "function" && popup) {
       params.didRender(popup);
     }
   };
@@ -1773,21 +2023,25 @@
 
   /** @type {Record<DismissReason, DismissReason>} */
   const DismissReason = Object.freeze({
-    cancel: 'cancel',
-    backdrop: 'backdrop',
-    close: 'close',
-    esc: 'esc',
-    timer: 'timer'
+    cancel: "cancel",
+    backdrop: "backdrop",
+    close: "close",
+    esc: "esc",
+    timer: "timer",
   });
 
   /**
    * @param {GlobalState} globalState
    */
-  const removeKeydownHandler = globalState => {
+  const removeKeydownHandler = (globalState) => {
     if (globalState.keydownTarget && globalState.keydownHandlerAdded) {
-      globalState.keydownTarget.removeEventListener('keydown', globalState.keydownHandler, {
-        capture: globalState.keydownListenerCapture
-      });
+      globalState.keydownTarget.removeEventListener(
+        "keydown",
+        globalState.keydownHandler,
+        {
+          capture: globalState.keydownListenerCapture,
+        },
+      );
       globalState.keydownHandlerAdded = false;
     }
   };
@@ -1798,15 +2052,27 @@
    * @param {SweetAlertOptions} innerParams
    * @param {*} dismissWith
    */
-  const addKeydownHandler = (instance, globalState, innerParams, dismissWith) => {
+  const addKeydownHandler = (
+    instance,
+    globalState,
+    innerParams,
+    dismissWith,
+  ) => {
     removeKeydownHandler(globalState);
     if (!innerParams.toast) {
-      globalState.keydownHandler = e => keydownHandler(instance, e, dismissWith);
-      globalState.keydownTarget = innerParams.keydownListenerCapture ? window : getPopup();
+      globalState.keydownHandler = (e) =>
+        keydownHandler(instance, e, dismissWith);
+      globalState.keydownTarget = innerParams.keydownListenerCapture
+        ? window
+        : getPopup();
       globalState.keydownListenerCapture = innerParams.keydownListenerCapture;
-      globalState.keydownTarget.addEventListener('keydown', globalState.keydownHandler, {
-        capture: globalState.keydownListenerCapture
-      });
+      globalState.keydownTarget.addEventListener(
+        "keydown",
+        globalState.keydownHandler,
+        {
+          capture: globalState.keydownListenerCapture,
+        },
+      );
       globalState.keydownHandlerAdded = true;
     }
   };
@@ -1835,8 +2101,8 @@
     // no visible focusable elements, focus the popup
     getPopup().focus();
   };
-  const arrowKeysNextButton = ['ArrowRight', 'ArrowDown'];
-  const arrowKeysPreviousButton = ['ArrowLeft', 'ArrowUp'];
+  const arrowKeysNextButton = ["ArrowRight", "ArrowDown"];
+  const arrowKeysPreviousButton = ["ArrowLeft", "ArrowUp"];
 
   /**
    * @param {SweetAlert} instance
@@ -1861,22 +2127,24 @@
     }
 
     // ENTER
-    if (event.key === 'Enter') {
+    if (event.key === "Enter") {
       handleEnter(instance, event, innerParams);
     }
 
     // TAB
-    else if (event.key === 'Tab') {
+    else if (event.key === "Tab") {
       handleTab(event);
     }
 
     // ARROWS - switch focus between buttons
-    else if ([...arrowKeysNextButton, ...arrowKeysPreviousButton].includes(event.key)) {
+    else if (
+      [...arrowKeysNextButton, ...arrowKeysPreviousButton].includes(event.key)
+    ) {
       handleArrows(event.key);
     }
 
     // ESC
-    else if (event.key === 'Escape') {
+    else if (event.key === "Escape") {
       handleEsc(event, innerParams, dismissWith);
     }
   };
@@ -1891,8 +2159,13 @@
     if (!callIfFunction(innerParams.allowEnterKey)) {
       return;
     }
-    if (event.target && instance.getInput() && event.target instanceof HTMLElement && event.target.outerHTML === instance.getInput().outerHTML) {
-      if (['textarea', 'file'].includes(innerParams.input)) {
+    if (
+      event.target &&
+      instance.getInput() &&
+      event.target instanceof HTMLElement &&
+      event.target.outerHTML === instance.getInput().outerHTML
+    ) {
+      if (["textarea", "file"].includes(innerParams.input)) {
         return; // do not submit
       }
 
@@ -1904,7 +2177,7 @@
   /**
    * @param {KeyboardEvent} event
    */
-  const handleTab = event => {
+  const handleTab = (event) => {
     const targetElement = event.target;
     const focusableElements = getFocusableElements();
     let btnIndex = -1;
@@ -1931,23 +2204,31 @@
   /**
    * @param {string} key
    */
-  const handleArrows = key => {
+  const handleArrows = (key) => {
     const confirmButton = getConfirmButton();
     const denyButton = getDenyButton();
     const cancelButton = getCancelButton();
     /** @type HTMLElement[] */
     const buttons = [confirmButton, denyButton, cancelButton];
-    if (document.activeElement instanceof HTMLElement && !buttons.includes(document.activeElement)) {
+    if (
+      document.activeElement instanceof HTMLElement &&
+      !buttons.includes(document.activeElement)
+    ) {
       return;
     }
-    const sibling = arrowKeysNextButton.includes(key) ? 'nextElementSibling' : 'previousElementSibling';
+    const sibling = arrowKeysNextButton.includes(key)
+      ? "nextElementSibling"
+      : "previousElementSibling";
     let buttonToFocus = document.activeElement;
     for (let i = 0; i < getActions().children.length; i++) {
       buttonToFocus = buttonToFocus[sibling];
       if (!buttonToFocus) {
         return;
       }
-      if (buttonToFocus instanceof HTMLButtonElement && isVisible$1(buttonToFocus)) {
+      if (
+        buttonToFocus instanceof HTMLButtonElement &&
+        isVisible$1(buttonToFocus)
+      ) {
         break;
       }
     }
@@ -1980,7 +2261,7 @@
 
   var privateMethods = {
     swalPromiseResolve: new WeakMap(),
-    swalPromiseReject: new WeakMap()
+    swalPromiseReject: new WeakMap(),
   };
 
   // From https://developer.paciellogroup.com/blog/2018/06/the-current-state-of-modal-dialog-accessibility/
@@ -1990,24 +2271,30 @@
 
   const setAriaHidden = () => {
     const bodyChildren = Array.from(document.body.children);
-    bodyChildren.forEach(el => {
+    bodyChildren.forEach((el) => {
       if (el === getContainer() || el.contains(getContainer())) {
         return;
       }
-      if (el.hasAttribute('aria-hidden')) {
-        el.setAttribute('data-previous-aria-hidden', el.getAttribute('aria-hidden') || '');
+      if (el.hasAttribute("aria-hidden")) {
+        el.setAttribute(
+          "data-previous-aria-hidden",
+          el.getAttribute("aria-hidden") || "",
+        );
       }
-      el.setAttribute('aria-hidden', 'true');
+      el.setAttribute("aria-hidden", "true");
     });
   };
   const unsetAriaHidden = () => {
     const bodyChildren = Array.from(document.body.children);
-    bodyChildren.forEach(el => {
-      if (el.hasAttribute('data-previous-aria-hidden')) {
-        el.setAttribute('aria-hidden', el.getAttribute('data-previous-aria-hidden') || '');
-        el.removeAttribute('data-previous-aria-hidden');
+    bodyChildren.forEach((el) => {
+      if (el.hasAttribute("data-previous-aria-hidden")) {
+        el.setAttribute(
+          "aria-hidden",
+          el.getAttribute("data-previous-aria-hidden") || "",
+        );
+        el.removeAttribute("data-previous-aria-hidden");
       } else {
-        el.removeAttribute('aria-hidden');
+        el.removeAttribute("aria-hidden");
       }
     });
   };
@@ -2015,7 +2302,7 @@
   /* istanbul ignore file */
 
   // @ts-ignore
-  const isSafariOrIOS = typeof window !== 'undefined' && !!window.GestureEvent; // true for Safari desktop + all iOS browsers https://stackoverflow.com/a/70585394
+  const isSafariOrIOS = typeof window !== "undefined" && !!window.GestureEvent; // true for Safari desktop + all iOS browsers https://stackoverflow.com/a/70585394
 
   // Fix iOS scrolling http://stackoverflow.com/q/39626302
 
@@ -2037,13 +2324,13 @@
     /**
      * @param {TouchEvent} event
      */
-    container.ontouchstart = event => {
+    container.ontouchstart = (event) => {
       preventTouchMove = shouldPreventTouchMove(event);
     };
     /**
      * @param {TouchEvent} event
      */
-    container.ontouchmove = event => {
+    container.ontouchmove = (event) => {
       if (preventTouchMove) {
         event.preventDefault();
         event.stopPropagation();
@@ -2055,7 +2342,7 @@
    * @param {TouchEvent} event
    * @returns {boolean}
    */
-  const shouldPreventTouchMove = event => {
+  const shouldPreventTouchMove = (event) => {
     const target = event.target;
     const container = getContainer();
     if (isStylus(event) || isZoom(event)) {
@@ -2064,13 +2351,19 @@
     if (target === container) {
       return true;
     }
-    if (!isScrollable(container) && target instanceof HTMLElement && target.tagName !== 'INPUT' &&
-    // #1603
-    target.tagName !== 'TEXTAREA' &&
-    // #2266
-    !(isScrollable(getHtmlContainer()) &&
-    // #1944
-    getHtmlContainer().contains(target))) {
+    if (
+      !isScrollable(container) &&
+      target instanceof HTMLElement &&
+      target.tagName !== "INPUT" &&
+      // #1603
+      target.tagName !== "TEXTAREA" &&
+      // #2266
+      !(
+        isScrollable(getHtmlContainer()) &&
+        // #1944
+        getHtmlContainer().contains(target)
+      )
+    ) {
       return true;
     }
     return false;
@@ -2082,8 +2375,12 @@
    * @param {*} event
    * @returns {boolean}
    */
-  const isStylus = event => {
-    return event.touches && event.touches.length && event.touches[0].touchType === 'stylus';
+  const isStylus = (event) => {
+    return (
+      event.touches &&
+      event.touches.length &&
+      event.touches[0].touchType === "stylus"
+    );
   };
 
   /**
@@ -2092,14 +2389,14 @@
    * @param {TouchEvent} event
    * @returns {boolean}
    */
-  const isZoom = event => {
+  const isZoom = (event) => {
     return event.touches && event.touches.length > 1;
   };
   const undoIOSfix = () => {
     if (hasClass(document.body, swalClasses.iosfix)) {
       const offset = parseInt(document.body.style.top, 10);
       removeClass(document.body, swalClasses.iosfix);
-      document.body.style.top = '';
+      document.body.style.top = "";
       document.body.scrollTop = offset * -1;
     }
   };
@@ -2111,10 +2408,11 @@
    * @returns {number}
    */
   const measureScrollbar = () => {
-    const scrollDiv = document.createElement('div');
-    scrollDiv.className = swalClasses['scrollbar-measure'];
+    const scrollDiv = document.createElement("div");
+    scrollDiv.className = swalClasses["scrollbar-measure"];
     document.body.appendChild(scrollDiv);
-    const scrollbarWidth = scrollDiv.getBoundingClientRect().width - scrollDiv.clientWidth;
+    const scrollbarWidth =
+      scrollDiv.getBoundingClientRect().width - scrollDiv.clientWidth;
     document.body.removeChild(scrollDiv);
     return scrollbarWidth;
   };
@@ -2132,7 +2430,11 @@
     // if the body has overflow
     if (document.body.scrollHeight > window.innerHeight) {
       // add padding so the content doesn't shift after removal of scrollbar
-      previousBodyPadding = parseInt(window.getComputedStyle(document.body).getPropertyValue('padding-right'));
+      previousBodyPadding = parseInt(
+        window
+          .getComputedStyle(document.body)
+          .getPropertyValue("padding-right"),
+      );
       document.body.style.paddingRight = `${previousBodyPadding + measureScrollbar()}px`;
     }
   };
@@ -2149,20 +2451,27 @@
    * @param {boolean} returnFocus
    * @param {Function} didClose
    */
-  function removePopupAndResetState(instance, container, returnFocus, didClose) {
+  function removePopupAndResetState(
+    instance,
+    container,
+    returnFocus,
+    didClose,
+  ) {
     if (isToast()) {
       triggerDidCloseAndDispose(instance, didClose);
     } else {
-      restoreActiveElement(returnFocus).then(() => triggerDidCloseAndDispose(instance, didClose));
+      restoreActiveElement(returnFocus).then(() =>
+        triggerDidCloseAndDispose(instance, didClose),
+      );
       removeKeydownHandler(globalState);
     }
 
     // workaround for https://github.com/sweetalert2/sweetalert2/issues/2088
     // for some reason removing the container in Safari will scroll the document to bottom
     if (isSafariOrIOS) {
-      container.setAttribute('style', 'display:none !important');
-      container.removeAttribute('class');
-      container.innerHTML = '';
+      container.setAttribute("style", "display:none !important");
+      container.removeAttribute("class");
+      container.innerHTML = "";
     } else {
       container.remove();
     }
@@ -2178,7 +2487,15 @@
    * Remove SweetAlert2 classes from body
    */
   function removeBodyClasses() {
-    removeClass([document.documentElement, document.body], [swalClasses.shown, swalClasses['height-auto'], swalClasses['no-backdrop'], swalClasses['toast-shown']]);
+    removeClass(
+      [document.documentElement, document.body],
+      [
+        swalClasses.shown,
+        swalClasses["height-auto"],
+        swalClasses["no-backdrop"],
+        swalClasses["toast-shown"],
+      ],
+    );
   }
 
   /**
@@ -2201,7 +2518,7 @@
       swalPromiseResolve(resolveValue);
     }
   }
-  const triggerClosePopup = instance => {
+  const triggerClosePopup = (instance) => {
     const popup = getPopup();
     if (!popup) {
       return false;
@@ -2234,7 +2551,7 @@
   /**
    * @param {SweetAlert} instance
    */
-  const handleAwaitingPromise = instance => {
+  const handleAwaitingPromise = (instance) => {
     if (instance.isAwaitingPromise) {
       delete instance.isAwaitingPromise;
       // The instance might have been previously partly destroyed, we must resume the destroy process in this case #2335
@@ -2248,20 +2565,23 @@
    * @param {any} resolveValue
    * @returns {SweetAlertResult}
    */
-  const prepareResolveValue = resolveValue => {
+  const prepareResolveValue = (resolveValue) => {
     // When user calls Swal.close()
-    if (typeof resolveValue === 'undefined') {
+    if (typeof resolveValue === "undefined") {
       return {
         isConfirmed: false,
         isDenied: false,
-        isDismissed: true
+        isDismissed: true,
       };
     }
-    return Object.assign({
-      isConfirmed: false,
-      isDenied: false,
-      isDismissed: false
-    }, resolveValue);
+    return Object.assign(
+      {
+        isConfirmed: false,
+        isDenied: false,
+        isDismissed: false,
+      },
+      resolveValue,
+    );
   };
 
   /**
@@ -2273,14 +2593,25 @@
     const container = getContainer();
     // If animation is supported, animate
     const animationIsSupported = animationEndEvent && hasCssAnimation(popup);
-    if (typeof innerParams.willClose === 'function') {
+    if (typeof innerParams.willClose === "function") {
       innerParams.willClose(popup);
     }
     if (animationIsSupported) {
-      animatePopup(instance, popup, container, innerParams.returnFocus, innerParams.didClose);
+      animatePopup(
+        instance,
+        popup,
+        container,
+        innerParams.returnFocus,
+        innerParams.didClose,
+      );
     } else {
       // Otherwise, remove immediately
-      removePopupAndResetState(instance, container, innerParams.returnFocus, innerParams.didClose);
+      removePopupAndResetState(
+        instance,
+        container,
+        innerParams.returnFocus,
+        innerParams.didClose,
+      );
     }
   };
 
@@ -2292,7 +2623,13 @@
    * @param {Function} didClose
    */
   const animatePopup = (instance, popup, container, returnFocus, didClose) => {
-    globalState.swalCloseEventFinishedCallback = removePopupAndResetState.bind(null, instance, container, returnFocus, didClose);
+    globalState.swalCloseEventFinishedCallback = removePopupAndResetState.bind(
+      null,
+      instance,
+      container,
+      returnFocus,
+      didClose,
+    );
     popup.addEventListener(animationEndEvent, function (e) {
       if (e.target === popup) {
         globalState.swalCloseEventFinishedCallback();
@@ -2307,7 +2644,7 @@
    */
   const triggerDidCloseAndDispose = (instance, didClose) => {
     setTimeout(() => {
-      if (typeof didClose === 'function') {
+      if (typeof didClose === "function") {
         didClose.bind(instance.params)();
       }
       // instance might have been destroyed already
@@ -2323,7 +2660,7 @@
    *
    * @param {HTMLButtonElement} [buttonToReplace]
    */
-  const showLoading = buttonToReplace => {
+  const showLoading = (buttonToReplace) => {
     let popup = getPopup();
     if (!popup) {
       new Swal(); // eslint-disable-line no-new
@@ -2337,8 +2674,8 @@
       replaceButton(popup, buttonToReplace);
     }
     show(loader);
-    popup.setAttribute('data-loading', 'true');
-    popup.setAttribute('aria-busy', 'true');
+    popup.setAttribute("data-loading", "true");
+    popup.setAttribute("aria-busy", "true");
     popup.focus();
   };
 
@@ -2355,7 +2692,7 @@
     show(actions);
     if (buttonToReplace) {
       hide(buttonToReplace);
-      loader.setAttribute('data-button-to-replace', buttonToReplace.className);
+      loader.setAttribute("data-button-to-replace", buttonToReplace.className);
     }
     loader.parentNode.insertBefore(loader, buttonToReplace);
     addClass([popup, actions], swalClasses.loading);
@@ -2370,9 +2707,12 @@
    * @param {SweetAlertOptions} params
    */
   const handleInputOptionsAndValue = (instance, params) => {
-    if (params.input === 'select' || params.input === 'radio') {
+    if (params.input === "select" || params.input === "radio") {
       handleInputOptions(instance, params);
-    } else if (['text', 'email', 'number', 'tel', 'textarea'].includes(params.input) && (hasToPromiseFn(params.inputValue) || isPromise(params.inputValue))) {
+    } else if (
+      ["text", "email", "number", "tel", "textarea"].includes(params.input) &&
+      (hasToPromiseFn(params.inputValue) || isPromise(params.inputValue))
+    ) {
       showLoading(getConfirmButton());
       handleInputValue(instance, params);
     }
@@ -2389,11 +2729,11 @@
       return null;
     }
     switch (innerParams.input) {
-      case 'checkbox':
+      case "checkbox":
         return getCheckboxValue(input);
-      case 'radio':
+      case "radio":
         return getRadioValue(input);
-      case 'file':
+      case "file":
         return getFileValue(input);
       default:
         return innerParams.inputAutoTrim ? input.value.trim() : input.value;
@@ -2404,19 +2744,24 @@
    * @param {HTMLInputElement} input
    * @returns {number}
    */
-  const getCheckboxValue = input => input.checked ? 1 : 0;
+  const getCheckboxValue = (input) => (input.checked ? 1 : 0);
 
   /**
    * @param {HTMLInputElement} input
    * @returns {string | null}
    */
-  const getRadioValue = input => input.checked ? input.value : null;
+  const getRadioValue = (input) => (input.checked ? input.value : null);
 
   /**
    * @param {HTMLInputElement} input
    * @returns {FileList | File | null}
    */
-  const getFileValue = input => input.files.length ? input.getAttribute('multiple') !== null ? input.files : input.files[0] : null;
+  const getFileValue = (input) =>
+    input.files.length
+      ? input.getAttribute("multiple") !== null
+        ? input.files
+        : input.files[0]
+      : null;
 
   /**
    * @param {SweetAlert} instance
@@ -2427,19 +2772,25 @@
     /**
      * @param {Record<string, any>} inputOptions
      */
-    const processInputOptions = inputOptions => {
-      populateInputOptions[params.input](popup, formatInputOptions(inputOptions), params);
+    const processInputOptions = (inputOptions) => {
+      populateInputOptions[params.input](
+        popup,
+        formatInputOptions(inputOptions),
+        params,
+      );
     };
     if (hasToPromiseFn(params.inputOptions) || isPromise(params.inputOptions)) {
       showLoading(getConfirmButton());
-      asPromise(params.inputOptions).then(inputOptions => {
+      asPromise(params.inputOptions).then((inputOptions) => {
         instance.hideLoading();
         processInputOptions(inputOptions);
       });
-    } else if (typeof params.inputOptions === 'object') {
+    } else if (typeof params.inputOptions === "object") {
       processInputOptions(params.inputOptions);
     } else {
-      error(`Unexpected type of inputOptions! Expected object, Map or Promise, got ${typeof params.inputOptions}`);
+      error(
+        `Unexpected type of inputOptions! Expected object, Map or Promise, got ${typeof params.inputOptions}`,
+      );
     }
   };
 
@@ -2450,18 +2801,23 @@
   const handleInputValue = (instance, params) => {
     const input = instance.getInput();
     hide(input);
-    asPromise(params.inputValue).then(inputValue => {
-      input.value = params.input === 'number' ? `${parseFloat(inputValue) || 0}` : `${inputValue}`;
-      show(input);
-      input.focus();
-      instance.hideLoading();
-    }).catch(err => {
-      error(`Error in inputValue promise: ${err}`);
-      input.value = '';
-      show(input);
-      input.focus();
-      instance.hideLoading();
-    });
+    asPromise(params.inputValue)
+      .then((inputValue) => {
+        input.value =
+          params.input === "number"
+            ? `${parseFloat(inputValue) || 0}`
+            : `${inputValue}`;
+        show(input);
+        input.focus();
+        instance.hideLoading();
+      })
+      .catch((err) => {
+        error(`Error in inputValue promise: ${err}`);
+        input.value = "";
+        show(input);
+        input.focus();
+        instance.hideLoading();
+      });
   };
   const populateInputOptions = {
     /**
@@ -2477,13 +2833,13 @@
        * @param {string} optionValue
        */
       const renderOption = (parent, optionLabel, optionValue) => {
-        const option = document.createElement('option');
+        const option = document.createElement("option");
         option.value = optionValue;
         setInnerHtml(option, optionLabel);
         option.selected = isSelected(optionValue, params.inputValue);
         parent.appendChild(option);
       };
-      inputOptions.forEach(inputOption => {
+      inputOptions.forEach((inputOption) => {
         const optionValue = inputOption[0];
         const optionLabel = inputOption[1];
         // <optgroup> spec:
@@ -2492,11 +2848,11 @@
         // check whether this is a <optgroup>
         if (Array.isArray(optionLabel)) {
           // if it is an array, then it is an <optgroup>
-          const optgroup = document.createElement('optgroup');
+          const optgroup = document.createElement("optgroup");
           optgroup.label = optionValue;
           optgroup.disabled = false; // not configurable for now
           select.appendChild(optgroup);
-          optionLabel.forEach(o => renderOption(optgroup, o[1], o[0]));
+          optionLabel.forEach((o) => renderOption(optgroup, o[1], o[0]));
         } else {
           // case of <option>
           renderOption(select, optionLabel, optionValue);
@@ -2511,29 +2867,29 @@
      */
     radio: (popup, inputOptions, params) => {
       const radio = getDirectChildByClass(popup, swalClasses.radio);
-      inputOptions.forEach(inputOption => {
+      inputOptions.forEach((inputOption) => {
         const radioValue = inputOption[0];
         const radioLabel = inputOption[1];
-        const radioInput = document.createElement('input');
-        const radioLabelElement = document.createElement('label');
-        radioInput.type = 'radio';
+        const radioInput = document.createElement("input");
+        const radioLabelElement = document.createElement("label");
+        radioInput.type = "radio";
         radioInput.name = swalClasses.radio;
         radioInput.value = radioValue;
         if (isSelected(radioValue, params.inputValue)) {
           radioInput.checked = true;
         }
-        const label = document.createElement('span');
+        const label = document.createElement("span");
         setInnerHtml(label, radioLabel);
         label.className = swalClasses.label;
         radioLabelElement.appendChild(radioInput);
         radioLabelElement.appendChild(label);
         radio.appendChild(radioLabelElement);
       });
-      const radios = radio.querySelectorAll('input');
+      const radios = radio.querySelectorAll("input");
       if (radios.length) {
         radios[0].focus();
       }
-    }
+    },
   };
 
   /**
@@ -2542,21 +2898,21 @@
    * @param {Record<string, any>} inputOptions
    * @returns {Array<Array<string>>}
    */
-  const formatInputOptions = inputOptions => {
+  const formatInputOptions = (inputOptions) => {
     const result = [];
-    if (typeof Map !== 'undefined' && inputOptions instanceof Map) {
+    if (typeof Map !== "undefined" && inputOptions instanceof Map) {
       inputOptions.forEach((value, key) => {
         let valueFormatted = value;
-        if (typeof valueFormatted === 'object') {
+        if (typeof valueFormatted === "object") {
           // case of <optgroup>
           valueFormatted = formatInputOptions(valueFormatted);
         }
         result.push([key, valueFormatted]);
       });
     } else {
-      Object.keys(inputOptions).forEach(key => {
+      Object.keys(inputOptions).forEach((key) => {
         let valueFormatted = inputOptions[key];
-        if (typeof valueFormatted === 'object') {
+        if (typeof valueFormatted === "object") {
           // case of <optgroup>
           valueFormatted = formatInputOptions(valueFormatted);
         }
@@ -2578,11 +2934,11 @@
   /**
    * @param {SweetAlert} instance
    */
-  const handleConfirmButtonClick = instance => {
+  const handleConfirmButtonClick = (instance) => {
     const innerParams = privateProps.innerParams.get(instance);
     instance.disableButtons();
     if (innerParams.input) {
-      handleConfirmOrDenyWithInput(instance, 'confirm');
+      handleConfirmOrDenyWithInput(instance, "confirm");
     } else {
       confirm(instance, true);
     }
@@ -2591,11 +2947,11 @@
   /**
    * @param {SweetAlert} instance
    */
-  const handleDenyButtonClick = instance => {
+  const handleDenyButtonClick = (instance) => {
     const innerParams = privateProps.innerParams.get(instance);
     instance.disableButtons();
     if (innerParams.returnInputValueOnDeny) {
-      handleConfirmOrDenyWithInput(instance, 'deny');
+      handleConfirmOrDenyWithInput(instance, "deny");
     } else {
       deny(instance, false);
     }
@@ -2617,7 +2973,9 @@
   const handleConfirmOrDenyWithInput = (instance, type) => {
     const innerParams = privateProps.innerParams.get(instance);
     if (!innerParams.input) {
-      error(`The "input" parameter is needed to be set when using returnInputValueOn${capitalizeFirstLetter(type)}`);
+      error(
+        `The "input" parameter is needed to be set when using returnInputValueOn${capitalizeFirstLetter(type)}`,
+      );
       return;
     }
     const inputValue = getInputValue(instance, innerParams);
@@ -2626,7 +2984,7 @@
     } else if (!instance.getInput().checkValidity()) {
       instance.enableButtons();
       instance.showValidationMessage(innerParams.validationMessage);
-    } else if (type === 'deny') {
+    } else if (type === "deny") {
       deny(instance, inputValue);
     } else {
       confirm(instance, inputValue);
@@ -2641,13 +2999,17 @@
   const handleInputValidator = (instance, inputValue, type) => {
     const innerParams = privateProps.innerParams.get(instance);
     instance.disableInput();
-    const validationPromise = Promise.resolve().then(() => asPromise(innerParams.inputValidator(inputValue, innerParams.validationMessage)));
-    validationPromise.then(validationMessage => {
+    const validationPromise = Promise.resolve().then(() =>
+      asPromise(
+        innerParams.inputValidator(inputValue, innerParams.validationMessage),
+      ),
+    );
+    validationPromise.then((validationMessage) => {
       instance.enableButtons();
       instance.enableInput();
       if (validationMessage) {
         instance.showValidationMessage(validationMessage);
-      } else if (type === 'deny') {
+      } else if (type === "deny") {
         deny(instance, inputValue);
       } else {
         confirm(instance, inputValue);
@@ -2666,22 +3028,26 @@
     }
     if (innerParams.preDeny) {
       instance.isAwaitingPromise = true; // Flagging the instance as awaiting a promise so it's own promise's reject/resolve methods doesn't get destroyed until the result from this preDeny's promise is received
-      const preDenyPromise = Promise.resolve().then(() => asPromise(innerParams.preDeny(value, innerParams.validationMessage)));
-      preDenyPromise.then(preDenyValue => {
-        if (preDenyValue === false) {
-          instance.hideLoading();
-          handleAwaitingPromise(instance);
-        } else {
-          instance.close({
-            isDenied: true,
-            value: typeof preDenyValue === 'undefined' ? value : preDenyValue
-          });
-        }
-      }).catch(error => rejectWith(instance || undefined, error));
+      const preDenyPromise = Promise.resolve().then(() =>
+        asPromise(innerParams.preDeny(value, innerParams.validationMessage)),
+      );
+      preDenyPromise
+        .then((preDenyValue) => {
+          if (preDenyValue === false) {
+            instance.hideLoading();
+            handleAwaitingPromise(instance);
+          } else {
+            instance.close({
+              isDenied: true,
+              value: typeof preDenyValue === "undefined" ? value : preDenyValue,
+            });
+          }
+        })
+        .catch((error) => rejectWith(instance || undefined, error));
     } else {
       instance.close({
         isDenied: true,
-        value
+        value,
       });
     }
   };
@@ -2693,7 +3059,7 @@
   const succeedWith = (instance, value) => {
     instance.close({
       isConfirmed: true,
-      value
+      value,
     });
   };
 
@@ -2719,15 +3085,25 @@
     if (innerParams.preConfirm) {
       instance.resetValidationMessage();
       instance.isAwaitingPromise = true; // Flagging the instance as awaiting a promise so it's own promise's reject/resolve methods doesn't get destroyed until the result from this preConfirm's promise is received
-      const preConfirmPromise = Promise.resolve().then(() => asPromise(innerParams.preConfirm(value, innerParams.validationMessage)));
-      preConfirmPromise.then(preConfirmValue => {
-        if (isVisible$1(getValidationMessage()) || preConfirmValue === false) {
-          instance.hideLoading();
-          handleAwaitingPromise(instance);
-        } else {
-          succeedWith(instance, typeof preConfirmValue === 'undefined' ? value : preConfirmValue);
-        }
-      }).catch(error => rejectWith(instance || undefined, error));
+      const preConfirmPromise = Promise.resolve().then(() =>
+        asPromise(innerParams.preConfirm(value, innerParams.validationMessage)),
+      );
+      preConfirmPromise
+        .then((preConfirmValue) => {
+          if (
+            isVisible$1(getValidationMessage()) ||
+            preConfirmValue === false
+          ) {
+            instance.hideLoading();
+            handleAwaitingPromise(instance);
+          } else {
+            succeedWith(
+              instance,
+              typeof preConfirmValue === "undefined" ? value : preConfirmValue,
+            );
+          }
+        })
+        .catch((error) => rejectWith(instance || undefined, error));
     } else {
       succeedWith(instance, value);
     }
@@ -2752,16 +3128,18 @@
       showRelatedButton(domCache);
     }
     removeClass([domCache.popup, domCache.actions], swalClasses.loading);
-    domCache.popup.removeAttribute('aria-busy');
-    domCache.popup.removeAttribute('data-loading');
+    domCache.popup.removeAttribute("aria-busy");
+    domCache.popup.removeAttribute("data-loading");
     domCache.confirmButton.disabled = false;
     domCache.denyButton.disabled = false;
     domCache.cancelButton.disabled = false;
   }
-  const showRelatedButton = domCache => {
-    const buttonToReplace = domCache.popup.getElementsByClassName(domCache.loader.getAttribute('data-button-to-replace'));
+  const showRelatedButton = (domCache) => {
+    const buttonToReplace = domCache.popup.getElementsByClassName(
+      domCache.loader.getAttribute("data-button-to-replace"),
+    );
     if (buttonToReplace.length) {
-      show(buttonToReplace[0], 'inline-block');
+      show(buttonToReplace[0], "inline-block");
     } else if (allButtonsAreHidden()) {
       hide(domCache.actions);
     }
@@ -2788,7 +3166,7 @@
    */
   function setButtonsDisabled(instance, buttons, disabled) {
     const domCache = privateProps.domCache.get(instance);
-    buttons.forEach(button => {
+    buttons.forEach((button) => {
       domCache[button].disabled = disabled;
     });
   }
@@ -2801,9 +3179,9 @@
     if (!input) {
       return;
     }
-    if (input.type === 'radio') {
+    if (input.type === "radio") {
       const radiosContainer = input.parentNode.parentNode;
-      const radios = radiosContainer.querySelectorAll('input');
+      const radios = radiosContainer.querySelectorAll("input");
       for (let i = 0; i < radios.length; i++) {
         radios[i].disabled = disabled;
       }
@@ -2816,14 +3194,22 @@
    * Enable all the buttons
    */
   function enableButtons() {
-    setButtonsDisabled(this, ['confirmButton', 'denyButton', 'cancelButton'], false);
+    setButtonsDisabled(
+      this,
+      ["confirmButton", "denyButton", "cancelButton"],
+      false,
+    );
   }
 
   /**
    * Disable all the buttons
    */
   function disableButtons() {
-    setButtonsDisabled(this, ['confirmButton', 'denyButton', 'cancelButton'], true);
+    setButtonsDisabled(
+      this,
+      ["confirmButton", "denyButton", "cancelButton"],
+      true,
+    );
   }
 
   /**
@@ -2849,15 +3235,18 @@
     const domCache = privateProps.domCache.get(this);
     const params = privateProps.innerParams.get(this);
     setInnerHtml(domCache.validationMessage, error);
-    domCache.validationMessage.className = swalClasses['validation-message'];
+    domCache.validationMessage.className = swalClasses["validation-message"];
     if (params.customClass && params.customClass.validationMessage) {
-      addClass(domCache.validationMessage, params.customClass.validationMessage);
+      addClass(
+        domCache.validationMessage,
+        params.customClass.validationMessage,
+      );
     }
     show(domCache.validationMessage);
     const input = this.getInput();
     if (input) {
-      input.setAttribute('aria-invalid', true);
-      input.setAttribute('aria-describedby', swalClasses['validation-message']);
+      input.setAttribute("aria-invalid", true);
+      input.setAttribute("aria-describedby", swalClasses["validation-message"]);
       focusInput(input);
       addClass(input, swalClasses.inputerror);
     }
@@ -2873,35 +3262,35 @@
     }
     const input = this.getInput();
     if (input) {
-      input.removeAttribute('aria-invalid');
-      input.removeAttribute('aria-describedby');
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
       removeClass(input, swalClasses.inputerror);
     }
   }
 
   const defaultParams = {
-    title: '',
-    titleText: '',
-    text: '',
-    html: '',
-    footer: '',
+    title: "",
+    titleText: "",
+    text: "",
+    html: "",
+    footer: "",
     icon: undefined,
     iconColor: undefined,
     iconHtml: undefined,
     template: undefined,
     toast: false,
     showClass: {
-      popup: 'swal2-show',
-      backdrop: 'swal2-backdrop-show',
-      icon: 'swal2-icon-show'
+      popup: "swal2-show",
+      backdrop: "swal2-backdrop-show",
+      icon: "swal2-icon-show",
     },
     hideClass: {
-      popup: 'swal2-hide',
-      backdrop: 'swal2-backdrop-hide',
-      icon: 'swal2-icon-hide'
+      popup: "swal2-hide",
+      backdrop: "swal2-backdrop-hide",
+      icon: "swal2-icon-hide",
     },
     customClass: {},
-    target: 'body',
+    target: "body",
     color: undefined,
     backdrop: true,
     heightAuto: true,
@@ -2915,14 +3304,14 @@
     showCancelButton: false,
     preConfirm: undefined,
     preDeny: undefined,
-    confirmButtonText: 'OK',
-    confirmButtonAriaLabel: '',
+    confirmButtonText: "OK",
+    confirmButtonAriaLabel: "",
     confirmButtonColor: undefined,
-    denyButtonText: 'No',
-    denyButtonAriaLabel: '',
+    denyButtonText: "No",
+    denyButtonAriaLabel: "",
     denyButtonColor: undefined,
-    cancelButtonText: 'Cancel',
-    cancelButtonAriaLabel: '',
+    cancelButtonText: "Cancel",
+    cancelButtonAriaLabel: "",
     cancelButtonColor: undefined,
     buttonsStyling: true,
     reverseButtons: false,
@@ -2931,24 +3320,24 @@
     focusCancel: false,
     returnFocus: true,
     showCloseButton: false,
-    closeButtonHtml: '&times;',
-    closeButtonAriaLabel: 'Close this dialog',
-    loaderHtml: '',
+    closeButtonHtml: "&times;",
+    closeButtonAriaLabel: "Close this dialog",
+    loaderHtml: "",
     showLoaderOnConfirm: false,
     showLoaderOnDeny: false,
     imageUrl: undefined,
     imageWidth: undefined,
     imageHeight: undefined,
-    imageAlt: '',
+    imageAlt: "",
     timer: undefined,
     timerProgressBar: false,
     width: undefined,
     padding: undefined,
     background: undefined,
     input: undefined,
-    inputPlaceholder: '',
-    inputLabel: '',
-    inputValue: '',
+    inputPlaceholder: "",
+    inputLabel: "",
+    inputValue: "",
     inputOptions: {},
     inputAutoFocus: true,
     inputAutoTrim: true,
@@ -2957,7 +3346,7 @@
     returnInputValueOnDeny: false,
     validationMessage: undefined,
     grow: false,
-    position: 'center',
+    position: "center",
     progressSteps: [],
     currentProgressStep: undefined,
     progressStepsDistance: undefined,
@@ -2967,13 +3356,67 @@
     willClose: undefined,
     didClose: undefined,
     didDestroy: undefined,
-    scrollbarPadding: true
+    scrollbarPadding: true,
   };
-  const updatableParams = ['allowEscapeKey', 'allowOutsideClick', 'background', 'buttonsStyling', 'cancelButtonAriaLabel', 'cancelButtonColor', 'cancelButtonText', 'closeButtonAriaLabel', 'closeButtonHtml', 'color', 'confirmButtonAriaLabel', 'confirmButtonColor', 'confirmButtonText', 'currentProgressStep', 'customClass', 'denyButtonAriaLabel', 'denyButtonColor', 'denyButtonText', 'didClose', 'didDestroy', 'footer', 'hideClass', 'html', 'icon', 'iconColor', 'iconHtml', 'imageAlt', 'imageHeight', 'imageUrl', 'imageWidth', 'preConfirm', 'preDeny', 'progressSteps', 'returnFocus', 'reverseButtons', 'showCancelButton', 'showCloseButton', 'showConfirmButton', 'showDenyButton', 'text', 'title', 'titleText', 'willClose'];
+  const updatableParams = [
+    "allowEscapeKey",
+    "allowOutsideClick",
+    "background",
+    "buttonsStyling",
+    "cancelButtonAriaLabel",
+    "cancelButtonColor",
+    "cancelButtonText",
+    "closeButtonAriaLabel",
+    "closeButtonHtml",
+    "color",
+    "confirmButtonAriaLabel",
+    "confirmButtonColor",
+    "confirmButtonText",
+    "currentProgressStep",
+    "customClass",
+    "denyButtonAriaLabel",
+    "denyButtonColor",
+    "denyButtonText",
+    "didClose",
+    "didDestroy",
+    "footer",
+    "hideClass",
+    "html",
+    "icon",
+    "iconColor",
+    "iconHtml",
+    "imageAlt",
+    "imageHeight",
+    "imageUrl",
+    "imageWidth",
+    "preConfirm",
+    "preDeny",
+    "progressSteps",
+    "returnFocus",
+    "reverseButtons",
+    "showCancelButton",
+    "showCloseButton",
+    "showConfirmButton",
+    "showDenyButton",
+    "text",
+    "title",
+    "titleText",
+    "willClose",
+  ];
 
   /** @type {Record<string, string>} */
   const deprecatedParams = {};
-  const toastIncompatibleParams = ['allowOutsideClick', 'allowEnterKey', 'backdrop', 'focusConfirm', 'focusDeny', 'focusCancel', 'returnFocus', 'heightAuto', 'keydownListenerCapture'];
+  const toastIncompatibleParams = [
+    "allowOutsideClick",
+    "allowEnterKey",
+    "backdrop",
+    "focusConfirm",
+    "focusDeny",
+    "focusCancel",
+    "returnFocus",
+    "heightAuto",
+    "keydownListenerCapture",
+  ];
 
   /**
    * Is valid parameter
@@ -2981,7 +3424,7 @@
    * @param {string} paramName
    * @returns {boolean}
    */
-  const isValidParameter = paramName => {
+  const isValidParameter = (paramName) => {
     return Object.prototype.hasOwnProperty.call(defaultParams, paramName);
   };
 
@@ -2991,7 +3434,7 @@
    * @param {string} paramName
    * @returns {boolean}
    */
-  const isUpdatableParameter = paramName => {
+  const isUpdatableParameter = (paramName) => {
     return updatableParams.indexOf(paramName) !== -1;
   };
 
@@ -3001,14 +3444,14 @@
    * @param {string} paramName
    * @returns {string | undefined}
    */
-  const isDeprecatedParameter = paramName => {
+  const isDeprecatedParameter = (paramName) => {
     return deprecatedParams[paramName];
   };
 
   /**
    * @param {string} param
    */
-  const checkIfParamIsValid = param => {
+  const checkIfParamIsValid = (param) => {
     if (!isValidParameter(param)) {
       warn(`Unknown parameter "${param}"`);
     }
@@ -3017,7 +3460,7 @@
   /**
    * @param {string} param
    */
-  const checkIfToastParamIsValid = param => {
+  const checkIfToastParamIsValid = (param) => {
     if (toastIncompatibleParams.includes(param)) {
       warn(`The parameter "${param}" is incompatible with toasts`);
     }
@@ -3026,7 +3469,7 @@
   /**
    * @param {string} param
    */
-  const checkIfParamIsDeprecated = param => {
+  const checkIfParamIsDeprecated = (param) => {
     const isDeprecated = isDeprecatedParameter(param);
     if (isDeprecated) {
       warnAboutDeprecation(param, isDeprecated);
@@ -3038,9 +3481,11 @@
    *
    * @param {SweetAlertOptions} params
    */
-  const showWarningsForParams = params => {
+  const showWarningsForParams = (params) => {
     if (params.backdrop === false && params.allowOutsideClick) {
-      warn('"allowOutsideClick" parameter requires `backdrop` parameter to be set to `true`');
+      warn(
+        '"allowOutsideClick" parameter requires `backdrop` parameter to be set to `true`',
+      );
     }
     for (const param in params) {
       checkIfParamIsValid(param);
@@ -3060,7 +3505,9 @@
     const popup = getPopup();
     const innerParams = privateProps.innerParams.get(this);
     if (!popup || hasClass(popup, innerParams.hideClass.popup)) {
-      warn(`You're trying to update the closed or closing popup, that won't work. Use the update() method in preConfirm parameter or show a new popup.`);
+      warn(
+        `You're trying to update the closed or closing popup, that won't work. Use the update() method in preConfirm parameter or show a new popup.`,
+      );
       return;
     }
     const validUpdatableParams = filterValidParams(params);
@@ -3071,8 +3518,8 @@
       params: {
         value: Object.assign({}, this.params, params),
         writable: false,
-        enumerable: true
-      }
+        enumerable: true,
+      },
     });
   }
 
@@ -3080,9 +3527,9 @@
    * @param {SweetAlertOptions} params
    * @returns {SweetAlertOptions}
    */
-  const filterValidParams = params => {
+  const filterValidParams = (params) => {
     const validUpdatableParams = {};
-    Object.keys(params).forEach(param => {
+    Object.keys(params).forEach((param) => {
       if (isUpdatableParameter(param)) {
         validUpdatableParams[param] = params[param];
       } else {
@@ -3108,7 +3555,7 @@
       globalState.swalCloseEventFinishedCallback();
       delete globalState.swalCloseEventFinishedCallback;
     }
-    if (typeof innerParams.didDestroy === 'function') {
+    if (typeof innerParams.didDestroy === "function") {
       innerParams.didDestroy();
     }
     disposeSwal(this);
@@ -3117,7 +3564,7 @@
   /**
    * @param {SweetAlert} instance
    */
-  const disposeSwal = instance => {
+  const disposeSwal = (instance) => {
     disposeWeakMaps(instance);
     // Unset this.params so GC will dispose it (#1569)
     delete instance.params;
@@ -3131,7 +3578,7 @@
   /**
    * @param {SweetAlert} instance
    */
-  const disposeWeakMaps = instance => {
+  const disposeWeakMaps = (instance) => {
     // If the current instance is awaiting a promise result, we keep the privateMethods to call them once the promise result is retrieved #2335
     if (instance.isAwaitingPromise) {
       unsetWeakMaps(privateProps, instance);
@@ -3170,7 +3617,7 @@
     }
   };
 
-  var instanceMethods = /*#__PURE__*/Object.freeze({
+  var instanceMethods = /*#__PURE__*/ Object.freeze({
     __proto__: null,
     _destroy: _destroy,
     close: close,
@@ -3188,7 +3635,7 @@
     rejectPromise: rejectPromise,
     resetValidationMessage: resetValidationMessage,
     showValidationMessage: showValidationMessage,
-    update: update
+    update: update,
   });
 
   const handlePopupClick = (instance, domCache, dismissWith) => {
@@ -3209,7 +3656,12 @@
     // Closing toast by internal click
     domCache.popup.onclick = () => {
       const innerParams = privateProps.innerParams.get(instance);
-      if (innerParams && (isAnyButtonShown(innerParams) || innerParams.timer || innerParams.input)) {
+      if (
+        innerParams &&
+        (isAnyButtonShown(innerParams) ||
+          innerParams.timer ||
+          innerParams.input)
+      ) {
         return;
       }
       dismissWith(DismissReason.close);
@@ -3220,11 +3672,16 @@
    * @param {*} innerParams
    * @returns {boolean}
    */
-  const isAnyButtonShown = innerParams => {
-    return innerParams.showConfirmButton || innerParams.showDenyButton || innerParams.showCancelButton || innerParams.showCloseButton;
+  const isAnyButtonShown = (innerParams) => {
+    return (
+      innerParams.showConfirmButton ||
+      innerParams.showDenyButton ||
+      innerParams.showCancelButton ||
+      innerParams.showCloseButton
+    );
   };
   let ignoreOutsideClick = false;
-  const handleModalMousedown = domCache => {
+  const handleModalMousedown = (domCache) => {
     domCache.popup.onmousedown = () => {
       domCache.container.onmouseup = function (e) {
         domCache.container.onmouseup = undefined;
@@ -3236,7 +3693,7 @@
       };
     };
   };
-  const handleContainerMousedown = domCache => {
+  const handleContainerMousedown = (domCache) => {
     domCache.container.onmousedown = () => {
       domCache.popup.onmouseup = function (e) {
         domCache.popup.onmouseup = undefined;
@@ -3248,31 +3705,36 @@
     };
   };
   const handleModalClick = (instance, domCache, dismissWith) => {
-    domCache.container.onclick = e => {
+    domCache.container.onclick = (e) => {
       const innerParams = privateProps.innerParams.get(instance);
       if (ignoreOutsideClick) {
         ignoreOutsideClick = false;
         return;
       }
-      if (e.target === domCache.container && callIfFunction(innerParams.allowOutsideClick)) {
+      if (
+        e.target === domCache.container &&
+        callIfFunction(innerParams.allowOutsideClick)
+      ) {
         dismissWith(DismissReason.backdrop);
       }
     };
   };
 
-  const isJqueryElement = elem => typeof elem === 'object' && elem.jquery;
-  const isElement = elem => elem instanceof Element || isJqueryElement(elem);
-  const argsToParams = args => {
+  const isJqueryElement = (elem) => typeof elem === "object" && elem.jquery;
+  const isElement = (elem) => elem instanceof Element || isJqueryElement(elem);
+  const argsToParams = (args) => {
     const params = {};
-    if (typeof args[0] === 'object' && !isElement(args[0])) {
+    if (typeof args[0] === "object" && !isElement(args[0])) {
       Object.assign(params, args[0]);
     } else {
-      ['title', 'html', 'icon'].forEach((name, index) => {
+      ["title", "html", "icon"].forEach((name, index) => {
         const arg = args[index];
-        if (typeof arg === 'string' || isElement(arg)) {
+        if (typeof arg === "string" || isElement(arg)) {
           params[name] = arg;
         } else if (arg !== undefined) {
-          error(`Unexpected type of ${name}! Expected "string" or "Element", got ${typeof arg}`);
+          error(
+            `Unexpected type of ${name}! Expected "string" or "Element", got ${typeof arg}`,
+          );
         }
       });
     }
@@ -3287,7 +3749,11 @@
    */
   function fire() {
     const Swal = this; // eslint-disable-line @typescript-eslint/no-this-alias
-    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+    for (
+      var _len = arguments.length, args = new Array(_len), _key = 0;
+      _key < _len;
+      _key++
+    ) {
       args[_key] = arguments[_key];
     }
     return new Swal(...args);
@@ -3315,7 +3781,10 @@
   function mixin(mixinParams) {
     class MixinSwal extends this {
       _main(params, priorityMixinParams) {
-        return super._main(params, Object.assign({}, mixinParams, priorityMixinParams));
+        return super._main(
+          params,
+          Object.assign({}, mixinParams, priorityMixinParams),
+        );
       }
     }
     // @ts-ignore
@@ -3377,7 +3846,7 @@
    * @param {number} n
    * @returns {number | undefined}
    */
-  const increaseTimer = n => {
+  const increaseTimer = (n) => {
     if (globalState.timeout) {
       const remaining = globalState.timeout.increase(n);
       animateTimerProgressBar(remaining, true);
@@ -3403,20 +3872,23 @@
    * @param {string} attr
    */
   function bindClickHandler() {
-    let attr = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'data-swal-template';
+    let attr =
+      arguments.length > 0 && arguments[0] !== undefined
+        ? arguments[0]
+        : "data-swal-template";
     clickHandlers[attr] = this;
     if (!bodyClickListenerAdded) {
-      document.body.addEventListener('click', bodyClickListener);
+      document.body.addEventListener("click", bodyClickListener);
       bodyClickListenerAdded = true;
     }
   }
-  const bodyClickListener = event => {
+  const bodyClickListener = (event) => {
     for (let el = event.target; el && el !== document; el = el.parentNode) {
       for (const attr in clickHandlers) {
         const template = el.getAttribute(attr);
         if (template) {
           clickHandlers[attr].fire({
-            template
+            template,
           });
           return;
         }
@@ -3424,7 +3896,7 @@
     }
   };
 
-  var staticMethods = /*#__PURE__*/Object.freeze({
+  var staticMethods = /*#__PURE__*/ Object.freeze({
     __proto__: null,
     argsToParams: argsToParams,
     bindClickHandler: bindClickHandler,
@@ -3464,7 +3936,7 @@
     resumeTimer: resumeTimer,
     showLoading: showLoading,
     stopTimer: stopTimer,
-    toggleTimer: toggleTimer
+    toggleTimer: toggleTimer,
   });
 
   class Timer {
@@ -3538,22 +4010,33 @@
     }
   }
 
-  const swalStringParams = ['swal-title', 'swal-html', 'swal-footer'];
+  const swalStringParams = ["swal-title", "swal-html", "swal-footer"];
 
   /**
    * @param {SweetAlertOptions} params
    * @returns {SweetAlertOptions}
    */
-  const getTemplateParams = params => {
+  const getTemplateParams = (params) => {
     /** @type {HTMLTemplateElement} */
-    const template = typeof params.template === 'string' ? document.querySelector(params.template) : params.template;
+    const template =
+      typeof params.template === "string"
+        ? document.querySelector(params.template)
+        : params.template;
     if (!template) {
       return {};
     }
     /** @type {DocumentFragment} */
     const templateContent = template.content;
     showWarningsForElements(templateContent);
-    const result = Object.assign(getSwalParams(templateContent), getSwalFunctionParams(templateContent), getSwalButtons(templateContent), getSwalImage(templateContent), getSwalIcon(templateContent), getSwalInput(templateContent), getSwalStringParams(templateContent, swalStringParams));
+    const result = Object.assign(
+      getSwalParams(templateContent),
+      getSwalFunctionParams(templateContent),
+      getSwalButtons(templateContent),
+      getSwalImage(templateContent),
+      getSwalIcon(templateContent),
+      getSwalInput(templateContent),
+      getSwalStringParams(templateContent, swalStringParams),
+    );
     return result;
   };
 
@@ -3561,17 +4044,19 @@
    * @param {DocumentFragment} templateContent
    * @returns {SweetAlertOptions}
    */
-  const getSwalParams = templateContent => {
+  const getSwalParams = (templateContent) => {
     const result = {};
     /** @type {HTMLElement[]} */
-    const swalParams = Array.from(templateContent.querySelectorAll('swal-param'));
-    swalParams.forEach(param => {
-      showWarningsForAttributes(param, ['name', 'value']);
-      const paramName = param.getAttribute('name');
-      const value = param.getAttribute('value');
-      if (typeof defaultParams[paramName] === 'boolean') {
-        result[paramName] = value !== 'false';
-      } else if (typeof defaultParams[paramName] === 'object') {
+    const swalParams = Array.from(
+      templateContent.querySelectorAll("swal-param"),
+    );
+    swalParams.forEach((param) => {
+      showWarningsForAttributes(param, ["name", "value"]);
+      const paramName = param.getAttribute("name");
+      const value = param.getAttribute("value");
+      if (typeof defaultParams[paramName] === "boolean") {
+        result[paramName] = value !== "false";
+      } else if (typeof defaultParams[paramName] === "object") {
         result[paramName] = JSON.parse(value);
       } else {
         result[paramName] = value;
@@ -3584,13 +4069,15 @@
    * @param {DocumentFragment} templateContent
    * @returns {SweetAlertOptions}
    */
-  const getSwalFunctionParams = templateContent => {
+  const getSwalFunctionParams = (templateContent) => {
     const result = {};
     /** @type {HTMLElement[]} */
-    const swalFunctions = Array.from(templateContent.querySelectorAll('swal-function-param'));
-    swalFunctions.forEach(param => {
-      const paramName = param.getAttribute('name');
-      const value = param.getAttribute('value');
+    const swalFunctions = Array.from(
+      templateContent.querySelectorAll("swal-function-param"),
+    );
+    swalFunctions.forEach((param) => {
+      const paramName = param.getAttribute("name");
+      const value = param.getAttribute("value");
       result[paramName] = new Function(`return ${value}`)();
     });
     return result;
@@ -3600,20 +4087,22 @@
    * @param {DocumentFragment} templateContent
    * @returns {SweetAlertOptions}
    */
-  const getSwalButtons = templateContent => {
+  const getSwalButtons = (templateContent) => {
     const result = {};
     /** @type {HTMLElement[]} */
-    const swalButtons = Array.from(templateContent.querySelectorAll('swal-button'));
-    swalButtons.forEach(button => {
-      showWarningsForAttributes(button, ['type', 'color', 'aria-label']);
-      const type = button.getAttribute('type');
+    const swalButtons = Array.from(
+      templateContent.querySelectorAll("swal-button"),
+    );
+    swalButtons.forEach((button) => {
+      showWarningsForAttributes(button, ["type", "color", "aria-label"]);
+      const type = button.getAttribute("type");
       result[`${type}ButtonText`] = button.innerHTML;
       result[`show${capitalizeFirstLetter(type)}Button`] = true;
-      if (button.hasAttribute('color')) {
-        result[`${type}ButtonColor`] = button.getAttribute('color');
+      if (button.hasAttribute("color")) {
+        result[`${type}ButtonColor`] = button.getAttribute("color");
       }
-      if (button.hasAttribute('aria-label')) {
-        result[`${type}ButtonAriaLabel`] = button.getAttribute('aria-label');
+      if (button.hasAttribute("aria-label")) {
+        result[`${type}ButtonAriaLabel`] = button.getAttribute("aria-label");
       }
     });
     return result;
@@ -3623,23 +4112,23 @@
    * @param {DocumentFragment} templateContent
    * @returns {SweetAlertOptions}
    */
-  const getSwalImage = templateContent => {
+  const getSwalImage = (templateContent) => {
     const result = {};
     /** @type {HTMLElement} */
-    const image = templateContent.querySelector('swal-image');
+    const image = templateContent.querySelector("swal-image");
     if (image) {
-      showWarningsForAttributes(image, ['src', 'width', 'height', 'alt']);
-      if (image.hasAttribute('src')) {
-        result.imageUrl = image.getAttribute('src');
+      showWarningsForAttributes(image, ["src", "width", "height", "alt"]);
+      if (image.hasAttribute("src")) {
+        result.imageUrl = image.getAttribute("src");
       }
-      if (image.hasAttribute('width')) {
-        result.imageWidth = image.getAttribute('width');
+      if (image.hasAttribute("width")) {
+        result.imageWidth = image.getAttribute("width");
       }
-      if (image.hasAttribute('height')) {
-        result.imageHeight = image.getAttribute('height');
+      if (image.hasAttribute("height")) {
+        result.imageHeight = image.getAttribute("height");
       }
-      if (image.hasAttribute('alt')) {
-        result.imageAlt = image.getAttribute('alt');
+      if (image.hasAttribute("alt")) {
+        result.imageAlt = image.getAttribute("alt");
       }
     }
     return result;
@@ -3649,19 +4138,19 @@
    * @param {DocumentFragment} templateContent
    * @returns {SweetAlertOptions}
    */
-  const getSwalIcon = templateContent => {
+  const getSwalIcon = (templateContent) => {
     const result = {};
     /** @type {HTMLElement} */
-    const icon = templateContent.querySelector('swal-icon');
+    const icon = templateContent.querySelector("swal-icon");
     if (icon) {
-      showWarningsForAttributes(icon, ['type', 'color']);
-      if (icon.hasAttribute('type')) {
+      showWarningsForAttributes(icon, ["type", "color"]);
+      if (icon.hasAttribute("type")) {
         /** @type {SweetAlertIcon} */
         // @ts-ignore
-        result.icon = icon.getAttribute('type');
+        result.icon = icon.getAttribute("type");
       }
-      if (icon.hasAttribute('color')) {
-        result.iconColor = icon.getAttribute('color');
+      if (icon.hasAttribute("color")) {
+        result.iconColor = icon.getAttribute("color");
       }
       result.iconHtml = icon.innerHTML;
     }
@@ -3672,32 +4161,39 @@
    * @param {DocumentFragment} templateContent
    * @returns {SweetAlertOptions}
    */
-  const getSwalInput = templateContent => {
+  const getSwalInput = (templateContent) => {
     const result = {};
     /** @type {HTMLElement} */
-    const input = templateContent.querySelector('swal-input');
+    const input = templateContent.querySelector("swal-input");
     if (input) {
-      showWarningsForAttributes(input, ['type', 'label', 'placeholder', 'value']);
+      showWarningsForAttributes(input, [
+        "type",
+        "label",
+        "placeholder",
+        "value",
+      ]);
       /** @type {SweetAlertInput} */
       // @ts-ignore
-      result.input = input.getAttribute('type') || 'text';
-      if (input.hasAttribute('label')) {
-        result.inputLabel = input.getAttribute('label');
+      result.input = input.getAttribute("type") || "text";
+      if (input.hasAttribute("label")) {
+        result.inputLabel = input.getAttribute("label");
       }
-      if (input.hasAttribute('placeholder')) {
-        result.inputPlaceholder = input.getAttribute('placeholder');
+      if (input.hasAttribute("placeholder")) {
+        result.inputPlaceholder = input.getAttribute("placeholder");
       }
-      if (input.hasAttribute('value')) {
-        result.inputValue = input.getAttribute('value');
+      if (input.hasAttribute("value")) {
+        result.inputValue = input.getAttribute("value");
       }
     }
     /** @type {HTMLElement[]} */
-    const inputOptions = Array.from(templateContent.querySelectorAll('swal-input-option'));
+    const inputOptions = Array.from(
+      templateContent.querySelectorAll("swal-input-option"),
+    );
     if (inputOptions.length) {
       result.inputOptions = {};
-      inputOptions.forEach(option => {
-        showWarningsForAttributes(option, ['value']);
-        const optionValue = option.getAttribute('value');
+      inputOptions.forEach((option) => {
+        showWarningsForAttributes(option, ["value"]);
+        const optionValue = option.getAttribute("value");
         const optionName = option.innerHTML;
         result.inputOptions[optionValue] = optionName;
       });
@@ -3718,7 +4214,7 @@
       const tag = templateContent.querySelector(paramName);
       if (tag) {
         showWarningsForAttributes(tag, []);
-        result[paramName.replace(/^swal-/, '')] = tag.innerHTML.trim();
+        result[paramName.replace(/^swal-/, "")] = tag.innerHTML.trim();
       }
     }
     return result;
@@ -3727,9 +4223,17 @@
   /**
    * @param {DocumentFragment} templateContent
    */
-  const showWarningsForElements = templateContent => {
-    const allowedElements = swalStringParams.concat(['swal-param', 'swal-function-param', 'swal-button', 'swal-image', 'swal-icon', 'swal-input', 'swal-input-option']);
-    Array.from(templateContent.children).forEach(el => {
+  const showWarningsForElements = (templateContent) => {
+    const allowedElements = swalStringParams.concat([
+      "swal-param",
+      "swal-function-param",
+      "swal-button",
+      "swal-image",
+      "swal-icon",
+      "swal-input",
+      "swal-input-option",
+    ]);
+    Array.from(templateContent.children).forEach((el) => {
       const tagName = el.tagName.toLowerCase();
       if (!allowedElements.includes(tagName)) {
         warn(`Unrecognized element <${tagName}>`);
@@ -3742,9 +4246,12 @@
    * @param {string[]} allowedAttributes
    */
   const showWarningsForAttributes = (el, allowedAttributes) => {
-    Array.from(el.attributes).forEach(attribute => {
+    Array.from(el.attributes).forEach((attribute) => {
       if (allowedAttributes.indexOf(attribute.name) === -1) {
-        warn([`Unrecognized attribute "${attribute.name}" on <${el.tagName.toLowerCase()}>.`, `${allowedAttributes.length ? `Allowed attributes are: ${allowedAttributes.join(', ')}` : 'To set the value, use HTML within the element.'}`]);
+        warn([
+          `Unrecognized attribute "${attribute.name}" on <${el.tagName.toLowerCase()}>.`,
+          `${allowedAttributes.length ? `Allowed attributes are: ${allowedAttributes.join(", ")}` : "To set the value, use HTML within the element."}`,
+        ]);
       }
     });
   };
@@ -3756,10 +4263,10 @@
    *
    * @param {SweetAlertOptions} params
    */
-  const openPopup = params => {
+  const openPopup = (params) => {
     const container = getContainer();
     const popup = getPopup();
-    if (typeof params.willOpen === 'function') {
+    if (typeof params.willOpen === "function") {
       params.willOpen(popup);
     }
     const bodyStyles = window.getComputedStyle(document.body);
@@ -3771,29 +4278,33 @@
       setScrollingVisibility(container, popup);
     }, SHOW_CLASS_TIMEOUT);
     if (isModal()) {
-      fixScrollContainer(container, params.scrollbarPadding, initialBodyOverflow);
+      fixScrollContainer(
+        container,
+        params.scrollbarPadding,
+        initialBodyOverflow,
+      );
       setAriaHidden();
     }
     if (!isToast() && !globalState.previousActiveElement) {
       globalState.previousActiveElement = document.activeElement;
     }
-    if (typeof params.didOpen === 'function') {
+    if (typeof params.didOpen === "function") {
       setTimeout(() => params.didOpen(popup));
     }
-    removeClass(container, swalClasses['no-transition']);
+    removeClass(container, swalClasses["no-transition"]);
   };
 
   /**
    * @param {AnimationEvent} event
    */
-  const swalOpenAnimationFinished = event => {
+  const swalOpenAnimationFinished = (event) => {
     const popup = getPopup();
     if (event.target !== popup) {
       return;
     }
     const container = getContainer();
     popup.removeEventListener(animationEndEvent, swalOpenAnimationFinished);
-    container.style.overflowY = 'auto';
+    container.style.overflowY = "auto";
   };
 
   /**
@@ -3802,10 +4313,10 @@
    */
   const setScrollingVisibility = (container, popup) => {
     if (animationEndEvent && hasCssAnimation(popup)) {
-      container.style.overflowY = 'hidden';
+      container.style.overflowY = "hidden";
       popup.addEventListener(animationEndEvent, swalOpenAnimationFinished);
     } else {
-      container.style.overflowY = 'auto';
+      container.style.overflowY = "auto";
     }
   };
 
@@ -3814,9 +4325,13 @@
    * @param {boolean} scrollbarPadding
    * @param {string} initialBodyOverflow
    */
-  const fixScrollContainer = (container, scrollbarPadding, initialBodyOverflow) => {
+  const fixScrollContainer = (
+    container,
+    scrollbarPadding,
+    initialBodyOverflow,
+  ) => {
     iOSfix();
-    if (scrollbarPadding && initialBodyOverflow !== 'hidden') {
+    if (scrollbarPadding && initialBodyOverflow !== "hidden") {
       fixScrollbar();
     }
 
@@ -3834,18 +4349,21 @@
   const addClasses = (container, popup, params) => {
     addClass(container, params.showClass.backdrop);
     // this workaround with opacity is needed for https://github.com/sweetalert2/sweetalert2/issues/2059
-    popup.style.setProperty('opacity', '0', 'important');
-    show(popup, 'grid');
+    popup.style.setProperty("opacity", "0", "important");
+    show(popup, "grid");
     setTimeout(() => {
       // Animate popup right after showing it
       addClass(popup, params.showClass.popup);
       // and remove the opacity workaround
-      popup.style.removeProperty('opacity');
+      popup.style.removeProperty("opacity");
     }, SHOW_CLASS_TIMEOUT); // 10ms in order to fix #2062
 
     addClass([document.documentElement, document.body], swalClasses.shown);
     if (params.heightAuto && params.backdrop && !params.toast) {
-      addClass([document.documentElement, document.body], swalClasses['height-auto']);
+      addClass(
+        [document.documentElement, document.body],
+        swalClasses["height-auto"],
+      );
     }
   };
 
@@ -3856,7 +4374,11 @@
      * @returns {Promise<string | void>}
      */
     email: (string, validationMessage) => {
-      return /^[a-zA-Z0-9.+_-]+@[a-zA-Z0-9.-]+\.[a-zA-Z0-9-]{2,24}$/.test(string) ? Promise.resolve() : Promise.resolve(validationMessage || 'Invalid email address');
+      return /^[a-zA-Z0-9.+_-]+@[a-zA-Z0-9.-]+\.[a-zA-Z0-9-]{2,24}$/.test(
+        string,
+      )
+        ? Promise.resolve()
+        : Promise.resolve(validationMessage || "Invalid email address");
     },
     /**
      * @param {string} string
@@ -3865,8 +4387,12 @@
      */
     url: (string, validationMessage) => {
       // taken from https://stackoverflow.com/a/3809435 with a small change from #1306 and #2013
-      return /^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-z]{2,63}\b([-a-zA-Z0-9@:%_+.~#?&/=]*)$/.test(string) ? Promise.resolve() : Promise.resolve(validationMessage || 'Invalid URL');
-    }
+      return /^https?:\/\/(www\.)?[-a-zA-Z0-9@:%._+~#=]{1,256}\.[a-z]{2,63}\b([-a-zA-Z0-9@:%_+.~#?&/=]*)$/.test(
+        string,
+      )
+        ? Promise.resolve()
+        : Promise.resolve(validationMessage || "Invalid URL");
+    },
   };
 
   /**
@@ -3877,11 +4403,11 @@
     if (params.inputValidator) {
       return;
     }
-    if (params.input === 'email') {
-      params.inputValidator = defaultInputValidators['email'];
+    if (params.input === "email") {
+      params.inputValidator = defaultInputValidators["email"];
     }
-    if (params.input === 'url') {
-      params.inputValidator = defaultInputValidators['url'];
+    if (params.input === "url") {
+      params.inputValidator = defaultInputValidators["url"];
     }
   }
 
@@ -3890,9 +4416,14 @@
    */
   function validateCustomTargetElement(params) {
     // Determine if the custom target element is valid
-    if (!params.target || typeof params.target === 'string' && !document.querySelector(params.target) || typeof params.target !== 'string' && !params.target.appendChild) {
+    if (
+      !params.target ||
+      (typeof params.target === "string" &&
+        !document.querySelector(params.target)) ||
+      (typeof params.target !== "string" && !params.target.appendChild)
+    ) {
       warn('Target parameter is not valid, defaulting to "body"');
-      params.target = 'body';
+      params.target = "body";
     }
   }
 
@@ -3906,13 +4437,17 @@
 
     // showLoaderOnConfirm && preConfirm
     if (params.showLoaderOnConfirm && !params.preConfirm) {
-      warn('showLoaderOnConfirm is set to true, but preConfirm is not defined.\n' + 'showLoaderOnConfirm should be used together with preConfirm, see usage example:\n' + 'https://sweetalert2.github.io/#ajax-request');
+      warn(
+        "showLoaderOnConfirm is set to true, but preConfirm is not defined.\n" +
+          "showLoaderOnConfirm should be used together with preConfirm, see usage example:\n" +
+          "https://sweetalert2.github.io/#ajax-request",
+      );
     }
     validateCustomTargetElement(params);
 
     // Replace newlines with <br> in title
-    if (typeof params.title === 'string') {
-      params.title = params.title.split('\n').join('<br />');
+    if (typeof params.title === "string") {
+      params.title = params.title.split("\n").join("<br />");
     }
     init(params);
   }
@@ -3926,13 +4461,17 @@
      */
     constructor() {
       // Prevent run in Node env
-      if (typeof window === 'undefined') {
+      if (typeof window === "undefined") {
         return;
       }
       currentInstance = this;
 
       // @ts-ignore
-      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      for (
+        var _len = arguments.length, args = new Array(_len), _key = 0;
+        _key < _len;
+        _key++
+      ) {
         args[_key] = arguments[_key];
       }
       const outerParams = Object.freeze(this.constructor.argsToParams(args));
@@ -3946,7 +4485,8 @@
       privateProps.promise.set(this, promise);
     }
     _main(userParams) {
-      let mixinParams = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      let mixinParams =
+        arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       showWarningsForParams(Object.assign({}, mixinParams, userParams));
       if (globalState.currentInstance) {
         globalState.currentInstance._destroy();
@@ -3996,10 +4536,10 @@
       /**
        * @param {DismissReason} dismiss
        */
-      const dismissWith = dismiss => {
+      const dismissWith = (dismiss) => {
         instance.close({
           isDismissed: true,
-          dismiss
+          dismiss,
         });
       };
       privateMethods.swalPromiseResolve.set(instance, resolve);
@@ -4037,9 +4577,23 @@
    */
   const prepareParams = (userParams, mixinParams) => {
     const templateParams = getTemplateParams(userParams);
-    const params = Object.assign({}, defaultParams, mixinParams, templateParams, userParams); // precedence is described in #2131
-    params.showClass = Object.assign({}, defaultParams.showClass, params.showClass);
-    params.hideClass = Object.assign({}, defaultParams.hideClass, params.hideClass);
+    const params = Object.assign(
+      {},
+      defaultParams,
+      mixinParams,
+      templateParams,
+      userParams,
+    ); // precedence is described in #2131
+    params.showClass = Object.assign(
+      {},
+      defaultParams.showClass,
+      params.showClass,
+    );
+    params.hideClass = Object.assign(
+      {},
+      defaultParams.hideClass,
+      params.hideClass,
+    );
     return params;
   };
 
@@ -4047,7 +4601,7 @@
    * @param {SweetAlert} instance
    * @returns {DomCache}
    */
-  const populateDomCache = instance => {
+  const populateDomCache = (instance) => {
     const domCache = {
       popup: getPopup(),
       container: getContainer(),
@@ -4058,7 +4612,7 @@
       loader: getLoader(),
       closeButton: getCloseButton(),
       validationMessage: getValidationMessage(),
-      progressSteps: getProgressSteps()
+      progressSteps: getProgressSteps(),
     };
     privateProps.domCache.set(instance, domCache);
     return domCache;
@@ -4074,12 +4628,12 @@
     hide(timerProgressBar);
     if (innerParams.timer) {
       globalState.timeout = new Timer(() => {
-        dismissWith('timer');
+        dismissWith("timer");
         delete globalState.timeout;
       }, innerParams.timer);
       if (innerParams.timerProgressBar) {
         show(timerProgressBar);
-        applyCustomClass(timerProgressBar, innerParams, 'timerProgressBar');
+        applyCustomClass(timerProgressBar, innerParams, "timerProgressBar");
         setTimeout(() => {
           if (globalState.timeout && globalState.timeout.running) {
             // timer can be already stopped or unset at this point
@@ -4128,22 +4682,33 @@
     return false;
   };
   const blurActiveElement = () => {
-    if (document.activeElement instanceof HTMLElement && typeof document.activeElement.blur === 'function') {
+    if (
+      document.activeElement instanceof HTMLElement &&
+      typeof document.activeElement.blur === "function"
+    ) {
       document.activeElement.blur();
     }
   };
 
   // Dear russian users visiting russian sites. Let's have fun.
-  if (typeof window !== 'undefined' && /^ru\b/.test(navigator.language) && location.host.match(/\.(ru|su|by|xn--p1ai)$/)) {
+  if (
+    typeof window !== "undefined" &&
+    /^ru\b/.test(navigator.language) &&
+    location.host.match(/\.(ru|su|by|xn--p1ai)$/)
+  ) {
     const now = new Date();
-    const initiationDate = localStorage.getItem('swal-initiation');
+    const initiationDate = localStorage.getItem("swal-initiation");
     if (!initiationDate) {
-      localStorage.setItem('swal-initiation', `${now}`);
-    } else if ((now.getTime() - Date.parse(initiationDate)) / (1000 * 60 * 60 * 24) > 3) {
+      localStorage.setItem("swal-initiation", `${now}`);
+    } else if (
+      (now.getTime() - Date.parse(initiationDate)) / (1000 * 60 * 60 * 24) >
+      3
+    ) {
       setTimeout(() => {
-        document.body.style.pointerEvents = 'none';
-        const ukrainianAnthem = document.createElement('audio');
-        ukrainianAnthem.src = 'https://flag-gimn.ru/wp-content/uploads/2021/09/Ukraina.mp3';
+        document.body.style.pointerEvents = "none";
+        const ukrainianAnthem = document.createElement("audio");
+        ukrainianAnthem.src =
+          "https://flag-gimn.ru/wp-content/uploads/2021/09/Ukraina.mp3";
         ukrainianAnthem.loop = true;
         document.body.appendChild(ukrainianAnthem);
         setTimeout(() => {
@@ -4177,7 +4742,7 @@
   Object.assign(SweetAlert, staticMethods);
 
   // Proxy to instance methods to constructor, for now, for backwards compatibility
-  Object.keys(instanceMethods).forEach(key => {
+  Object.keys(instanceMethods).forEach((key) => {
     /**
      * @param {...any} args
      * @returns {any | undefined}
@@ -4190,14 +4755,29 @@
     };
   });
   SweetAlert.DismissReason = DismissReason;
-  SweetAlert.version = '11.7.20';
+  SweetAlert.version = "11.7.20";
 
   const Swal = SweetAlert;
   // @ts-ignore
   Swal.default = Swal;
 
   return Swal;
-
-}));
-if (typeof this !== 'undefined' && this.Sweetalert2){this.swal = this.sweetAlert = this.Swal = this.SweetAlert = this.Sweetalert2}
-"undefined"!=typeof document&&function(e,t){var n=e.createElement("style");if(e.getElementsByTagName("head")[0].appendChild(n),n.styleSheet)n.styleSheet.disabled||(n.styleSheet.cssText=t);else try{n.innerHTML=t}catch(e){n.innerText=t}}(document,".swal2-popup.swal2-toast{box-sizing:border-box;grid-column:1/4 !important;grid-row:1/4 !important;grid-template-columns:min-content auto min-content;padding:1em;overflow-y:hidden;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.075),0 1px 2px rgba(0,0,0,.075),1px 2px 4px rgba(0,0,0,.075),1px 3px 8px rgba(0,0,0,.075),2px 4px 16px rgba(0,0,0,.075);pointer-events:all}.swal2-popup.swal2-toast>*{grid-column:2}.swal2-popup.swal2-toast .swal2-title{margin:.5em 1em;padding:0;font-size:1em;text-align:initial}.swal2-popup.swal2-toast .swal2-loading{justify-content:center}.swal2-popup.swal2-toast .swal2-input{height:2em;margin:.5em;font-size:1em}.swal2-popup.swal2-toast .swal2-validation-message{font-size:1em}.swal2-popup.swal2-toast .swal2-footer{margin:.5em 0 0;padding:.5em 0 0;font-size:.8em}.swal2-popup.swal2-toast .swal2-close{grid-column:3/3;grid-row:1/99;align-self:center;width:.8em;height:.8em;margin:0;font-size:2em}.swal2-popup.swal2-toast .swal2-html-container{margin:.5em 1em;padding:0;overflow:initial;font-size:1em;text-align:initial}.swal2-popup.swal2-toast .swal2-html-container:empty{padding:0}.swal2-popup.swal2-toast .swal2-loader{grid-column:1;grid-row:1/99;align-self:center;width:2em;height:2em;margin:.25em}.swal2-popup.swal2-toast .swal2-icon{grid-column:1;grid-row:1/99;align-self:center;width:2em;min-width:2em;height:2em;margin:0 .5em 0 0}.swal2-popup.swal2-toast .swal2-icon .swal2-icon-content{display:flex;align-items:center;font-size:1.8em;font-weight:bold}.swal2-popup.swal2-toast .swal2-icon.swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line]{top:.875em;width:1.375em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=left]{left:.3125em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=right]{right:.3125em}.swal2-popup.swal2-toast .swal2-actions{justify-content:flex-start;height:auto;margin:0;margin-top:.5em;padding:0 .5em}.swal2-popup.swal2-toast .swal2-styled{margin:.25em .5em;padding:.4em .6em;font-size:1em}.swal2-popup.swal2-toast .swal2-success{border-color:#a5dc86}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line]{position:absolute;width:1.6em;height:3em;transform:rotate(45deg);border-radius:50%}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=left]{top:-0.8em;left:-0.5em;transform:rotate(-45deg);transform-origin:2em 2em;border-radius:4em 0 0 4em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=right]{top:-0.25em;left:.9375em;transform-origin:0 1.5em;border-radius:0 4em 4em 0}.swal2-popup.swal2-toast .swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-popup.swal2-toast .swal2-success .swal2-success-fix{top:0;left:.4375em;width:.4375em;height:2.6875em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line]{height:.3125em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line][class$=tip]{top:1.125em;left:.1875em;width:.75em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line][class$=long]{top:.9375em;right:.1875em;width:1.375em}.swal2-popup.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-tip{animation:swal2-toast-animate-success-line-tip .75s}.swal2-popup.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-long{animation:swal2-toast-animate-success-line-long .75s}.swal2-popup.swal2-toast.swal2-show{animation:swal2-toast-show .5s}.swal2-popup.swal2-toast.swal2-hide{animation:swal2-toast-hide .1s forwards}div:where(.swal2-container){display:grid;position:fixed;z-index:1060;inset:0;box-sizing:border-box;grid-template-areas:\"top-start     top            top-end\" \"center-start  center         center-end\" \"bottom-start  bottom-center  bottom-end\";grid-template-rows:minmax(min-content, auto) minmax(min-content, auto) minmax(min-content, auto);height:100%;padding:.625em;overflow-x:hidden;transition:background-color .1s;-webkit-overflow-scrolling:touch}div:where(.swal2-container).swal2-backdrop-show,div:where(.swal2-container).swal2-noanimation{background:rgba(0,0,0,.4)}div:where(.swal2-container).swal2-backdrop-hide{background:rgba(0,0,0,0) !important}div:where(.swal2-container).swal2-top-start,div:where(.swal2-container).swal2-center-start,div:where(.swal2-container).swal2-bottom-start{grid-template-columns:minmax(0, 1fr) auto auto}div:where(.swal2-container).swal2-top,div:where(.swal2-container).swal2-center,div:where(.swal2-container).swal2-bottom{grid-template-columns:auto minmax(0, 1fr) auto}div:where(.swal2-container).swal2-top-end,div:where(.swal2-container).swal2-center-end,div:where(.swal2-container).swal2-bottom-end{grid-template-columns:auto auto minmax(0, 1fr)}div:where(.swal2-container).swal2-top-start>.swal2-popup{align-self:start}div:where(.swal2-container).swal2-top>.swal2-popup{grid-column:2;align-self:start;justify-self:center}div:where(.swal2-container).swal2-top-end>.swal2-popup,div:where(.swal2-container).swal2-top-right>.swal2-popup{grid-column:3;align-self:start;justify-self:end}div:where(.swal2-container).swal2-center-start>.swal2-popup,div:where(.swal2-container).swal2-center-left>.swal2-popup{grid-row:2;align-self:center}div:where(.swal2-container).swal2-center>.swal2-popup{grid-column:2;grid-row:2;align-self:center;justify-self:center}div:where(.swal2-container).swal2-center-end>.swal2-popup,div:where(.swal2-container).swal2-center-right>.swal2-popup{grid-column:3;grid-row:2;align-self:center;justify-self:end}div:where(.swal2-container).swal2-bottom-start>.swal2-popup,div:where(.swal2-container).swal2-bottom-left>.swal2-popup{grid-column:1;grid-row:3;align-self:end}div:where(.swal2-container).swal2-bottom>.swal2-popup{grid-column:2;grid-row:3;justify-self:center;align-self:end}div:where(.swal2-container).swal2-bottom-end>.swal2-popup,div:where(.swal2-container).swal2-bottom-right>.swal2-popup{grid-column:3;grid-row:3;align-self:end;justify-self:end}div:where(.swal2-container).swal2-grow-row>.swal2-popup,div:where(.swal2-container).swal2-grow-fullscreen>.swal2-popup{grid-column:1/4;width:100%}div:where(.swal2-container).swal2-grow-column>.swal2-popup,div:where(.swal2-container).swal2-grow-fullscreen>.swal2-popup{grid-row:1/4;align-self:stretch}div:where(.swal2-container).swal2-no-transition{transition:none !important}div:where(.swal2-container) div:where(.swal2-popup){display:none;position:relative;box-sizing:border-box;grid-template-columns:minmax(0, 100%);width:32em;max-width:100%;padding:0 0 1.25em;border:none;border-radius:5px;background:#fff;color:#545454;font-family:inherit;font-size:1rem}div:where(.swal2-container) div:where(.swal2-popup):focus{outline:none}div:where(.swal2-container) div:where(.swal2-popup).swal2-loading{overflow-y:hidden}div:where(.swal2-container) h2:where(.swal2-title){position:relative;max-width:100%;margin:0;padding:.8em 1em 0;color:inherit;font-size:1.875em;font-weight:600;text-align:center;text-transform:none;word-wrap:break-word}div:where(.swal2-container) div:where(.swal2-actions){display:flex;z-index:1;box-sizing:border-box;flex-wrap:wrap;align-items:center;justify-content:center;width:auto;margin:1.25em auto 0;padding:0}div:where(.swal2-container) div:where(.swal2-actions):not(.swal2-loading) .swal2-styled[disabled]{opacity:.4}div:where(.swal2-container) div:where(.swal2-actions):not(.swal2-loading) .swal2-styled:hover{background-image:linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1))}div:where(.swal2-container) div:where(.swal2-actions):not(.swal2-loading) .swal2-styled:active{background-image:linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))}div:where(.swal2-container) div:where(.swal2-loader){display:none;align-items:center;justify-content:center;width:2.2em;height:2.2em;margin:0 1.875em;animation:swal2-rotate-loading 1.5s linear 0s infinite normal;border-width:.25em;border-style:solid;border-radius:100%;border-color:#2778c4 rgba(0,0,0,0) #2778c4 rgba(0,0,0,0)}div:where(.swal2-container) button:where(.swal2-styled){margin:.3125em;padding:.625em 1.1em;transition:box-shadow .1s;box-shadow:0 0 0 3px rgba(0,0,0,0);font-weight:500}div:where(.swal2-container) button:where(.swal2-styled):not([disabled]){cursor:pointer}div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm{border:0;border-radius:.25em;background:initial;background-color:#7066e0;color:#fff;font-size:1em}div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm:focus{box-shadow:0 0 0 3px rgba(112,102,224,.5)}div:where(.swal2-container) button:where(.swal2-styled).swal2-deny{border:0;border-radius:.25em;background:initial;background-color:#dc3741;color:#fff;font-size:1em}div:where(.swal2-container) button:where(.swal2-styled).swal2-deny:focus{box-shadow:0 0 0 3px rgba(220,55,65,.5)}div:where(.swal2-container) button:where(.swal2-styled).swal2-cancel{border:0;border-radius:.25em;background:initial;background-color:#6e7881;color:#fff;font-size:1em}div:where(.swal2-container) button:where(.swal2-styled).swal2-cancel:focus{box-shadow:0 0 0 3px rgba(110,120,129,.5)}div:where(.swal2-container) button:where(.swal2-styled).swal2-default-outline:focus{box-shadow:0 0 0 3px rgba(100,150,200,.5)}div:where(.swal2-container) button:where(.swal2-styled):focus{outline:none}div:where(.swal2-container) button:where(.swal2-styled)::-moz-focus-inner{border:0}div:where(.swal2-container) div:where(.swal2-footer){justify-content:center;margin:1em 0 0;padding:1em 1em 0;border-top:1px solid #eee;color:inherit;font-size:1em}div:where(.swal2-container) .swal2-timer-progress-bar-container{position:absolute;right:0;bottom:0;left:0;grid-column:auto !important;overflow:hidden;border-bottom-right-radius:5px;border-bottom-left-radius:5px}div:where(.swal2-container) div:where(.swal2-timer-progress-bar){width:100%;height:.25em;background:rgba(0,0,0,.2)}div:where(.swal2-container) img:where(.swal2-image){max-width:100%;margin:2em auto 1em}div:where(.swal2-container) button:where(.swal2-close){z-index:2;align-items:center;justify-content:center;width:1.2em;height:1.2em;margin-top:0;margin-right:0;margin-bottom:-1.2em;padding:0;overflow:hidden;transition:color .1s,box-shadow .1s;border:none;border-radius:5px;background:rgba(0,0,0,0);color:#ccc;font-family:monospace;font-size:2.5em;cursor:pointer;justify-self:end}div:where(.swal2-container) button:where(.swal2-close):hover{transform:none;background:rgba(0,0,0,0);color:#f27474}div:where(.swal2-container) button:where(.swal2-close):focus{outline:none;box-shadow:inset 0 0 0 3px rgba(100,150,200,.5)}div:where(.swal2-container) button:where(.swal2-close)::-moz-focus-inner{border:0}div:where(.swal2-container) .swal2-html-container{z-index:1;justify-content:center;margin:1em 1.6em .3em;padding:0;overflow:auto;color:inherit;font-size:1.125em;font-weight:normal;line-height:normal;text-align:center;word-wrap:break-word;word-break:break-word}div:where(.swal2-container) input:where(.swal2-input),div:where(.swal2-container) input:where(.swal2-file),div:where(.swal2-container) textarea:where(.swal2-textarea),div:where(.swal2-container) select:where(.swal2-select),div:where(.swal2-container) div:where(.swal2-radio),div:where(.swal2-container) label:where(.swal2-checkbox){margin:1em 2em 3px}div:where(.swal2-container) input:where(.swal2-input),div:where(.swal2-container) input:where(.swal2-file),div:where(.swal2-container) textarea:where(.swal2-textarea){box-sizing:border-box;width:auto;transition:border-color .1s,box-shadow .1s;border:1px solid #d9d9d9;border-radius:.1875em;background:rgba(0,0,0,0);box-shadow:inset 0 1px 1px rgba(0,0,0,.06),0 0 0 3px rgba(0,0,0,0);color:inherit;font-size:1.125em}div:where(.swal2-container) input:where(.swal2-input).swal2-inputerror,div:where(.swal2-container) input:where(.swal2-file).swal2-inputerror,div:where(.swal2-container) textarea:where(.swal2-textarea).swal2-inputerror{border-color:#f27474 !important;box-shadow:0 0 2px #f27474 !important}div:where(.swal2-container) input:where(.swal2-input):focus,div:where(.swal2-container) input:where(.swal2-file):focus,div:where(.swal2-container) textarea:where(.swal2-textarea):focus{border:1px solid #b4dbed;outline:none;box-shadow:inset 0 1px 1px rgba(0,0,0,.06),0 0 0 3px rgba(100,150,200,.5)}div:where(.swal2-container) input:where(.swal2-input)::placeholder,div:where(.swal2-container) input:where(.swal2-file)::placeholder,div:where(.swal2-container) textarea:where(.swal2-textarea)::placeholder{color:#ccc}div:where(.swal2-container) .swal2-range{margin:1em 2em 3px;background:#fff}div:where(.swal2-container) .swal2-range input{width:80%}div:where(.swal2-container) .swal2-range output{width:20%;color:inherit;font-weight:600;text-align:center}div:where(.swal2-container) .swal2-range input,div:where(.swal2-container) .swal2-range output{height:2.625em;padding:0;font-size:1.125em;line-height:2.625em}div:where(.swal2-container) .swal2-input{height:2.625em;padding:0 .75em}div:where(.swal2-container) .swal2-file{width:75%;margin-right:auto;margin-left:auto;background:rgba(0,0,0,0);font-size:1.125em}div:where(.swal2-container) .swal2-textarea{height:6.75em;padding:.75em}div:where(.swal2-container) .swal2-select{min-width:50%;max-width:100%;padding:.375em .625em;background:rgba(0,0,0,0);color:inherit;font-size:1.125em}div:where(.swal2-container) .swal2-radio,div:where(.swal2-container) .swal2-checkbox{align-items:center;justify-content:center;background:#fff;color:inherit}div:where(.swal2-container) .swal2-radio label,div:where(.swal2-container) .swal2-checkbox label{margin:0 .6em;font-size:1.125em}div:where(.swal2-container) .swal2-radio input,div:where(.swal2-container) .swal2-checkbox input{flex-shrink:0;margin:0 .4em}div:where(.swal2-container) label:where(.swal2-input-label){display:flex;justify-content:center;margin:1em auto 0}div:where(.swal2-container) div:where(.swal2-validation-message){align-items:center;justify-content:center;margin:1em 0 0;padding:.625em;overflow:hidden;background:#f0f0f0;color:#666;font-size:1em;font-weight:300}div:where(.swal2-container) div:where(.swal2-validation-message)::before{content:\"!\";display:inline-block;width:1.5em;min-width:1.5em;height:1.5em;margin:0 .625em;border-radius:50%;background-color:#f27474;color:#fff;font-weight:600;line-height:1.5em;text-align:center}div:where(.swal2-container) .swal2-progress-steps{flex-wrap:wrap;align-items:center;max-width:100%;margin:1.25em auto;padding:0;background:rgba(0,0,0,0);font-weight:600}div:where(.swal2-container) .swal2-progress-steps li{display:inline-block;position:relative}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step{z-index:20;flex-shrink:0;width:2em;height:2em;border-radius:2em;background:#2778c4;color:#fff;line-height:2em;text-align:center}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step{background:#2778c4}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step{background:#add8e6;color:#fff}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step-line{background:#add8e6}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step-line{z-index:10;flex-shrink:0;width:2.5em;height:.4em;margin:0 -1px;background:#2778c4}div:where(.swal2-icon){position:relative;box-sizing:content-box;justify-content:center;width:5em;height:5em;margin:2.5em auto .6em;border:0.25em solid rgba(0,0,0,0);border-radius:50%;border-color:#000;font-family:inherit;line-height:5em;cursor:default;user-select:none}div:where(.swal2-icon) .swal2-icon-content{display:flex;align-items:center;font-size:3.75em}div:where(.swal2-icon).swal2-error{border-color:#f27474;color:#f27474}div:where(.swal2-icon).swal2-error .swal2-x-mark{position:relative;flex-grow:1}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line]{display:block;position:absolute;top:2.3125em;width:2.9375em;height:.3125em;border-radius:.125em;background-color:#f27474}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=left]{left:1.0625em;transform:rotate(45deg)}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=right]{right:1em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-error.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-error.swal2-icon-show .swal2-x-mark{animation:swal2-animate-error-x-mark .5s}div:where(.swal2-icon).swal2-warning{border-color:#facea8;color:#f8bb86}div:where(.swal2-icon).swal2-warning.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-warning.swal2-icon-show .swal2-icon-content{animation:swal2-animate-i-mark .5s}div:where(.swal2-icon).swal2-info{border-color:#9de0f6;color:#3fc3ee}div:where(.swal2-icon).swal2-info.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-info.swal2-icon-show .swal2-icon-content{animation:swal2-animate-i-mark .8s}div:where(.swal2-icon).swal2-question{border-color:#c9dae1;color:#87adbd}div:where(.swal2-icon).swal2-question.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-question.swal2-icon-show .swal2-icon-content{animation:swal2-animate-question-mark .8s}div:where(.swal2-icon).swal2-success{border-color:#a5dc86;color:#a5dc86}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line]{position:absolute;width:3.75em;height:7.5em;transform:rotate(45deg);border-radius:50%}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line][class$=left]{top:-0.4375em;left:-2.0635em;transform:rotate(-45deg);transform-origin:3.75em 3.75em;border-radius:7.5em 0 0 7.5em}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line][class$=right]{top:-0.6875em;left:1.875em;transform:rotate(-45deg);transform-origin:0 3.75em;border-radius:0 7.5em 7.5em 0}div:where(.swal2-icon).swal2-success .swal2-success-ring{position:absolute;z-index:2;top:-0.25em;left:-0.25em;box-sizing:content-box;width:100%;height:100%;border:.25em solid rgba(165,220,134,.3);border-radius:50%}div:where(.swal2-icon).swal2-success .swal2-success-fix{position:absolute;z-index:1;top:.5em;left:1.625em;width:.4375em;height:5.625em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-success [class^=swal2-success-line]{display:block;position:absolute;z-index:2;height:.3125em;border-radius:.125em;background-color:#a5dc86}div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=tip]{top:2.875em;left:.8125em;width:1.5625em;transform:rotate(45deg)}div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=long]{top:2.375em;right:.5em;width:2.9375em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-line-tip{animation:swal2-animate-success-line-tip .75s}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-line-long{animation:swal2-animate-success-line-long .75s}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-circular-line-right{animation:swal2-rotate-success-circular-line 4.25s ease-in}[class^=swal2]{-webkit-tap-highlight-color:rgba(0,0,0,0)}.swal2-show{animation:swal2-show .3s}.swal2-hide{animation:swal2-hide .15s forwards}.swal2-noanimation{transition:none}.swal2-scrollbar-measure{position:absolute;top:-9999px;width:50px;height:50px;overflow:scroll}.swal2-rtl .swal2-close{margin-right:initial;margin-left:0}.swal2-rtl .swal2-timer-progress-bar{right:0;left:auto}@keyframes swal2-toast-show{0%{transform:translateY(-0.625em) rotateZ(2deg)}33%{transform:translateY(0) rotateZ(-2deg)}66%{transform:translateY(0.3125em) rotateZ(2deg)}100%{transform:translateY(0) rotateZ(0deg)}}@keyframes swal2-toast-hide{100%{transform:rotateZ(1deg);opacity:0}}@keyframes swal2-toast-animate-success-line-tip{0%{top:.5625em;left:.0625em;width:0}54%{top:.125em;left:.125em;width:0}70%{top:.625em;left:-0.25em;width:1.625em}84%{top:1.0625em;left:.75em;width:.5em}100%{top:1.125em;left:.1875em;width:.75em}}@keyframes swal2-toast-animate-success-line-long{0%{top:1.625em;right:1.375em;width:0}65%{top:1.25em;right:.9375em;width:0}84%{top:.9375em;right:0;width:1.125em}100%{top:.9375em;right:.1875em;width:1.375em}}@keyframes swal2-show{0%{transform:scale(0.7)}45%{transform:scale(1.05)}80%{transform:scale(0.95)}100%{transform:scale(1)}}@keyframes swal2-hide{0%{transform:scale(1);opacity:1}100%{transform:scale(0.5);opacity:0}}@keyframes swal2-animate-success-line-tip{0%{top:1.1875em;left:.0625em;width:0}54%{top:1.0625em;left:.125em;width:0}70%{top:2.1875em;left:-0.375em;width:3.125em}84%{top:3em;left:1.3125em;width:1.0625em}100%{top:2.8125em;left:.8125em;width:1.5625em}}@keyframes swal2-animate-success-line-long{0%{top:3.375em;right:2.875em;width:0}65%{top:3.375em;right:2.875em;width:0}84%{top:2.1875em;right:0;width:3.4375em}100%{top:2.375em;right:.5em;width:2.9375em}}@keyframes swal2-rotate-success-circular-line{0%{transform:rotate(-45deg)}5%{transform:rotate(-45deg)}12%{transform:rotate(-405deg)}100%{transform:rotate(-405deg)}}@keyframes swal2-animate-error-x-mark{0%{margin-top:1.625em;transform:scale(0.4);opacity:0}50%{margin-top:1.625em;transform:scale(0.4);opacity:0}80%{margin-top:-0.375em;transform:scale(1.15)}100%{margin-top:0;transform:scale(1);opacity:1}}@keyframes swal2-animate-error-icon{0%{transform:rotateX(100deg);opacity:0}100%{transform:rotateX(0deg);opacity:1}}@keyframes swal2-rotate-loading{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes swal2-animate-question-mark{0%{transform:rotateY(-360deg)}100%{transform:rotateY(0)}}@keyframes swal2-animate-i-mark{0%{transform:rotateZ(45deg);opacity:0}25%{transform:rotateZ(-25deg);opacity:.4}50%{transform:rotateZ(15deg);opacity:.8}75%{transform:rotateZ(-5deg);opacity:1}100%{transform:rotateX(0);opacity:1}}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown){overflow:hidden}body.swal2-height-auto{height:auto !important}body.swal2-no-backdrop .swal2-container{background-color:rgba(0,0,0,0) !important;pointer-events:none}body.swal2-no-backdrop .swal2-container .swal2-popup{pointer-events:all}body.swal2-no-backdrop .swal2-container .swal2-modal{box-shadow:0 0 10px rgba(0,0,0,.4)}@media print{body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown){overflow-y:scroll !important}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown)>[aria-hidden=true]{display:none}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown) .swal2-container{position:static !important}}body.swal2-toast-shown .swal2-container{box-sizing:border-box;width:360px;max-width:100%;background-color:rgba(0,0,0,0);pointer-events:none}body.swal2-toast-shown .swal2-container.swal2-top{inset:0 auto auto 50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-top-end,body.swal2-toast-shown .swal2-container.swal2-top-right{inset:0 0 auto auto}body.swal2-toast-shown .swal2-container.swal2-top-start,body.swal2-toast-shown .swal2-container.swal2-top-left{inset:0 auto auto 0}body.swal2-toast-shown .swal2-container.swal2-center-start,body.swal2-toast-shown .swal2-container.swal2-center-left{inset:50% auto auto 0;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-center{inset:50% auto auto 50%;transform:translate(-50%, -50%)}body.swal2-toast-shown .swal2-container.swal2-center-end,body.swal2-toast-shown .swal2-container.swal2-center-right{inset:50% 0 auto auto;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-start,body.swal2-toast-shown .swal2-container.swal2-bottom-left{inset:auto auto 0 0}body.swal2-toast-shown .swal2-container.swal2-bottom{inset:auto auto 0 50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-end,body.swal2-toast-shown .swal2-container.swal2-bottom-right{inset:auto 0 0 auto}");
+});
+if (typeof this !== "undefined" && this.Sweetalert2) {
+  this.swal = this.sweetAlert = this.Swal = this.SweetAlert = this.Sweetalert2;
+}
+"undefined" != typeof document &&
+  (function (e, t) {
+    var n = e.createElement("style");
+    if ((e.getElementsByTagName("head")[0].appendChild(n), n.styleSheet))
+      n.styleSheet.disabled || (n.styleSheet.cssText = t);
+    else
+      try {
+        n.innerHTML = t;
+      } catch (e) {
+        n.innerText = t;
+      }
+  })(
+    document,
+    '.swal2-popup.swal2-toast{box-sizing:border-box;grid-column:1/4 !important;grid-row:1/4 !important;grid-template-columns:min-content auto min-content;padding:1em;overflow-y:hidden;background:#fff;box-shadow:0 0 1px rgba(0,0,0,.075),0 1px 2px rgba(0,0,0,.075),1px 2px 4px rgba(0,0,0,.075),1px 3px 8px rgba(0,0,0,.075),2px 4px 16px rgba(0,0,0,.075);pointer-events:all}.swal2-popup.swal2-toast>*{grid-column:2}.swal2-popup.swal2-toast .swal2-title{margin:.5em 1em;padding:0;font-size:1em;text-align:initial}.swal2-popup.swal2-toast .swal2-loading{justify-content:center}.swal2-popup.swal2-toast .swal2-input{height:2em;margin:.5em;font-size:1em}.swal2-popup.swal2-toast .swal2-validation-message{font-size:1em}.swal2-popup.swal2-toast .swal2-footer{margin:.5em 0 0;padding:.5em 0 0;font-size:.8em}.swal2-popup.swal2-toast .swal2-close{grid-column:3/3;grid-row:1/99;align-self:center;width:.8em;height:.8em;margin:0;font-size:2em}.swal2-popup.swal2-toast .swal2-html-container{margin:.5em 1em;padding:0;overflow:initial;font-size:1em;text-align:initial}.swal2-popup.swal2-toast .swal2-html-container:empty{padding:0}.swal2-popup.swal2-toast .swal2-loader{grid-column:1;grid-row:1/99;align-self:center;width:2em;height:2em;margin:.25em}.swal2-popup.swal2-toast .swal2-icon{grid-column:1;grid-row:1/99;align-self:center;width:2em;min-width:2em;height:2em;margin:0 .5em 0 0}.swal2-popup.swal2-toast .swal2-icon .swal2-icon-content{display:flex;align-items:center;font-size:1.8em;font-weight:bold}.swal2-popup.swal2-toast .swal2-icon.swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line]{top:.875em;width:1.375em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=left]{left:.3125em}.swal2-popup.swal2-toast .swal2-icon.swal2-error [class^=swal2-x-mark-line][class$=right]{right:.3125em}.swal2-popup.swal2-toast .swal2-actions{justify-content:flex-start;height:auto;margin:0;margin-top:.5em;padding:0 .5em}.swal2-popup.swal2-toast .swal2-styled{margin:.25em .5em;padding:.4em .6em;font-size:1em}.swal2-popup.swal2-toast .swal2-success{border-color:#a5dc86}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line]{position:absolute;width:1.6em;height:3em;transform:rotate(45deg);border-radius:50%}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=left]{top:-0.8em;left:-0.5em;transform:rotate(-45deg);transform-origin:2em 2em;border-radius:4em 0 0 4em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-circular-line][class$=right]{top:-0.25em;left:.9375em;transform-origin:0 1.5em;border-radius:0 4em 4em 0}.swal2-popup.swal2-toast .swal2-success .swal2-success-ring{width:2em;height:2em}.swal2-popup.swal2-toast .swal2-success .swal2-success-fix{top:0;left:.4375em;width:.4375em;height:2.6875em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line]{height:.3125em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line][class$=tip]{top:1.125em;left:.1875em;width:.75em}.swal2-popup.swal2-toast .swal2-success [class^=swal2-success-line][class$=long]{top:.9375em;right:.1875em;width:1.375em}.swal2-popup.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-tip{animation:swal2-toast-animate-success-line-tip .75s}.swal2-popup.swal2-toast .swal2-success.swal2-icon-show .swal2-success-line-long{animation:swal2-toast-animate-success-line-long .75s}.swal2-popup.swal2-toast.swal2-show{animation:swal2-toast-show .5s}.swal2-popup.swal2-toast.swal2-hide{animation:swal2-toast-hide .1s forwards}div:where(.swal2-container){display:grid;position:fixed;z-index:1060;inset:0;box-sizing:border-box;grid-template-areas:"top-start     top            top-end" "center-start  center         center-end" "bottom-start  bottom-center  bottom-end";grid-template-rows:minmax(min-content, auto) minmax(min-content, auto) minmax(min-content, auto);height:100%;padding:.625em;overflow-x:hidden;transition:background-color .1s;-webkit-overflow-scrolling:touch}div:where(.swal2-container).swal2-backdrop-show,div:where(.swal2-container).swal2-noanimation{background:rgba(0,0,0,.4)}div:where(.swal2-container).swal2-backdrop-hide{background:rgba(0,0,0,0) !important}div:where(.swal2-container).swal2-top-start,div:where(.swal2-container).swal2-center-start,div:where(.swal2-container).swal2-bottom-start{grid-template-columns:minmax(0, 1fr) auto auto}div:where(.swal2-container).swal2-top,div:where(.swal2-container).swal2-center,div:where(.swal2-container).swal2-bottom{grid-template-columns:auto minmax(0, 1fr) auto}div:where(.swal2-container).swal2-top-end,div:where(.swal2-container).swal2-center-end,div:where(.swal2-container).swal2-bottom-end{grid-template-columns:auto auto minmax(0, 1fr)}div:where(.swal2-container).swal2-top-start>.swal2-popup{align-self:start}div:where(.swal2-container).swal2-top>.swal2-popup{grid-column:2;align-self:start;justify-self:center}div:where(.swal2-container).swal2-top-end>.swal2-popup,div:where(.swal2-container).swal2-top-right>.swal2-popup{grid-column:3;align-self:start;justify-self:end}div:where(.swal2-container).swal2-center-start>.swal2-popup,div:where(.swal2-container).swal2-center-left>.swal2-popup{grid-row:2;align-self:center}div:where(.swal2-container).swal2-center>.swal2-popup{grid-column:2;grid-row:2;align-self:center;justify-self:center}div:where(.swal2-container).swal2-center-end>.swal2-popup,div:where(.swal2-container).swal2-center-right>.swal2-popup{grid-column:3;grid-row:2;align-self:center;justify-self:end}div:where(.swal2-container).swal2-bottom-start>.swal2-popup,div:where(.swal2-container).swal2-bottom-left>.swal2-popup{grid-column:1;grid-row:3;align-self:end}div:where(.swal2-container).swal2-bottom>.swal2-popup{grid-column:2;grid-row:3;justify-self:center;align-self:end}div:where(.swal2-container).swal2-bottom-end>.swal2-popup,div:where(.swal2-container).swal2-bottom-right>.swal2-popup{grid-column:3;grid-row:3;align-self:end;justify-self:end}div:where(.swal2-container).swal2-grow-row>.swal2-popup,div:where(.swal2-container).swal2-grow-fullscreen>.swal2-popup{grid-column:1/4;width:100%}div:where(.swal2-container).swal2-grow-column>.swal2-popup,div:where(.swal2-container).swal2-grow-fullscreen>.swal2-popup{grid-row:1/4;align-self:stretch}div:where(.swal2-container).swal2-no-transition{transition:none !important}div:where(.swal2-container) div:where(.swal2-popup){display:none;position:relative;box-sizing:border-box;grid-template-columns:minmax(0, 100%);width:32em;max-width:100%;padding:0 0 1.25em;border:none;border-radius:5px;background:#fff;color:#545454;font-family:inherit;font-size:1rem}div:where(.swal2-container) div:where(.swal2-popup):focus{outline:none}div:where(.swal2-container) div:where(.swal2-popup).swal2-loading{overflow-y:hidden}div:where(.swal2-container) h2:where(.swal2-title){position:relative;max-width:100%;margin:0;padding:.8em 1em 0;color:inherit;font-size:1.875em;font-weight:600;text-align:center;text-transform:none;word-wrap:break-word}div:where(.swal2-container) div:where(.swal2-actions){display:flex;z-index:1;box-sizing:border-box;flex-wrap:wrap;align-items:center;justify-content:center;width:auto;margin:1.25em auto 0;padding:0}div:where(.swal2-container) div:where(.swal2-actions):not(.swal2-loading) .swal2-styled[disabled]{opacity:.4}div:where(.swal2-container) div:where(.swal2-actions):not(.swal2-loading) .swal2-styled:hover{background-image:linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1))}div:where(.swal2-container) div:where(.swal2-actions):not(.swal2-loading) .swal2-styled:active{background-image:linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))}div:where(.swal2-container) div:where(.swal2-loader){display:none;align-items:center;justify-content:center;width:2.2em;height:2.2em;margin:0 1.875em;animation:swal2-rotate-loading 1.5s linear 0s infinite normal;border-width:.25em;border-style:solid;border-radius:100%;border-color:#2778c4 rgba(0,0,0,0) #2778c4 rgba(0,0,0,0)}div:where(.swal2-container) button:where(.swal2-styled){margin:.3125em;padding:.625em 1.1em;transition:box-shadow .1s;box-shadow:0 0 0 3px rgba(0,0,0,0);font-weight:500}div:where(.swal2-container) button:where(.swal2-styled):not([disabled]){cursor:pointer}div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm{border:0;border-radius:.25em;background:initial;background-color:#7066e0;color:#fff;font-size:1em}div:where(.swal2-container) button:where(.swal2-styled).swal2-confirm:focus{box-shadow:0 0 0 3px rgba(112,102,224,.5)}div:where(.swal2-container) button:where(.swal2-styled).swal2-deny{border:0;border-radius:.25em;background:initial;background-color:#dc3741;color:#fff;font-size:1em}div:where(.swal2-container) button:where(.swal2-styled).swal2-deny:focus{box-shadow:0 0 0 3px rgba(220,55,65,.5)}div:where(.swal2-container) button:where(.swal2-styled).swal2-cancel{border:0;border-radius:.25em;background:initial;background-color:#6e7881;color:#fff;font-size:1em}div:where(.swal2-container) button:where(.swal2-styled).swal2-cancel:focus{box-shadow:0 0 0 3px rgba(110,120,129,.5)}div:where(.swal2-container) button:where(.swal2-styled).swal2-default-outline:focus{box-shadow:0 0 0 3px rgba(100,150,200,.5)}div:where(.swal2-container) button:where(.swal2-styled):focus{outline:none}div:where(.swal2-container) button:where(.swal2-styled)::-moz-focus-inner{border:0}div:where(.swal2-container) div:where(.swal2-footer){justify-content:center;margin:1em 0 0;padding:1em 1em 0;border-top:1px solid #eee;color:inherit;font-size:1em}div:where(.swal2-container) .swal2-timer-progress-bar-container{position:absolute;right:0;bottom:0;left:0;grid-column:auto !important;overflow:hidden;border-bottom-right-radius:5px;border-bottom-left-radius:5px}div:where(.swal2-container) div:where(.swal2-timer-progress-bar){width:100%;height:.25em;background:rgba(0,0,0,.2)}div:where(.swal2-container) img:where(.swal2-image){max-width:100%;margin:2em auto 1em}div:where(.swal2-container) button:where(.swal2-close){z-index:2;align-items:center;justify-content:center;width:1.2em;height:1.2em;margin-top:0;margin-right:0;margin-bottom:-1.2em;padding:0;overflow:hidden;transition:color .1s,box-shadow .1s;border:none;border-radius:5px;background:rgba(0,0,0,0);color:#ccc;font-family:monospace;font-size:2.5em;cursor:pointer;justify-self:end}div:where(.swal2-container) button:where(.swal2-close):hover{transform:none;background:rgba(0,0,0,0);color:#f27474}div:where(.swal2-container) button:where(.swal2-close):focus{outline:none;box-shadow:inset 0 0 0 3px rgba(100,150,200,.5)}div:where(.swal2-container) button:where(.swal2-close)::-moz-focus-inner{border:0}div:where(.swal2-container) .swal2-html-container{z-index:1;justify-content:center;margin:1em 1.6em .3em;padding:0;overflow:auto;color:inherit;font-size:1.125em;font-weight:normal;line-height:normal;text-align:center;word-wrap:break-word;word-break:break-word}div:where(.swal2-container) input:where(.swal2-input),div:where(.swal2-container) input:where(.swal2-file),div:where(.swal2-container) textarea:where(.swal2-textarea),div:where(.swal2-container) select:where(.swal2-select),div:where(.swal2-container) div:where(.swal2-radio),div:where(.swal2-container) label:where(.swal2-checkbox){margin:1em 2em 3px}div:where(.swal2-container) input:where(.swal2-input),div:where(.swal2-container) input:where(.swal2-file),div:where(.swal2-container) textarea:where(.swal2-textarea){box-sizing:border-box;width:auto;transition:border-color .1s,box-shadow .1s;border:1px solid #d9d9d9;border-radius:.1875em;background:rgba(0,0,0,0);box-shadow:inset 0 1px 1px rgba(0,0,0,.06),0 0 0 3px rgba(0,0,0,0);color:inherit;font-size:1.125em}div:where(.swal2-container) input:where(.swal2-input).swal2-inputerror,div:where(.swal2-container) input:where(.swal2-file).swal2-inputerror,div:where(.swal2-container) textarea:where(.swal2-textarea).swal2-inputerror{border-color:#f27474 !important;box-shadow:0 0 2px #f27474 !important}div:where(.swal2-container) input:where(.swal2-input):focus,div:where(.swal2-container) input:where(.swal2-file):focus,div:where(.swal2-container) textarea:where(.swal2-textarea):focus{border:1px solid #b4dbed;outline:none;box-shadow:inset 0 1px 1px rgba(0,0,0,.06),0 0 0 3px rgba(100,150,200,.5)}div:where(.swal2-container) input:where(.swal2-input)::placeholder,div:where(.swal2-container) input:where(.swal2-file)::placeholder,div:where(.swal2-container) textarea:where(.swal2-textarea)::placeholder{color:#ccc}div:where(.swal2-container) .swal2-range{margin:1em 2em 3px;background:#fff}div:where(.swal2-container) .swal2-range input{width:80%}div:where(.swal2-container) .swal2-range output{width:20%;color:inherit;font-weight:600;text-align:center}div:where(.swal2-container) .swal2-range input,div:where(.swal2-container) .swal2-range output{height:2.625em;padding:0;font-size:1.125em;line-height:2.625em}div:where(.swal2-container) .swal2-input{height:2.625em;padding:0 .75em}div:where(.swal2-container) .swal2-file{width:75%;margin-right:auto;margin-left:auto;background:rgba(0,0,0,0);font-size:1.125em}div:where(.swal2-container) .swal2-textarea{height:6.75em;padding:.75em}div:where(.swal2-container) .swal2-select{min-width:50%;max-width:100%;padding:.375em .625em;background:rgba(0,0,0,0);color:inherit;font-size:1.125em}div:where(.swal2-container) .swal2-radio,div:where(.swal2-container) .swal2-checkbox{align-items:center;justify-content:center;background:#fff;color:inherit}div:where(.swal2-container) .swal2-radio label,div:where(.swal2-container) .swal2-checkbox label{margin:0 .6em;font-size:1.125em}div:where(.swal2-container) .swal2-radio input,div:where(.swal2-container) .swal2-checkbox input{flex-shrink:0;margin:0 .4em}div:where(.swal2-container) label:where(.swal2-input-label){display:flex;justify-content:center;margin:1em auto 0}div:where(.swal2-container) div:where(.swal2-validation-message){align-items:center;justify-content:center;margin:1em 0 0;padding:.625em;overflow:hidden;background:#f0f0f0;color:#666;font-size:1em;font-weight:300}div:where(.swal2-container) div:where(.swal2-validation-message)::before{content:"!";display:inline-block;width:1.5em;min-width:1.5em;height:1.5em;margin:0 .625em;border-radius:50%;background-color:#f27474;color:#fff;font-weight:600;line-height:1.5em;text-align:center}div:where(.swal2-container) .swal2-progress-steps{flex-wrap:wrap;align-items:center;max-width:100%;margin:1.25em auto;padding:0;background:rgba(0,0,0,0);font-weight:600}div:where(.swal2-container) .swal2-progress-steps li{display:inline-block;position:relative}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step{z-index:20;flex-shrink:0;width:2em;height:2em;border-radius:2em;background:#2778c4;color:#fff;line-height:2em;text-align:center}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step{background:#2778c4}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step{background:#add8e6;color:#fff}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step.swal2-active-progress-step~.swal2-progress-step-line{background:#add8e6}div:where(.swal2-container) .swal2-progress-steps .swal2-progress-step-line{z-index:10;flex-shrink:0;width:2.5em;height:.4em;margin:0 -1px;background:#2778c4}div:where(.swal2-icon){position:relative;box-sizing:content-box;justify-content:center;width:5em;height:5em;margin:2.5em auto .6em;border:0.25em solid rgba(0,0,0,0);border-radius:50%;border-color:#000;font-family:inherit;line-height:5em;cursor:default;user-select:none}div:where(.swal2-icon) .swal2-icon-content{display:flex;align-items:center;font-size:3.75em}div:where(.swal2-icon).swal2-error{border-color:#f27474;color:#f27474}div:where(.swal2-icon).swal2-error .swal2-x-mark{position:relative;flex-grow:1}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line]{display:block;position:absolute;top:2.3125em;width:2.9375em;height:.3125em;border-radius:.125em;background-color:#f27474}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=left]{left:1.0625em;transform:rotate(45deg)}div:where(.swal2-icon).swal2-error [class^=swal2-x-mark-line][class$=right]{right:1em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-error.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-error.swal2-icon-show .swal2-x-mark{animation:swal2-animate-error-x-mark .5s}div:where(.swal2-icon).swal2-warning{border-color:#facea8;color:#f8bb86}div:where(.swal2-icon).swal2-warning.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-warning.swal2-icon-show .swal2-icon-content{animation:swal2-animate-i-mark .5s}div:where(.swal2-icon).swal2-info{border-color:#9de0f6;color:#3fc3ee}div:where(.swal2-icon).swal2-info.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-info.swal2-icon-show .swal2-icon-content{animation:swal2-animate-i-mark .8s}div:where(.swal2-icon).swal2-question{border-color:#c9dae1;color:#87adbd}div:where(.swal2-icon).swal2-question.swal2-icon-show{animation:swal2-animate-error-icon .5s}div:where(.swal2-icon).swal2-question.swal2-icon-show .swal2-icon-content{animation:swal2-animate-question-mark .8s}div:where(.swal2-icon).swal2-success{border-color:#a5dc86;color:#a5dc86}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line]{position:absolute;width:3.75em;height:7.5em;transform:rotate(45deg);border-radius:50%}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line][class$=left]{top:-0.4375em;left:-2.0635em;transform:rotate(-45deg);transform-origin:3.75em 3.75em;border-radius:7.5em 0 0 7.5em}div:where(.swal2-icon).swal2-success [class^=swal2-success-circular-line][class$=right]{top:-0.6875em;left:1.875em;transform:rotate(-45deg);transform-origin:0 3.75em;border-radius:0 7.5em 7.5em 0}div:where(.swal2-icon).swal2-success .swal2-success-ring{position:absolute;z-index:2;top:-0.25em;left:-0.25em;box-sizing:content-box;width:100%;height:100%;border:.25em solid rgba(165,220,134,.3);border-radius:50%}div:where(.swal2-icon).swal2-success .swal2-success-fix{position:absolute;z-index:1;top:.5em;left:1.625em;width:.4375em;height:5.625em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-success [class^=swal2-success-line]{display:block;position:absolute;z-index:2;height:.3125em;border-radius:.125em;background-color:#a5dc86}div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=tip]{top:2.875em;left:.8125em;width:1.5625em;transform:rotate(45deg)}div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=long]{top:2.375em;right:.5em;width:2.9375em;transform:rotate(-45deg)}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-line-tip{animation:swal2-animate-success-line-tip .75s}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-line-long{animation:swal2-animate-success-line-long .75s}div:where(.swal2-icon).swal2-success.swal2-icon-show .swal2-success-circular-line-right{animation:swal2-rotate-success-circular-line 4.25s ease-in}[class^=swal2]{-webkit-tap-highlight-color:rgba(0,0,0,0)}.swal2-show{animation:swal2-show .3s}.swal2-hide{animation:swal2-hide .15s forwards}.swal2-noanimation{transition:none}.swal2-scrollbar-measure{position:absolute;top:-9999px;width:50px;height:50px;overflow:scroll}.swal2-rtl .swal2-close{margin-right:initial;margin-left:0}.swal2-rtl .swal2-timer-progress-bar{right:0;left:auto}@keyframes swal2-toast-show{0%{transform:translateY(-0.625em) rotateZ(2deg)}33%{transform:translateY(0) rotateZ(-2deg)}66%{transform:translateY(0.3125em) rotateZ(2deg)}100%{transform:translateY(0) rotateZ(0deg)}}@keyframes swal2-toast-hide{100%{transform:rotateZ(1deg);opacity:0}}@keyframes swal2-toast-animate-success-line-tip{0%{top:.5625em;left:.0625em;width:0}54%{top:.125em;left:.125em;width:0}70%{top:.625em;left:-0.25em;width:1.625em}84%{top:1.0625em;left:.75em;width:.5em}100%{top:1.125em;left:.1875em;width:.75em}}@keyframes swal2-toast-animate-success-line-long{0%{top:1.625em;right:1.375em;width:0}65%{top:1.25em;right:.9375em;width:0}84%{top:.9375em;right:0;width:1.125em}100%{top:.9375em;right:.1875em;width:1.375em}}@keyframes swal2-show{0%{transform:scale(0.7)}45%{transform:scale(1.05)}80%{transform:scale(0.95)}100%{transform:scale(1)}}@keyframes swal2-hide{0%{transform:scale(1);opacity:1}100%{transform:scale(0.5);opacity:0}}@keyframes swal2-animate-success-line-tip{0%{top:1.1875em;left:.0625em;width:0}54%{top:1.0625em;left:.125em;width:0}70%{top:2.1875em;left:-0.375em;width:3.125em}84%{top:3em;left:1.3125em;width:1.0625em}100%{top:2.8125em;left:.8125em;width:1.5625em}}@keyframes swal2-animate-success-line-long{0%{top:3.375em;right:2.875em;width:0}65%{top:3.375em;right:2.875em;width:0}84%{top:2.1875em;right:0;width:3.4375em}100%{top:2.375em;right:.5em;width:2.9375em}}@keyframes swal2-rotate-success-circular-line{0%{transform:rotate(-45deg)}5%{transform:rotate(-45deg)}12%{transform:rotate(-405deg)}100%{transform:rotate(-405deg)}}@keyframes swal2-animate-error-x-mark{0%{margin-top:1.625em;transform:scale(0.4);opacity:0}50%{margin-top:1.625em;transform:scale(0.4);opacity:0}80%{margin-top:-0.375em;transform:scale(1.15)}100%{margin-top:0;transform:scale(1);opacity:1}}@keyframes swal2-animate-error-icon{0%{transform:rotateX(100deg);opacity:0}100%{transform:rotateX(0deg);opacity:1}}@keyframes swal2-rotate-loading{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}@keyframes swal2-animate-question-mark{0%{transform:rotateY(-360deg)}100%{transform:rotateY(0)}}@keyframes swal2-animate-i-mark{0%{transform:rotateZ(45deg);opacity:0}25%{transform:rotateZ(-25deg);opacity:.4}50%{transform:rotateZ(15deg);opacity:.8}75%{transform:rotateZ(-5deg);opacity:1}100%{transform:rotateX(0);opacity:1}}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown){overflow:hidden}body.swal2-height-auto{height:auto !important}body.swal2-no-backdrop .swal2-container{background-color:rgba(0,0,0,0) !important;pointer-events:none}body.swal2-no-backdrop .swal2-container .swal2-popup{pointer-events:all}body.swal2-no-backdrop .swal2-container .swal2-modal{box-shadow:0 0 10px rgba(0,0,0,.4)}@media print{body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown){overflow-y:scroll !important}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown)>[aria-hidden=true]{display:none}body.swal2-shown:not(.swal2-no-backdrop):not(.swal2-toast-shown) .swal2-container{position:static !important}}body.swal2-toast-shown .swal2-container{box-sizing:border-box;width:360px;max-width:100%;background-color:rgba(0,0,0,0);pointer-events:none}body.swal2-toast-shown .swal2-container.swal2-top{inset:0 auto auto 50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-top-end,body.swal2-toast-shown .swal2-container.swal2-top-right{inset:0 0 auto auto}body.swal2-toast-shown .swal2-container.swal2-top-start,body.swal2-toast-shown .swal2-container.swal2-top-left{inset:0 auto auto 0}body.swal2-toast-shown .swal2-container.swal2-center-start,body.swal2-toast-shown .swal2-container.swal2-center-left{inset:50% auto auto 0;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-center{inset:50% auto auto 50%;transform:translate(-50%, -50%)}body.swal2-toast-shown .swal2-container.swal2-center-end,body.swal2-toast-shown .swal2-container.swal2-center-right{inset:50% 0 auto auto;transform:translateY(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-start,body.swal2-toast-shown .swal2-container.swal2-bottom-left{inset:auto auto 0 0}body.swal2-toast-shown .swal2-container.swal2-bottom{inset:auto auto 0 50%;transform:translateX(-50%)}body.swal2-toast-shown .swal2-container.swal2-bottom-end,body.swal2-toast-shown .swal2-container.swal2-bottom-right{inset:auto 0 0 auto}',
+  );

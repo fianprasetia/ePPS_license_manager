@@ -6,7 +6,7 @@
  */
 
 // Import required modules
-import Template from './modules/template';
+import Template from "./modules/template";
 
 // App extends Template
 export default class App extends Template {
@@ -37,7 +37,6 @@ export default class App extends Template {
    */
 
   //  _uiInit() {}
-
 
   /*
    * EXAMPLE #2 - Extending default functionality with additional code

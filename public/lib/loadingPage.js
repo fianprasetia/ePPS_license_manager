@@ -5,7 +5,7 @@ function showSpinner() {
     const modalEl = document.getElementById("loadingModal");
     loadingModalInstance = new bootstrap.Modal(modalEl, {
       keyboard: false,
-      backdrop: 'static'
+      backdrop: "static",
     });
   }
   loadingModalInstance.show();
@@ -16,4 +16,4 @@ function hideSpinner() {
     loadingModalInstance.hide();
   }
 }
-showSpinner()
+showSpinner();

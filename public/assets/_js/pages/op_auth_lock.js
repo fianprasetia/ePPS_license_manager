@@ -11,21 +11,21 @@ class pageAuthLock {
    */
   static initValidation() {
     // Load default options for jQuery Validation plugin
-    Dashmix.helpers('jq-validation');
+    Dashmix.helpers("jq-validation");
 
     // Init Form Validation
-    jQuery('.js-validation-lock').validate({
+    jQuery(".js-validation-lock").validate({
       rules: {
-        'lock-password': {
+        "lock-password": {
           required: true,
-          minlength: 3
-        }
+          minlength: 3,
+        },
       },
       messages: {
-        'lock-password': {
-          required: 'Please enter your valid password'
-        }
-      }
+        "lock-password": {
+          required: "Please enter your valid password",
+        },
+      },
     });
   }
 

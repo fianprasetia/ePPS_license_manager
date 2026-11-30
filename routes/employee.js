@@ -1,6 +1,6 @@
 var express = require("express");
 var router = express.Router();
-const multer = require('multer');
+const multer = require("multer");
 const controller = require("../controller/index");
 
 // const TYPE_IMAGE ={
@@ -18,7 +18,7 @@ const controller = require("../controller/index");
 //         cb(null, `${uuid}.${ext}`)
 //     }
 //   });
-//   const upload = multer({ storage: storage });  
+//   const upload = multer({ storage: storage });
 
 router.post("/", controller.employee.selectEmployee);
 // router.post("/type", controller.employee.selectEmployeeByType);
@@ -30,6 +30,5 @@ router.post("/", controller.employee.selectEmployee);
 // router.post("/basicsalary", controller.employee.selectEmployeeByBasicSalary);
 // router.put("/update/:id", upload.single('photo'), controller.employee.updateEmployee);
 // router.post("/insert", upload.single('photo'), controller.employee.insertEmployee);
-
 
 module.exports = router;

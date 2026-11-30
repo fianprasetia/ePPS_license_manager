@@ -39,7 +39,7 @@
   display: block;
 
   .options-item {
-    transition: transform .4s ease-out;
+    transition: transform 0.4s ease-out;
     will-change: transform;
   }
 
@@ -53,10 +53,10 @@
     bottom: -2px;
     left: -2px;
     z-index: 2;
-    content: '';
+    content: "";
     opacity: 0;
     visibility: hidden;
-    transition: all .15s ease-in;
+    transition: all 0.15s ease-in;
     will-change: opacity, transform;
 
     &-content {

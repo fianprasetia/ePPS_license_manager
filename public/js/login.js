@@ -13,7 +13,7 @@ function login() {
           form.classList.add("was-validated");
           return false;
         },
-        false
+        false,
       );
     });
   })();
@@ -74,13 +74,19 @@ function login() {
         setTimeout(function () {
           window.location.href = "/login";
         }, 3000);
-      } if (response["access"] == "change") {
+      }
+      if (response["access"] == "change") {
         username = response["data"];
         modalResetPassword(username);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "data failed to load";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: message });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: message,
+      });
       setTimeout(function () {
         window.location.href = "/login";
       }, 3000);
@@ -97,7 +103,9 @@ async function validatePassword() {
   const data = await fetch("file/language.json"); // fetch data secara langsung
   const jsonData = await data.json(); // parsing JSON
 
-  var filterLanguage = jsonData.filter((filtercontent) => filtercontent.language == language);
+  var filterLanguage = jsonData.filter(
+    (filtercontent) => filtercontent.language == language,
+  );
   let password_not_match = filterLanguage[0]["content"]["password_not_match"];
 
   // Ambil nilai password
@@ -115,19 +123,20 @@ function viewPassword(passwordId, eyeIconId) {
   var passwordInput = document.getElementById(passwordId);
   var eyeIcon = document.getElementById(eyeIconId);
 
-  if (passwordInput.type === 'password') {
-    passwordInput.type = 'text';
-    eyeIcon.classList.remove('fa-eye-slash');
-    eyeIcon.classList.add('fa-eye');
+  if (passwordInput.type === "password") {
+    passwordInput.type = "text";
+    eyeIcon.classList.remove("fa-eye-slash");
+    eyeIcon.classList.add("fa-eye");
   } else {
-    passwordInput.type = 'password';
-    eyeIcon.classList.remove('fa-eye');
-    eyeIcon.classList.add('fa-eye-slash');
+    passwordInput.type = "password";
+    eyeIcon.classList.remove("fa-eye");
+    eyeIcon.classList.add("fa-eye-slash");
   }
 }
 function modalResetPassword(usernamereset) {
   var myModal = new bootstrap.Modal(
-    document.getElementById("modal-block-vcenter"), { keyboard: false }
+    document.getElementById("modal-block-vcenter"),
+    { keyboard: false },
   );
   myModal.toggle();
   document.getElementById("usernamereset").value = usernamereset;
@@ -137,28 +146,29 @@ async function resetPassword() {
   const datalang = await fetch("file/language.json"); // fetch data secara langsung
   const jsonData = await datalang.json(); // parsing JSON
 
-  var filterLanguage = jsonData.filter((filtercontent) => filtercontent.language == language);
-  required = filterLanguage[0]["content"]["required"]
-  overload = filterLanguage[0]["content"]["overload"]
+  var filterLanguage = jsonData.filter(
+    (filtercontent) => filtercontent.language == language,
+  );
+  required = filterLanguage[0]["content"]["required"];
+  overload = filterLanguage[0]["content"]["overload"];
   !(function () {
     class e {
       static initValidation() {
-        Dashmix.helpers("jq-validation"),
+        (Dashmix.helpers("jq-validation"),
           jQuery(".js-validation").validate({
             ignore: [],
             rules: {
-              "password1": { required: !0 },
-              "password2": { required: !0 },
-
+              password1: { required: !0 },
+              password2: { required: !0 },
             },
             messages: {
-              "password1": required,
-              "password2": required,
+              password1: required,
+              password2: required,
             },
           }),
           jQuery(".js-select2").on("change", (e) => {
             jQuery(e.currentTarget).valid();
-          });
+          }));
         jQuery(".js-flatpickr").on("change", (e) => {
           jQuery(e.currentTarget).valid();
         });
@@ -230,9 +240,14 @@ async function resetPassword() {
           window.location.href = "/login";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "data failed to load";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: message });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: message,
+      });
       setTimeout(function () {
         window.location.href = "/login";
       }, 3000);
@@ -253,9 +268,11 @@ function language(id) {
     // document.getElementById("tagLine").innerHTML = "Solusi Strategis untuk Transformasi Digital Perkebunan...!!!";
     // document.getElementById("loginHeader").innerHTML = "Log In";
     document.getElementById("loginButton").innerHTML = "Log In";
-    document.getElementById("titleCreatePassword").innerHTML = "Buat Kata Sandi";
+    document.getElementById("titleCreatePassword").innerHTML =
+      "Buat Kata Sandi";
     document.getElementById("passwordLabel1").innerHTML = "Kata Sandi";
-    document.getElementById("repasswordLabel2").innerHTML = "Ketik Ulang Kata Sandi";
+    document.getElementById("repasswordLabel2").innerHTML =
+      "Ketik Ulang Kata Sandi";
     document.getElementById("doneBtn").innerHTML = "Selesai";
     document.getElementById("cancelBtn").innerHTML = "Batal";
   } else if (id == "en") {
@@ -265,7 +282,8 @@ function language(id) {
     // document.getElementById("tagLine").innerHTML = "Strategic Solutions for Plantation Digital Transformation...!!!";
     // document.getElementById("loginHeader").innerHTML = "Log In";
     document.getElementById("loginButton").innerHTML = "Log In";
-    document.getElementById("titleCreatePassword").innerHTML = "Create Password";
+    document.getElementById("titleCreatePassword").innerHTML =
+      "Create Password";
     document.getElementById("passwordLabel1").innerHTML = "Password";
     document.getElementById("repasswordLabel2").innerHTML = "Retype Password";
     document.getElementById("doneBtn").innerHTML = "Done";
@@ -281,9 +299,8 @@ function language(id) {
     document.getElementById("repasswordLabel2").innerHTML = "重新输入密码";
     document.getElementById("doneBtn").innerHTML = "完成";
     document.getElementById("cancelBtn").innerHTML = "取消";
-
   }
 }
 function closeModal() {
-  $('.modal').modal('hide');
+  $(".modal").modal("hide");
 }

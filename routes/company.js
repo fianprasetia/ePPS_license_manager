@@ -29,5 +29,4 @@ router.post("/block", controller.company.selectCompanyByBlock);
 // router.post("/insert", controller.karyawan.insertKaryawan);
 // router.post("/selectbynik", controller.karyawan.selectKaryawanByNIK);
 
-
 module.exports = router;

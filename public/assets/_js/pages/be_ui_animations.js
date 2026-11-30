@@ -13,20 +13,23 @@ class pageAnimations {
     let animationClass, animationButton, currentSection;
 
     // On button click
-    document.querySelectorAll('.js-animation-section button').forEach(btn => {
-      btn.addEventListener('click', e => {
+    document.querySelectorAll(".js-animation-section button").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
         animationClass = btn.dataset.animationClass;
-        currentSection = btn.closest('.js-animation-section');
-  
+        currentSection = btn.closest(".js-animation-section");
+
         // Update class preview
-        currentSection.querySelector('.js-animation-preview').textContent = animationClass;
-  
+        currentSection.querySelector(".js-animation-preview").textContent =
+          animationClass;
+
         // Update animation object classes
-        let animationObject = currentSection.querySelector('.js-animation-object')
-          
-        animationObject.classList = '';
-        animationObject.classList.add('js-animation-object');
-        animationObject.classList.add('animated');
+        let animationObject = currentSection.querySelector(
+          ".js-animation-object",
+        );
+
+        animationObject.classList = "";
+        animationObject.classList.add("js-animation-object");
+        animationObject.classList.add("animated");
         animationObject.classList.add(animationClass);
       });
     });

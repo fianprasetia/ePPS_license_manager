@@ -94,18 +94,21 @@
     // Mini Sidebar
     .sidebar-mini.sidebar-o & {
       overflow-x: hidden;
-      transform: translateX(-($sidebar-width - $sidebar-mini-width)) translateY(0) translateZ(0);
+      transform: translateX(-($sidebar-width - $sidebar-mini-width))
+        translateY(0) translateZ(0);
       transition: transform $side-transition;
     }
 
     .sidebar-mini.sidebar-o.sidebar-r & {
-      transform: translateX($sidebar-width - $sidebar-mini-width) translateY(0) translateZ(0);
+      transform: translateX($sidebar-width - $sidebar-mini-width) translateY(0)
+        translateZ(0);
     }
 
     .sidebar-mini.sidebar-o & .content-side,
     .sidebar-mini.sidebar-o & .content-header {
       width: $sidebar-width;
-      transform: translateX(($sidebar-width - $sidebar-mini-width)) translateY(0) translateZ(0);
+      transform: translateX(($sidebar-width - $sidebar-mini-width))
+        translateY(0) translateZ(0);
       transition: transform $side-transition;
       will-change: transform;
     }
@@ -144,20 +147,30 @@
     // Mini Mode (styles do not apply on hover)
     .sidebar-mini.sidebar-o &:not(:hover) {
       // Display helper classes
-      .smini-hide { opacity: 0; }
-      .smini-show { opacity: 1; }
+      .smini-hide {
+        opacity: 0;
+      }
+      .smini-show {
+        opacity: 1;
+      }
 
-      .smini-hidden { display: none; }
+      .smini-hidden {
+        display: none;
+      }
 
-      .smini-visible { display: inline-block; }
-      .smini-visible-block { display: block; }
+      .smini-visible {
+        display: inline-block;
+      }
+      .smini-visible-block {
+        display: block;
+      }
 
       // Main navigation
       .nav-main {
         transform: translateX(-$space-side);
 
         .nav-main-link-icon {
-          transform: translateX(.75rem);
+          transform: translateX(0.75rem);
         }
 
         .nav-main-heading,
@@ -171,7 +184,9 @@
           border-radius: 0;
         }
 
-        > .nav-main-item > .nav-main-submenu { display: none; }
+        > .nav-main-item > .nav-main-submenu {
+          display: none;
+        }
       }
     }
   }

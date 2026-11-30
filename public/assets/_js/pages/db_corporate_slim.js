@@ -12,7 +12,7 @@ class DbCorporateSlim {
    */
   static initCorporateChartJS() {
     // Set Global Chart.js configuration
-    Chart.defaults.color = '#7c7c7c';
+    Chart.defaults.color = "#7c7c7c";
     Chart.defaults.scale.grid.color = "transparent";
     Chart.defaults.scale.grid.zeroLineColor = "transparent";
     Chart.defaults.scale.display = false;
@@ -24,39 +24,43 @@ class DbCorporateSlim {
     Chart.defaults.plugins.legend.display = false;
 
     // Chart Containers
-    let chartCorporateSlimProjectsCon = document.getElementById('js-chartjs-corporate-slim-projects');
-    let chartCorporateSlimTicketsCon = document.getElementById('js-chartjs-corporate-slim-tickets');
+    let chartCorporateSlimProjectsCon = document.getElementById(
+      "js-chartjs-corporate-slim-projects",
+    );
+    let chartCorporateSlimTicketsCon = document.getElementById(
+      "js-chartjs-corporate-slim-tickets",
+    );
 
     // Chart Variables
     let chartCorporateSlimProjects, chartCorporateSlimTickets;
 
     // Lines Charts Data
     let chartCorporateSlimProjectsData = {
-      labels: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],
+      labels: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
       datasets: [
         {
-          label: 'This Week',
+          label: "This Week",
           fill: true,
-          backgroundColor: 'rgba(73, 80, 87, .1)',
-          borderColor: 'rgba(73, 80, 87, .35)',
-          pointBackgroundColor: 'rgba(73, 80, 87, .5)',
-          pointBorderColor: '#fff',
-          pointHoverBackgroundColor: '#fff',
-          pointHoverBorderColor: 'rgba(73, 80, 87, .5)',
-          data: [14, 16, 6, 14, 10, 19, 12]
-        }
-      ]
+          backgroundColor: "rgba(73, 80, 87, .1)",
+          borderColor: "rgba(73, 80, 87, .35)",
+          pointBackgroundColor: "rgba(73, 80, 87, .5)",
+          pointBorderColor: "#fff",
+          pointHoverBackgroundColor: "#fff",
+          pointHoverBorderColor: "rgba(73, 80, 87, .5)",
+          data: [14, 16, 6, 14, 10, 19, 12],
+        },
+      ],
     };
 
     let chartCorporateSlimProjectsOptions = {
       responsive: true,
       maintainAspectRatio: false,
-      tension: .4,
+      tension: 0.4,
       scales: {
         y: {
           suggestedMin: 0,
-          suggestedMax: 22
-        }
+          suggestedMax: 22,
+        },
       },
       interaction: {
         intersect: false,
@@ -65,39 +69,39 @@ class DbCorporateSlim {
         tooltip: {
           callbacks: {
             label: function (context) {
-              return ' ' + context.parsed.y + ' Sales';
-            }
-          }
-        }
-      }
+              return " " + context.parsed.y + " Sales";
+            },
+          },
+        },
+      },
     };
 
     let chartCorporateSlimTicketsData = {
-      labels: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],
+      labels: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
       datasets: [
         {
-          label: 'This Week',
+          label: "This Week",
           fill: true,
-          backgroundColor: 'rgba(130, 181, 75, .1)',
-          borderColor: 'rgba(130, 181, 75, .35)',
-          pointBackgroundColor: 'rgba(130, 181, 75, .5)',
-          pointBorderColor: '#fff',
-          pointHoverBackgroundColor: '#fff',
-          pointHoverBorderColor: 'rgba(130, 181, 75, .5)',
-          data: [35, 20, 29, 20, 40, 34, 45]
-        }
-      ]
+          backgroundColor: "rgba(130, 181, 75, .1)",
+          borderColor: "rgba(130, 181, 75, .35)",
+          pointBackgroundColor: "rgba(130, 181, 75, .5)",
+          pointBorderColor: "#fff",
+          pointHoverBackgroundColor: "#fff",
+          pointHoverBorderColor: "rgba(130, 181, 75, .5)",
+          data: [35, 20, 29, 20, 40, 34, 45],
+        },
+      ],
     };
 
     let chartCorporateSlimTicketsOptions = {
       responsive: true,
       maintainAspectRatio: false,
-      tension: .4,
+      tension: 0.4,
       scales: {
         y: {
           suggestedMin: 0,
-          suggestedMax: 50
-        }
+          suggestedMax: 50,
+        },
       },
       interaction: {
         intersect: false,
@@ -106,27 +110,27 @@ class DbCorporateSlim {
         tooltip: {
           callbacks: {
             label: function (context) {
-              return ' ' + context.parsed.y + ' Tickets';
-            }
-          }
-        }
-      }
+              return " " + context.parsed.y + " Tickets";
+            },
+          },
+        },
+      },
     };
 
     // Init Charts
     if (chartCorporateSlimProjectsCon !== null) {
       chartCorporateSlimProjects = new Chart(chartCorporateSlimProjectsCon, {
-        type: 'line',
+        type: "line",
         data: chartCorporateSlimProjectsData,
-        options: chartCorporateSlimProjectsOptions
+        options: chartCorporateSlimProjectsOptions,
       });
     }
 
     if (chartCorporateSlimTicketsCon !== null) {
       chartCorporateSlimTickets = new Chart(chartCorporateSlimTicketsCon, {
-        type: 'line',
+        type: "line",
         data: chartCorporateSlimTicketsData,
-        options: chartCorporateSlimTicketsOptions
+        options: chartCorporateSlimTicketsOptions,
       });
     }
   }

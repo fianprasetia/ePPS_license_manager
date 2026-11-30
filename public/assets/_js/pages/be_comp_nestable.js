@@ -12,25 +12,26 @@ class pageCompNestable {
    */
   static nestable2() {
     // Init Connected Lists
-    jQuery('.js-nestable-connected-simple').
-            add('.js-nestable-connected-icons').
-            add('.js-nestable-connected-treeview').nestable({
-      group: 0
-    });
+    jQuery(".js-nestable-connected-simple")
+      .add(".js-nestable-connected-icons")
+      .add(".js-nestable-connected-treeview")
+      .nestable({
+        group: 0,
+      });
 
     // Init Simple List
-    jQuery('.js-nestable-simple').nestable({
-      group: 1
+    jQuery(".js-nestable-simple").nestable({
+      group: 1,
     });
 
     // Init Icons List
-    jQuery('.js-nestable-icons').nestable({
-      group: 2
+    jQuery(".js-nestable-icons").nestable({
+      group: 2,
     });
 
     // Init Tree View List
-    jQuery('.js-nestable-treeview').nestable({
-      group: 3
+    jQuery(".js-nestable-treeview").nestable({
+      group: 3,
     });
   }
 

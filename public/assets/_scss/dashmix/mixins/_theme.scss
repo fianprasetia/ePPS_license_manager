@@ -65,49 +65,54 @@
   }
 
   // Contextual text colors
-  @include text-emphasis-variant('.text-primary', $primary);
-  @include text-emphasis-variant('.text-primary-dark', $primary-dark);
-  @include text-emphasis-variant('.text-primary-darker', $primary-darker);
-  @include text-emphasis-variant('.text-primary-light', $primary-light);
-  @include text-emphasis-variant('.text-primary-lighter', $primary-lighter);
+  @include text-emphasis-variant(".text-primary", $primary);
+  @include text-emphasis-variant(".text-primary-dark", $primary-dark);
+  @include text-emphasis-variant(".text-primary-darker", $primary-darker);
+  @include text-emphasis-variant(".text-primary-light", $primary-light);
+  @include text-emphasis-variant(".text-primary-lighter", $primary-lighter);
 
-  @include text-emphasis-variant('.text-body-bg', $body-bg);
-  @include text-emphasis-variant('.text-body-bg-light', $body-bg-light);
-  @include text-emphasis-variant('.text-body-bg-dark', $body-bg-dark);
+  @include text-emphasis-variant(".text-body-bg", $body-bg);
+  @include text-emphasis-variant(".text-body-bg-light", $body-bg-light);
+  @include text-emphasis-variant(".text-body-bg-dark", $body-bg-dark);
 
-  @include text-emphasis-variant('.text-body-color', $body-color);
-  @include text-emphasis-variant('.text-body-color-dark', $body-color-dark);
-  @include text-emphasis-variant('.text-body-color-light', $body-color-light);
+  @include text-emphasis-variant(".text-body-color", $body-color);
+  @include text-emphasis-variant(".text-body-color-dark", $body-color-dark);
+  @include text-emphasis-variant(".text-body-color-light", $body-color-light);
 
   // Contextual dual text colors (for dark header/sidebar)
-  @include text-emphasis-variant('.text-dual', $primary-dark);
+  @include text-emphasis-variant(".text-dual", $primary-dark);
 
   .page-header-dark #page-header,
   .sidebar-dark #sidebar {
-    @include text-emphasis-variant('.text-dual', $body-color-light);
+    @include text-emphasis-variant(".text-dual", $body-color-light);
   }
 
   // Contextual background colors
-  @include bg-variant('.bg-primary', $primary);
-  @include bg-variant('.bg-primary-op', rgba($primary, .75));
-  @include bg-variant('.bg-primary-dark', $primary-dark);
-  @include bg-variant('.bg-primary-dark-op', rgba($primary-dark, .8));
-  @include bg-variant('.bg-primary-darker', $primary-darker);
-  @include bg-variant('.bg-primary-light', $primary-light);
-  @include bg-variant('.bg-primary-lighter', $primary-lighter);
-  @include bg-variant('.bg-body', $body-bg);
-  @include bg-variant('.bg-body-light', $body-bg-light);
-  @include bg-variant('.bg-body-dark', $body-bg-dark);
+  @include bg-variant(".bg-primary", $primary);
+  @include bg-variant(".bg-primary-op", rgba($primary, 0.75));
+  @include bg-variant(".bg-primary-dark", $primary-dark);
+  @include bg-variant(".bg-primary-dark-op", rgba($primary-dark, 0.8));
+  @include bg-variant(".bg-primary-darker", $primary-darker);
+  @include bg-variant(".bg-primary-light", $primary-light);
+  @include bg-variant(".bg-primary-lighter", $primary-lighter);
+  @include bg-variant(".bg-body", $body-bg);
+  @include bg-variant(".bg-body-light", $body-bg-light);
+  @include bg-variant(".bg-body-dark", $body-bg-dark);
 
   // Elements
-  @include bg-variant('.bg-header-light', $header-bg);
-  @include bg-variant('.bg-header-dark', $header-dark-bg);
+  @include bg-variant(".bg-header-light", $header-bg);
+  @include bg-variant(".bg-header-dark", $header-dark-bg);
 
-  @include bg-variant('.bg-sidebar-light', $sidebar-bg);
-  @include bg-variant('.bg-sidebar-dark', $sidebar-dark-bg);
+  @include bg-variant(".bg-sidebar-light", $sidebar-bg);
+  @include bg-variant(".bg-sidebar-dark", $sidebar-dark-bg);
 
   // Gradients
-  @include bg-gradient-variant-linear('.bg-gd-primary', 135deg, $primary, lighten($primary, 15%));
+  @include bg-gradient-variant-linear(
+    ".bg-gd-primary",
+    135deg,
+    $primary,
+    lighten($primary, 15%)
+  );
 
   // Buttons
   .btn-link {
@@ -127,19 +132,42 @@
   }
 
   .btn-alt-primary {
-    @include button-variant(tint-color($primary, 75%), tint-color($primary, 75%), shade-color($primary, 40%), tint-color($primary, 50%), tint-color($primary, 50%), shade-color($primary, 60%));
+    @include button-variant(
+      tint-color($primary, 75%),
+      tint-color($primary, 75%),
+      shade-color($primary, 40%),
+      tint-color($primary, 50%),
+      tint-color($primary, 50%),
+      shade-color($primary, 60%)
+    );
   }
-  
+
   .btn-alt-secondary {
-    @include button-variant($body-bg, $body-bg, $body-color-dark, shade-color($body-bg, 10%), shade-color($body-bg, 10%), shade-color($body-color-dark, 15%));
+    @include button-variant(
+      $body-bg,
+      $body-bg,
+      $body-color-dark,
+      shade-color($body-bg, 10%),
+      shade-color($body-bg, 10%),
+      shade-color($body-color-dark, 15%)
+    );
   }
 
   // Used for buttons that adapt to light/dark header and sidebar variations
   .page-header-dark #page-header .btn-alt-secondary,
   .sidebar-dark #sidebar .btn-alt-secondary,
   #sidebar .bg-header-dark .content-header .btn-alt-secondary,
-  .page-header-dark.page-header-glass:not(.page-header-scroll) #page-header .btn-alt-secondary {
-    @include button-variant(tint-color($header-dark-bg, 15%), tint-color($header-dark-bg, 15%), $white, tint-color($header-dark-bg, 25%), tint-color($header-dark-bg, 25%), $white);
+  .page-header-dark.page-header-glass:not(.page-header-scroll)
+    #page-header
+    .btn-alt-secondary {
+    @include button-variant(
+      tint-color($header-dark-bg, 15%),
+      tint-color($header-dark-bg, 15%),
+      $white,
+      tint-color($header-dark-bg, 25%),
+      tint-color($header-dark-bg, 25%),
+      $white
+    );
   }
 
   // Alerts
@@ -164,7 +192,7 @@
   .nav-pills {
     .nav-link {
       color: $primary;
-      
+
       &:hover,
       &:focus {
         background-color: $body-bg;
@@ -267,7 +295,9 @@
   // Cards
   .card {
     &.card-borderless {
-      box-shadow: 0 1px 2px rgba(darken($body-bg-dark, 2.5%), .5), 0 1px 2px rgba(darken($body-bg-dark, 2.5%), .5);
+      box-shadow:
+        0 1px 2px rgba(darken($body-bg-dark, 2.5%), 0.5),
+        0 1px 2px rgba(darken($body-bg-dark, 2.5%), 0.5);
     }
 
     > .card-header:not(.bg-transparent),
@@ -346,7 +376,7 @@
 
   .bs-popover-top {
     .popover-arrow::before {
-      border-top-color: fade-in($body-bg-dark, .05);
+      border-top-color: fade-in($body-bg-dark, 0.05);
     }
 
     .popover-arrow::after {
@@ -356,7 +386,7 @@
 
   .bs-popover-end {
     .popover-arrow::before {
-      border-right-color: fade-in($body-bg-dark, .05);
+      border-right-color: fade-in($body-bg-dark, 0.05);
     }
 
     .popover-arrow::after {
@@ -366,7 +396,7 @@
 
   .bs-popover-bottom {
     .popover-arrow::before {
-      border-bottom-color: fade-in($body-bg-dark, .05);
+      border-bottom-color: fade-in($body-bg-dark, 0.05);
     }
 
     .popover-arrow::after {
@@ -376,7 +406,7 @@
 
   .bs-popover-start {
     .popover-arrow::before {
-      border-left-color: fade-in($body-bg-dark, .05);
+      border-left-color: fade-in($body-bg-dark, 0.05);
     }
 
     .popover-arrow::after {
@@ -438,7 +468,7 @@
     --#{$variable-prefix}table-striped-bg: #{lighten($body-bg, 1.5%)};
     --#{$variable-prefix}table-active-bg: #{$body-bg};
     --#{$variable-prefix}table-hover-bg: #{darken($body-bg, 1.5%)};
-    
+
     border-color: $body-bg-dark;
   }
 
@@ -487,7 +517,11 @@
   }
 
   @include form-validation-state("valid", $success, $form-feedback-icon-valid);
-  @include form-validation-state("invalid", $danger, $form-feedback-icon-invalid);
+  @include form-validation-state(
+    "invalid",
+    $danger,
+    $form-feedback-icon-invalid
+  );
 
   .input-group-text {
     color: $input-color;
@@ -505,7 +539,7 @@
 
     &:focus {
       border-color: $primary;
-      box-shadow: 0 0 0 0.25rem rgba($primary, .25);
+      box-shadow: 0 0 0 0.25rem rgba($primary, 0.25);
     }
 
     &:checked {
@@ -515,10 +549,14 @@
   }
 
   .form-switch .form-check-input {
-    background-image: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{darken($body-bg, 10%)}'/></svg>"));
+    background-image: escape-svg(
+      url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{darken($body-bg, 10%)}'/></svg>")
+    );
 
     &:focus {
-      background-image: escape-svg(url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{$primary}'/></svg>"));
+      background-image: escape-svg(
+        url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{$primary}'/></svg>")
+      );
     }
 
     &:checked {
@@ -529,27 +567,27 @@
   .form-block {
     .form-check-label {
       border-color: $body-bg-dark;
-  
+
       &:hover {
         border-color: darken($body-bg-dark, 5%);
       }
-  
+
       &::before {
         background-color: $primary;
       }
     }
-  
+
     .form-check-input:checked ~ .form-check-label {
       border-color: $primary;
     }
-  
+
     .form-check-input:focus ~ .form-check-label {
       border-color: $primary;
-      box-shadow: 0 0 0 0.25rem rgba($primary, .25);
+      box-shadow: 0 0 0 0.25rem rgba($primary, 0.25);
     }
-  
+
     .form-check-input:disabled:not([checked]) + .form-check-label:hover,
-    .form-check-input[readonly]:not([checked]) + .form-check-label:hover { 
+    .form-check-input[readonly]:not([checked]) + .form-check-label:hover {
       border-color: $body-bg-dark;
     }
   }
@@ -584,10 +622,10 @@
     border-color: $white !important;
   }
   .border-white-op {
-    border-color: rgba($white, .1) !important;
+    border-color: rgba($white, 0.1) !important;
   }
   .border-black-op {
-    border-color: rgba($black, .1) !important;
+    border-color: rgba($black, 0.1) !important;
   }
 
   // Main Structure
@@ -616,11 +654,11 @@
 
       &.page-header-fixed {
         &.page-header-scroll #page-header {
-          background-color: rgba($header-bg, .9);
+          background-color: rgba($header-bg, 0.9);
         }
 
         &.page-header-scroll.page-header-dark #page-header {
-          background-color: rgba($header-dark-bg, .9);
+          background-color: rgba($header-dark-bg, 0.9);
         }
       }
     }
@@ -642,9 +680,11 @@
 
   // Blocks
   .block {
-    box-shadow: 0 1px 3px rgba(darken($body-bg-dark, 2.5%), .5), 0 1px 2px rgba(darken($body-bg-dark, 2.5%), .5);
+    box-shadow:
+      0 1px 3px rgba(darken($body-bg-dark, 2.5%), 0.5),
+      0 1px 2px rgba(darken($body-bg-dark, 2.5%), 0.5);
   }
-  
+
   .block-header-default {
     background-color: $body-bg-light;
   }
@@ -683,11 +723,11 @@
 
     &.block-link-pop {
       &:hover {
-        box-shadow: 0 .5rem 2rem darken($body-bg, 8%);
+        box-shadow: 0 0.5rem 2rem darken($body-bg, 8%);
       }
 
       &:active {
-        box-shadow: 0 .25rem .75rem darken($body-bg, 1%);
+        box-shadow: 0 0.25rem 0.75rem darken($body-bg, 1%);
       }
     }
 
@@ -709,7 +749,7 @@
     }
 
     &.block-fx-pop {
-      box-shadow: 0 .5rem 2rem darken($body-bg, 8%);
+      box-shadow: 0 0.5rem 2rem darken($body-bg, 8%);
     }
   }
 
@@ -836,7 +876,7 @@
         color: lighten($sidebar-dark-bg, 45%);
 
         &:hover,
-          &.active {
+        &.active {
           color: $white;
           background-color: transparent;
         }
@@ -865,35 +905,35 @@
     .sidebar-dark #sidebar .nav-main-horizontal,
     .page-header-dark #page-header .nav-main-horizontal {
       .nav-main-heading {
-        color: rgba($white, .5);
+        color: rgba($white, 0.5);
       }
-  
+
       .nav-main-link {
-        color: rgba($white, .75);
-  
+        color: rgba($white, 0.75);
+
         > .nav-main-link-icon {
-          color: rgba($white, .4);
+          color: rgba($white, 0.4);
         }
-  
+
         &:hover,
         &.active {
           color: $white;
           background-color: darken($sidebar-dark-bg, 5%);
         }
       }
-  
+
       .nav-main-item.open,
       .nav-main-item:hover {
         > .nav-main-link-submenu {
           color: $white;
           background-color: darken($sidebar-dark-bg, 5%);
         }
-  
+
         > .nav-main-submenu {
           background-color: darken($sidebar-dark-bg, 5%);
         }
       }
-  
+
       .nav-main-submenu .nav-main-item:hover .nav-main-link {
         background-color: transparent;
       }
@@ -906,18 +946,18 @@
           background-color: darken($header-dark-bg, 5%);
         }
       }
-  
+
       .nav-main-item.open,
       .nav-main-item:hover {
         > .nav-main-link-submenu {
           background-color: darken($header-dark-bg, 5%);
         }
-  
+
         > .nav-main-submenu {
           background-color: darken($header-dark-bg, 5%);
         }
       }
-  
+
       .nav-main-submenu .nav-main-item:hover .nav-main-link {
         background-color: transparent;
       }
@@ -934,7 +974,7 @@
       }
     }
   }
-  
+
   // Sidebar Mini Nav
   .mini-nav-item {
     color: darken($body-bg-dark, 15%);
@@ -963,7 +1003,7 @@
 
   // Timeline
   .timeline-event-icon {
-    box-shadow: 0 .375rem 1.5rem darken($body-bg, 8%);
+    box-shadow: 0 0.375rem 1.5rem darken($body-bg, 8%);
   }
 
   // Ribbons
@@ -1088,7 +1128,7 @@
       &:focus,
       &:not(:disabled).fc-button-active:focus,
       &:not(:disabled):active:focus {
-        box-shadow: 0 0 0 .2rem rgba($primary, .4)
+        box-shadow: 0 0 0 0.2rem rgba($primary, 0.4);
       }
     }
 
@@ -1124,8 +1164,8 @@
     }
 
     .irs-from:before,
-      .irs-to:before,
-      .irs-single:before {
+    .irs-to:before,
+    .irs-single:before {
       border-top-color: $primary;
     }
 
@@ -1177,7 +1217,7 @@
 
   // Simple Bar
   .simplebar-scrollbar::before {
-    background: rgba(darken($primary-darker, 10%), .75);
+    background: rgba(darken($primary-darker, 10%), 0.75);
   }
 
   // Slick
@@ -1249,7 +1289,7 @@
   .jvectormap-tip {
     background: $primary-dark;
   }
-  
+
   .jvectormap-zoomin,
   .jvectormap-zoomout,
   .jvectormap-goback {

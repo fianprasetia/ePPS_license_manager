@@ -7,27 +7,27 @@ const menu_translations = koneksi.define(
       type: Sequelize.INTEGER,
       allowNull: false,
       primaryKey: true,
-      autoIncrement: true
+      autoIncrement: true,
     },
     id_menu: {
       type: Sequelize.INTEGER,
       allowNull: false,
       references: {
         model: "menu",
-        key: "id_menu"
+        key: "id_menu",
       },
       onDelete: "Cascade",
-      onUpdate: "Cascade"
+      onUpdate: "Cascade",
     },
     language_code: {
       type: Sequelize.STRING,
       allowNull: false,
       references: {
         model: "language",
-        key: "language_code"
+        key: "language_code",
       },
       onDelete: "Cascade",
-      onUpdate: "Cascade"
+      onUpdate: "Cascade",
     },
     translation: {
       type: Sequelize.STRING,
@@ -37,13 +37,13 @@ const menu_translations = koneksi.define(
   {
     freezeTableName: true,
     koneksi,
-    modelName: 'menu_translations',
+    modelName: "menu_translations",
     indexes: [
       {
         unique: true,
-        fields: ['id_menu', 'language_code'],
+        fields: ["id_menu", "language_code"],
       },
     ],
-  }
+  },
 );
 module.exports = menu_translations;

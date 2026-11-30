@@ -1,8 +1,8 @@
-const koneksi = require('../config/database');
-const Sequelize = require('sequelize');
+const koneksi = require("../config/database");
+const Sequelize = require("sequelize");
 // const auth = require("./auth");
 const language = koneksi.define(
-  'language',
+  "language",
   {
     language_code: {
       type: Sequelize.STRING,
@@ -16,6 +16,6 @@ const language = koneksi.define(
   },
   {
     freezeTableName: true,
-  }
+  },
 );
 module.exports = language;

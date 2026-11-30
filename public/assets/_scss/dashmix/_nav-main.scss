@@ -9,12 +9,12 @@
 // Headings
 .nav-main-heading {
   padding-top: 1.5rem;
-  padding-bottom: .2rem;
-  padding-left: .625rem;
-  font-size: .75rem;
+  padding-bottom: 0.2rem;
+  padding-left: 0.625rem;
+  font-size: 0.75rem;
   font-weight: $font-weight-semibold;
   text-transform: uppercase;
-  letter-spacing: .075rem;
+  letter-spacing: 0.075rem;
   color: lighten($body-color, 30%);
 }
 
@@ -23,20 +23,20 @@
   position: relative;
   display: flex;
   align-items: center;
-  padding: .5rem .625rem;
+  padding: 0.5rem 0.625rem;
   margin: 2px 0;
   min-height: 2.25rem;
   font-size: $font-size-sm;
   font-weight: $font-weight-medium;
   line-height: 1.25rem;
-  letter-spacing: .0125em;
+  letter-spacing: 0.0125em;
   color: lighten($body-color, 5%);
   border-radius: $border-radius-sm;
 
   .nav-main-link-icon {
     flex: 0 0 auto;
     display: inline-block;
-    margin-right: .625rem;
+    margin-right: 0.625rem;
     min-width: 1.25rem;
     font-size: 1rem;
     text-align: center;
@@ -52,15 +52,15 @@
   .nav-main-link-badge {
     flex: 0 0 auto;
     display: inline-block;
-    margin-left: .625rem;
-    padding-right: .375rem;
-    padding-left: .375rem;
-    font-size: .75rem;
+    margin-left: 0.625rem;
+    padding-right: 0.375rem;
+    padding-left: 0.375rem;
+    font-size: 0.75rem;
     min-width: 1.5rem;
   }
 
   &:hover,
-    &.active {
+  &.active {
     color: $black;
     background-color: $main-nav-link-hover-bg;
   }
@@ -72,27 +72,29 @@
     &::after {
       position: absolute;
       top: 50%;
-      right: .625rem;
+      right: 0.625rem;
       display: block;
-      margin-top: -.5rem;
+      margin-top: -0.5rem;
       width: 1rem;
       height: 1rem;
       line-height: 1rem;
       text-align: center;
-      font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Pro';
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro";
       font-weight: 900;
-      transition: opacity $main-nav-transition, transform $main-nav-transition;
+      transition:
+        opacity $main-nav-transition,
+        transform $main-nav-transition;
     }
 
     &::before {
-      content: '\f107';
-      opacity: .3;
+      content: "\f107";
+      opacity: 0.3;
     }
 
     &::after {
-      content: '\f106';
+      content: "\f106";
       opacity: 0;
-      transform: translateY(-.625rem);
+      transform: translateY(-0.625rem);
     }
   }
 }
@@ -108,33 +110,35 @@
 
   .nav-main-item {
     opacity: 0;
-    transition: opacity $main-nav-transition, transform $main-nav-transition;
+    transition:
+      opacity $main-nav-transition,
+      transform $main-nav-transition;
     transform: translateX(1rem);
   }
 
   .nav-main-heading {
     padding-top: 1.25rem;
-    padding-bottom: .25rem;
+    padding-bottom: 0.25rem;
   }
 
   .nav-main-link {
     margin: 0;
-    padding-top: .375rem;
-    padding-bottom: .375rem;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
     padding-left: 0;
-    font-size: .8125rem;
+    font-size: 0.8125rem;
     min-height: 2rem;
     color: lighten($body-color, 20%);
 
     &:hover,
-      &.active {
+    &.active {
       color: darken($body-color, 7.5%);
       background-color: transparent;
     }
   }
 
   .nav-main-submenu {
-    padding-left: .75rem;
+    padding-left: 0.75rem;
   }
 }
 
@@ -147,11 +151,11 @@
 
     &::before {
       opacity: 0;
-      transform: translateY(.625rem);
+      transform: translateY(0.625rem);
     }
 
     &::after {
-      opacity: .6;
+      opacity: 0.6;
       transform: translateY(0);
     }
   }
@@ -159,8 +163,8 @@
   > .nav-main-submenu {
     height: auto;
     margin-top: -2px;
-    padding-top: .375rem;
-    padding-bottom: .375rem;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
 
     > .nav-main-item {
       opacity: 1;
@@ -191,7 +195,7 @@
       display: inline-block;
 
       &:not(:last-child) {
-        margin-right: .25rem;
+        margin-right: 0.25rem;
       }
     }
 
@@ -202,7 +206,7 @@
       width: 220px;
       padding-left: 0;
       z-index: $zindex-dropdown - 5;
-      box-shadow: 0 .25rem 2rem rgba(0,0,0,.08);
+      box-shadow: 0 0.25rem 2rem rgba(0, 0, 0, 0.08);
 
       &.nav-main-submenu-right {
         left: auto;
@@ -212,17 +216,17 @@
       .nav-main-link {
         &.nav-main-link-submenu {
           &::before {
-            content: '\f105';
+            content: "\f105";
           }
 
           &::after {
-            content: '\f104';
+            content: "\f104";
           }
         }
       }
 
       .nav-main-item {
-        transform: translateY(-.5rem);
+        transform: translateY(-0.5rem);
       }
 
       .nav-main-link {
@@ -233,8 +237,8 @@
     // Active sub menu
     .nav-main-item.open {
       > .nav-main-submenu {
-        padding-top: .5rem;
-        padding-bottom: .5rem;
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
         overflow: visible;
 
         > .nav-main-item {
@@ -245,7 +249,7 @@
 
     // Sub menus - 2++ Level
     .nav-main-submenu .nav-main-submenu {
-      top: -.5rem;
+      top: -0.5rem;
       left: auto;
       right: -100%;
       margin-top: 0;
@@ -271,11 +275,11 @@
 
           &::before {
             opacity: 0;
-            transform: translateY(.625rem);
+            transform: translateY(0.625rem);
           }
 
           &::after {
-            opacity: .6;
+            opacity: 0.6;
             transform: translateY(0);
           }
         }
@@ -283,8 +287,8 @@
         > .nav-main-submenu {
           height: auto;
           margin-top: -2px;
-          padding-top: .5rem;
-          padding-bottom: .5rem;
+          padding-top: 0.5rem;
+          padding-bottom: 0.5rem;
           overflow: visible;
 
           .nav-main-submenu {
@@ -364,14 +368,14 @@
   .sidebar-dark #sidebar .nav-main-horizontal,
   .page-header-dark #page-header .nav-main-horizontal {
     .nav-main-heading {
-      color: rgba($white, .5);
+      color: rgba($white, 0.5);
     }
 
     .nav-main-link {
-      color: rgba($white, .75);
+      color: rgba($white, 0.75);
 
       > .nav-main-link-icon {
-        color: rgba($white, .4);
+        color: rgba($white, 0.4);
       }
 
       &:hover,

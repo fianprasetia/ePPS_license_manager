@@ -11,18 +11,18 @@
 .click-ripple {
   display: block;
   position: absolute;
-  background: rgba($white, .6);
+  background: rgba($white, 0.6);
   border-radius: 100%;
   transform: scale(0);
 
   &.animate {
-    animation: click-ripple .6s ease-out;
+    animation: click-ripple 0.6s ease-out;
   }
 }
 
 @keyframes click-ripple {
   50% {
-    opacity: .6;
+    opacity: 0.6;
     transform: scale(2);
   }
 

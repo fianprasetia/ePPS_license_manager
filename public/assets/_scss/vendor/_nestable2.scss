@@ -8,12 +8,12 @@
 .dd-item,
 .dd-empty,
 .dd-placeholder {
-  font-size: .875rem;
+  font-size: 0.875rem;
 }
 
 .dd-handle {
   height: 2.25rem;
-  padding: .5rem .75rem;
+  padding: 0.5rem 0.75rem;
   color: $body-color;
   background: $body-bg-light;
   border-color: $body-bg-dark;
@@ -31,5 +31,5 @@
 .dd-placeholder {
   border-color: $primary-darker;
   background: $primary-lighter;
-  opacity: .25;
+  opacity: 0.25;
 }
