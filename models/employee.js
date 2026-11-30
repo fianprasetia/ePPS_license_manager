@@ -16,6 +16,6 @@ const employee = koneksi.define(
   },
   {
     freezeTableName: true,
-  }
+  },
 );
 module.exports = employee;

@@ -34,11 +34,10 @@ const menu = koneksi.define(
       type: Sequelize.INTEGER,
       allowNull: true,
     },
-
   },
   {
     freezeTableName: true,
-  }
+  },
 );
 menu.hasMany(menu_translations, { foreignKey: "id_menu" });
 module.exports = menu;

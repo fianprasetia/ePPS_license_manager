@@ -5,10 +5,28 @@
  */
 
 // Message Classes
-let classesMsgBase = ['fs-sm', 'd-inline-block', 'fw-medium', 'animated', 'fadeIn', 'bg-body-light', 'border-3', 'px-3', 'py-2', 'mb-2', 'shadow-sm', 'mw-100'],
-    classesMsgSelf = ['border-end', 'border-primary', 'rounded-start', 'text-start'],
-    classesMsgOther = ['border-start', 'border-dark', 'rounded-end'],
-    classesMsgHeader = ['fs-sm', 'text-muted', 'animated', 'fadeIn', 'my-2'];
+let classesMsgBase = [
+    "fs-sm",
+    "d-inline-block",
+    "fw-medium",
+    "animated",
+    "fadeIn",
+    "bg-body-light",
+    "border-3",
+    "px-3",
+    "py-2",
+    "mb-2",
+    "shadow-sm",
+    "mw-100",
+  ],
+  classesMsgSelf = [
+    "border-end",
+    "border-primary",
+    "rounded-start",
+    "text-start",
+  ],
+  classesMsgOther = ["border-start", "border-dark", "rounded-end"],
+  classesMsgHeader = ["fs-sm", "text-muted", "animated", "fadeIn", "my-2"];
 
 class pageCompChat {
   /*
@@ -19,19 +37,24 @@ class pageCompChat {
     let self = this;
 
     // Set variables
-    let chatForms = document.querySelectorAll('.js-chat-form form');
+    let chatForms = document.querySelectorAll(".js-chat-form form");
 
     // Init form submission
-    chatForms.forEach(form => {
-      form.addEventListener('submit', e => {
+    chatForms.forEach((form) => {
+      form.addEventListener("submit", (e) => {
         // Stop form submission
         e.preventDefault();
-  
+
         // Get chat input
-        let chatInput = e.currentTarget.querySelector('.js-chat-input');
-  
+        let chatInput = e.currentTarget.querySelector(".js-chat-input");
+
         // Add message
-        self.chatAddMessage(parseInt(chatInput.dataset.targetChatId), chatInput.value, 'self', chatInput);
+        self.chatAddMessage(
+          parseInt(chatInput.dataset.targetChatId),
+          chatInput.value,
+          "self",
+          chatInput,
+        );
       });
     });
   }
@@ -42,23 +65,25 @@ class pageCompChat {
    */
   static chatAddHeader(chatId, chatMsg, chatMsgLevel) {
     // Get chat messages window
-    let chatWindow = document.querySelector('.js-chat-messages[data-chat-id="' + chatId + '"]');
+    let chatWindow = document.querySelector(
+      '.js-chat-messages[data-chat-id="' + chatId + '"]',
+    );
 
     // If header and chat window exists
     if (chatMsg && chatWindow !== null) {
       // Create new message elements and add the correct classes
-      let newChatMsgCon = document.createElement('div');
-      let newChatMsg = document.createElement('div');
+      let newChatMsgCon = document.createElement("div");
+      let newChatMsg = document.createElement("div");
 
-      classesMsgHeader.forEach(cls => {
+      classesMsgHeader.forEach((cls) => {
         newChatMsg.classList.add(cls);
       });
 
-      if (chatMsgLevel === 'self') {
-        newChatMsg.classList.add('text-end');
-        newChatMsgCon.classList.add('ms-4');
+      if (chatMsgLevel === "self") {
+        newChatMsg.classList.add("text-end");
+        newChatMsgCon.classList.add("ms-4");
       } else {
-        newChatMsgCon.classList.add('me-4');
+        newChatMsgCon.classList.add("me-4");
       }
 
       // Set text message
@@ -79,29 +104,31 @@ class pageCompChat {
    */
   static chatAddMessage(chatId, chatMsg, chatMsgLevel, chatInput) {
     // Get chat messages window
-    let chatWindow = document.querySelector('.js-chat-messages[data-chat-id="' + chatId + '"]');
+    let chatWindow = document.querySelector(
+      '.js-chat-messages[data-chat-id="' + chatId + '"]',
+    );
 
     // If message and chat window exists
     if (chatMsg && chatWindow !== null) {
       // Create new message elements and add the correct classes
-      let newChatMsgCon = document.createElement('div');
-      let newChatMsg = document.createElement('div');
+      let newChatMsgCon = document.createElement("div");
+      let newChatMsg = document.createElement("div");
 
-      classesMsgBase.forEach(cls => {
+      classesMsgBase.forEach((cls) => {
         newChatMsg.classList.add(cls);
       });
 
-      if (chatMsgLevel === 'self') {
-        newChatMsgCon.classList.add('text-end');
-        newChatMsgCon.classList.add('ms-4');
+      if (chatMsgLevel === "self") {
+        newChatMsgCon.classList.add("text-end");
+        newChatMsgCon.classList.add("ms-4");
 
-        classesMsgSelf.forEach(cls => {
+        classesMsgSelf.forEach((cls) => {
           newChatMsg.classList.add(cls);
         });
       } else {
-        newChatMsgCon.classList.add('me-4');
+        newChatMsgCon.classList.add("me-4");
 
-        classesMsgOther.forEach(cls => {
+        classesMsgOther.forEach((cls) => {
           newChatMsg.classList.add(cls);
         });
       }
@@ -118,7 +145,7 @@ class pageCompChat {
 
       // If input is set, reset it
       if (chatInput !== null) {
-        chatInput.value = '';
+        chatInput.value = "";
       }
     }
   }
@@ -135,7 +162,7 @@ class pageCompChat {
    * Add header
    *
    */
-  static addHeader(chatId, chatMsg, chatMsgLevel = '') {
+  static addHeader(chatId, chatMsg, chatMsgLevel = "") {
     this.chatAddHeader(chatId, chatMsg, chatMsgLevel);
   }
 
@@ -143,7 +170,7 @@ class pageCompChat {
    * Add message
    *
    */
-  static addMessage(chatId, chatMsg, chatMsgLevel = '') {
+  static addMessage(chatId, chatMsg, chatMsgLevel = "") {
     this.chatAddMessage(chatId, chatMsg, chatMsgLevel, null);
   }
 }

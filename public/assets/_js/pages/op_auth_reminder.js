@@ -11,21 +11,21 @@ class pageAuthReminder {
    */
   static initValidation() {
     // Load default options for jQuery Validation plugin
-    Dashmix.helpers('jq-validation');
+    Dashmix.helpers("jq-validation");
 
     // Init Form Validation
-    jQuery('.js-validation-reminder').validate({
+    jQuery(".js-validation-reminder").validate({
       rules: {
-        'reminder-credential': {
+        "reminder-credential": {
           required: true,
-          minlength: 3
-        }
+          minlength: 3,
+        },
       },
       messages: {
-        'reminder-credential': {
-          required: 'Please enter a valid credential'
-        }
-      }
+        "reminder-credential": {
+          required: "Please enter a valid credential",
+        },
+      },
     });
   }
 

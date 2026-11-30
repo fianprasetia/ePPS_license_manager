@@ -12,19 +12,21 @@ class pageCompOnboarding {
    */
   static initOnboardingModal() {
     // Get onboarding modal
-    let modalEl = document.getElementById('modal-onboarding');
+    let modalEl = document.getElementById("modal-onboarding");
     let modal = new bootstrap.Modal(modalEl);
 
     // Show Onboarding Modal by default
     modal.show();
 
     // Re-init Slick Slider every time the modal is shown
-    modalEl.addEventListener('shown.bs.modal', e => {
+    modalEl.addEventListener("shown.bs.modal", (e) => {
       // Remove enabled class added by the helper to prevent re-init
-      document.querySelector('#modal-onboarding .js-slider').classList.remove('js-slider-enabled');
+      document
+        .querySelector("#modal-onboarding .js-slider")
+        .classList.remove("js-slider-enabled");
 
       // Re-init Slick Slider
-      Dashmix.helpers('jq-slick');
+      Dashmix.helpers("jq-slick");
     });
   }
 

@@ -1,2 +1,2 @@
-export * from '@fullcalendar/core';
-export * from '@fullcalendar/interaction';
+export * from "@fullcalendar/core";
+export * from "@fullcalendar/interaction";

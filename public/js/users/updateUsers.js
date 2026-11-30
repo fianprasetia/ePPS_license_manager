@@ -1,12 +1,19 @@
 async function showModalUpdateUsers(id) {
-  var myModal = new bootstrap.Modal(document.getElementById("modalUsers"), { keyboard: false });
+  var myModal = new bootstrap.Modal(document.getElementById("modalUsers"), {
+    keyboard: false,
+  });
   myModal.toggle();
   let language = await JSON.parse(getCookie("languageLM"));
-  document.getElementById("selectFullname").disabled = true
-  document.getElementById("passwordhide").hidden = true
-  document.getElementById("load").innerHTML = "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" + kapital(cancel) + "</a> <a id='doneBtn' type='submit' onclick='updateUsers()' class='btn btn-primary'>" + kapital(done) + "</a>"
+  document.getElementById("selectFullname").disabled = true;
+  document.getElementById("passwordhide").hidden = true;
+  document.getElementById("load").innerHTML =
+    "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" +
+    kapital(cancel) +
+    "</a> <a id='doneBtn' type='submit' onclick='updateUsers()' class='btn btn-primary'>" +
+    kapital(done) +
+    "</a>";
   var xhr = new XMLHttpRequest();
-  var url = mainUrl + "users/username"
+  var url = mainUrl + "users/username";
   xhr.onerror = function () {
     Dashmix.helpers("jq-notify", {
       type: "danger",
@@ -15,7 +22,7 @@ async function showModalUpdateUsers(id) {
       message: overload,
     });
     setTimeout(async function () {
-      await keluar()
+      await keluar();
     }, 3000);
   };
   var data = JSON.stringify({
@@ -26,44 +33,79 @@ async function showModalUpdateUsers(id) {
     if (this.readyState == 4 && this.status == 200) {
       var response = await JSON.parse(xhr.response);
       if (response["success"] == true) {
-        var responseData = response["data"]
+        var responseData = response["data"];
         // const companyCode = responseData[0]["code_company"]
         // await selectCompany(companyCode)
         // const accessWeb = responseData[0]["access_web"]
-        const status = responseData[0]["status"]
+        const status = responseData[0]["status"];
         // const accessMobile = responseData[0]["access_mobile"]
-        document.getElementById("selectUsername").value = responseData[0]["username"]
-        document.getElementById("selectFullname").innerHTML = "<option class='fw-light text-uppercase' selected value='" + responseData[0]["employee_id"] + "'>" + kapital(responseData[0]["employee"]["fullname"]) + "</option> "
+        document.getElementById("selectUsername").value =
+          responseData[0]["username"];
+        document.getElementById("selectFullname").innerHTML =
+          "<option class='fw-light text-uppercase' selected value='" +
+          responseData[0]["employee_id"] +
+          "'>" +
+          kapital(responseData[0]["employee"]["fullname"]) +
+          "</option> ";
         // mainOptionWeb = "<option  class='fw-light text-uppercase' value=" + accessWeb + ">" + (accessWeb == "0" ? kapital(nonactive) : kapital(active)) + "</option>";
         // optionWeb = "<option  class='fw-light text-uppercase' value=" + (accessWeb != "0" ? "0" : "1") + ">" + (accessWeb != "0" ? kapital(nonactive) : kapital(active)) + "</option>";
         // document.getElementById("selectAccess_web").innerHTML = "" + mainOptionWeb + "" + optionWeb + "";
         // mainOptionMobile = "<option  class='fw-light text-uppercase' value=" + accessMobile + ">" + (accessMobile == "0" ? kapital(nonactive) : kapital(active)) + "</option>";
         // optionMobile = "<option  class='fw-light text-uppercase' value=" + (accessMobile != "0" ? "0" : "1") + ">" + (accessMobile != "0" ? kapital(nonactive) : kapital(active)) + "</option>";
         // document.getElementById("selectAccess_mobile").innerHTML = "" + mainOptionMobile + "" + optionMobile + "";
-        mainOptionStatus = "<option  class='fw-light text-uppercase' value=" + status + ">" + (status == "0" ? kapital(nonactive) : kapital(active)) + "</option>";
-        optionStatus = "<option  class='fw-light text-uppercase' value=" + (status != "0" ? "0" : "1") + ">" + (status != "0" ? kapital(nonactive) : kapital(active)) + "</option>";
-        document.getElementById("selectStatusActive").innerHTML = "" + mainOptionStatus + "" + optionStatus + "";
-
+        mainOptionStatus =
+          "<option  class='fw-light text-uppercase' value=" +
+          status +
+          ">" +
+          (status == "0" ? kapital(nonactive) : kapital(active)) +
+          "</option>";
+        optionStatus =
+          "<option  class='fw-light text-uppercase' value=" +
+          (status != "0" ? "0" : "1") +
+          ">" +
+          (status != "0" ? kapital(nonactive) : kapital(active)) +
+          "</option>";
+        document.getElementById("selectStatusActive").innerHTML =
+          "" + mainOptionStatus + "" + optionStatus + "";
       } else {
         message = response["message"];
-        Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: message });
+        Dashmix.helpers("jq-notify", {
+          type: "danger",
+          z_index: 2000,
+          message: message,
+        });
         setTimeout(function () {
           window.location.href = "/company";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "Data failed";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+    }
+    if (this.status == 401) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+    }
+    if (this.status == 500) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
@@ -79,32 +121,32 @@ async function updateUsers() {
   const language = await JSON.parse(getCookie("languageLM"));
   const dataLogin = await JSON.parse(getCookie("dataLogin"));
   const usernameLogin = dataLogin["username"];
-  const fullname = document.getElementById("selectFullname").value
-  const username = document.getElementById("selectUsername").value
-  const status = document.getElementById("selectStatusActive").value
+  const fullname = document.getElementById("selectFullname").value;
+  const username = document.getElementById("selectUsername").value;
+  const status = document.getElementById("selectStatusActive").value;
   !(function () {
     class e {
       static initValidation() {
-        Dashmix.helpers("jq-validation"),
+        (Dashmix.helpers("jq-validation"),
           jQuery(".js-validation").validate({
             ignore: [],
             rules: {
-              "selectUsername": { required: !0, minlength: 4 },
-              "selectFullname": { required: !0 },
-              "selectStatusActive": { required: !0 },
+              selectUsername: { required: !0, minlength: 4 },
+              selectFullname: { required: !0 },
+              selectStatusActive: { required: !0 },
             },
             messages: {
-              "selectUsername": {
+              selectUsername: {
                 required: required,
                 minlength: minlength,
               },
-              "selectFullname": required,
-              "selectStatusActive": required,
+              selectFullname: required,
+              selectStatusActive: required,
             },
           }),
           jQuery(".js-select2").on("change", (e) => {
             jQuery(e.currentTarget).valid();
-          });
+          }));
         jQuery(".js-flatpickr").on("change", (e) => {
           jQuery(e.currentTarget).valid();
         });
@@ -116,7 +158,7 @@ async function updateUsers() {
     Dashmix.onLoad(() => e.init());
   })();
   if (fullname == "" || username == "" || status == "") {
-    return false
+    return false;
   }
   var xhr = new XMLHttpRequest();
   var url = mainUrl + "users/update/" + username;
@@ -124,7 +166,9 @@ async function updateUsers() {
     document.getElementById("load").innerHTML =
       "<button class='btn btn-hero btn-primary shadow' type='button' disabled>\n\
           <span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>\n\
-          "+ loading + "...\n\
+          " +
+      loading +
+      "...\n\
         </button>";
   };
   xhr.onerror = function () {
@@ -135,18 +179,16 @@ async function updateUsers() {
       message: overload,
     });
     setTimeout(async function () {
-      await keluar()
+      await keluar();
     }, 3000);
   };
 
-  var data = JSON.stringify(
-    {
-      language_POST: language,
-      employeeID_POST: fullname,
-      status_POST: status,
-      username_POST: usernameLogin
-    }
-  );
+  var data = JSON.stringify({
+    language_POST: language,
+    employeeID_POST: fullname,
+    status_POST: status,
+    username_POST: usernameLogin,
+  });
   xhr.onloadend = function () {
     if (this.readyState == 4 && this.status == 200) {
       var response = JSON.parse(xhr.response);
@@ -173,19 +215,34 @@ async function updateUsers() {
           window.location.href = "/users";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "Data failed";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+    }
+    if (this.status == 401) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+    }
+    if (this.status == 500) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
@@ -197,9 +254,17 @@ async function updateUsers() {
   return false;
 }
 async function showModalUpdatePassword(id) {
-  var myModal = new bootstrap.Modal(document.getElementById("modalUsersPassword"), { keyboard: false });
+  var myModal = new bootstrap.Modal(
+    document.getElementById("modalUsersPassword"),
+    { keyboard: false },
+  );
   myModal.toggle();
-  document.getElementById("loadpassword").innerHTML = "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" + kapital(cancel) + "</a> <a type='submit' onclick='updatePassword()' class='btn btn-primary'>" + kapital(done) + "</a>"
+  document.getElementById("loadpassword").innerHTML =
+    "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" +
+    kapital(cancel) +
+    "</a> <a type='submit' onclick='updatePassword()' class='btn btn-primary'>" +
+    kapital(done) +
+    "</a>";
   document.getElementById("selectUsernamePassword").value = id;
   document.getElementById("selectUsernamePassword").disabled = true;
 }
@@ -207,27 +272,27 @@ async function updatePassword() {
   const language = await JSON.parse(getCookie("languageLM"));
   const dataLogin = await JSON.parse(getCookie("dataLogin"));
   const usernameLogin = dataLogin["username"];
-  const username = document.getElementById("selectUsernamePassword").value
-  const password = document.getElementById("password1").value
-  const retypepassword = document.getElementById("password2").value
+  const username = document.getElementById("selectUsernamePassword").value;
+  const password = document.getElementById("password1").value;
+  const retypepassword = document.getElementById("password2").value;
   !(function () {
     class e {
       static initValidation() {
-        Dashmix.helpers("jq-validation"),
+        (Dashmix.helpers("jq-validation"),
           jQuery("#formPassword").validate({
             ignore: [],
             rules: {
-              "password1": { required: !0 },
-              "password2": { required: !0 },
+              password1: { required: !0 },
+              password2: { required: !0 },
             },
             messages: {
-              "password1": required,
-              "password2": required,
+              password1: required,
+              password2: required,
             },
           }),
           jQuery(".js-select2").on("change", (e) => {
             jQuery(e.currentTarget).valid();
-          });
+          }));
         jQuery(".js-flatpickr").on("change", (e) => {
           jQuery(e.currentTarget).valid();
         });
@@ -239,7 +304,7 @@ async function updatePassword() {
     Dashmix.onLoad(() => e.init());
   })();
   if (password == "" || retypepassword == "") {
-    return false
+    return false;
   }
   if (password != retypepassword) {
     return true;
@@ -250,7 +315,9 @@ async function updatePassword() {
     document.getElementById("loadpassword").innerHTML =
       "<button class='btn btn-hero btn-primary shadow' type='button' disabled>\n\
           <span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>\n\
-          "+ loading + "...\n\
+          " +
+      loading +
+      "...\n\
         </button>";
   };
   xhr.onerror = function () {
@@ -261,16 +328,14 @@ async function updatePassword() {
       message: overload,
     });
     setTimeout(async function () {
-      await keluar()
+      await keluar();
     }, 3000);
   };
 
-  var data = JSON.stringify(
-    {
-      language_POST: language,
-      password_POST: password,
-    }
-  );
+  var data = JSON.stringify({
+    language_POST: language,
+    password_POST: password,
+  });
   xhr.onloadend = function () {
     if (this.readyState == 4 && this.status == 200) {
       var response = JSON.parse(xhr.response);
@@ -297,19 +362,34 @@ async function updatePassword() {
           window.location.href = "/users";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "Data failed";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+    }
+    if (this.status == 401) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+    }
+    if (this.status == 500) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
@@ -321,11 +401,15 @@ async function updatePassword() {
   return false;
 }
 async function showModalUpdateAccess(id) {
-  var myModal = new bootstrap.Modal(document.getElementById("modalUsersAccess"), { keyboard: false });
+  var myModal = new bootstrap.Modal(
+    document.getElementById("modalUsersAccess"),
+    { keyboard: false },
+  );
   myModal.toggle();
-  document.getElementById("titleUsersAccess").innerHTML = webmenuaccess
-  document.getElementById("tabList").innerHTML = ""
-  document.getElementById("tabList").innerHTML = `  <ul class="nav nav-tabs nav-tabs-alt"  role="tablist">
+  document.getElementById("titleUsersAccess").innerHTML = webmenuaccess;
+  document.getElementById("tabList").innerHTML = "";
+  document.getElementById("tabList").innerHTML =
+    `  <ul class="nav nav-tabs nav-tabs-alt"  role="tablist">
                                 <li class="nav-item">
                                     <a class="nav-link space-x-1 active" onclick="headersMenuAccess('edit',cancel,done)"
                                         data-bs-toggle="tab" data-bs-target="#account-profile" role="tab"
@@ -376,13 +460,20 @@ async function showModalUpdateAccess(id) {
                                         </div>
                                     </div>
                                 </div>
-                            </div>`
-  const username = document.getElementById("selectUsernameAccess").value = id
-  await selectUsername()
-  document.getElementById("loadAccess").innerHTML = "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" + kapital(cancel) + "</a> <button type='submit' id='" + id + "' onclick='updateAccess(id)' class='btn btn-primary'>" + kapital(done) + "</button>"
+                            </div>`;
+  const username = (document.getElementById("selectUsernameAccess").value = id);
+  await selectUsername();
+  document.getElementById("loadAccess").innerHTML =
+    "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" +
+    kapital(cancel) +
+    "</a> <button type='submit' id='" +
+    id +
+    "' onclick='updateAccess(id)' class='btn btn-primary'>" +
+    kapital(done) +
+    "</button>";
   let language = await JSON.parse(getCookie("languageLM"));
   var xhr = new XMLHttpRequest();
-  var url = mainUrl + "users/authentication"
+  var url = mainUrl + "users/authentication";
   xhr.onerror = function () {
     Dashmix.helpers("jq-notify", {
       type: "danger",
@@ -391,35 +482,35 @@ async function showModalUpdateAccess(id) {
       message: overload,
     });
     setTimeout(async function () {
-      await keluar()
+      await keluar();
     }, 3000);
   };
   var data = JSON.stringify({
     language_POST: language,
-    username_POST: username
+    username_POST: username,
   });
   xhr.onloadend = async function () {
     if (this.readyState == 4 && this.status == 200) {
       var response = await JSON.parse(xhr.response);
       if (response["success"] == true) {
-        var responseData = response["data"]
-        dataAuth = responseData['dataAuth']
-        dataMenu = responseData['dataMenu']
-        var arrUserMenu = []
-        var arrMenu = []
+        var responseData = response["data"];
+        dataAuth = responseData["dataAuth"];
+        dataMenu = responseData["dataMenu"];
+        var arrUserMenu = [];
+        var arrMenu = [];
         for (i = 0; i < dataAuth.length; i++) {
-          dataAuthUser = dataAuth[i]['menu']
-          statusUser = JSON.parse('{"status": 1}')
+          dataAuthUser = dataAuth[i]["menu"];
+          statusUser = JSON.parse('{"status": 1}');
           $.extend(dataAuthUser, statusUser);
           arrUserMenu.push(dataAuthUser);
         }
         for (i = 0; i < dataMenu.length; i++) {
-          dataMenuUser = dataMenu[i]
-          statusMenu = JSON.parse('{"status": 0}')
+          dataMenuUser = dataMenu[i];
+          statusMenu = JSON.parse('{"status": 0}');
           $.extend(dataMenuUser, statusMenu);
           arrMenu.push(dataMenuUser);
         }
-        categories = arrMenu.concat(arrUserMenu)
+        categories = arrMenu.concat(arrUserMenu);
         // let sortedcategories = categories.sort((c1, c2) => (c1.id_menu > c2.id_menu) ? 1 : (c1.id_menu < c2.id_menu) ? -1 : 0);
         let sortedcategories = categories.sort((c1, c2) => {
           if (c1.level === c2.level) {
@@ -428,120 +519,214 @@ async function showModalUpdateAccess(id) {
             return c1.level - c2.level;
           }
         });
-        sortedcategories.filter((c) => c.parent_id).forEach((c) => {
-          const parent = sortedcategories.find((p) => p.id_menu === c.parent_id);
-          parent.subCategories = parent.subCategories || [];
-          parent.subCategories.push(c);
-        });
+        sortedcategories
+          .filter((c) => c.parent_id)
+          .forEach((c) => {
+            const parent = sortedcategories.find(
+              (p) => p.id_menu === c.parent_id,
+            );
+            parent.subCategories = parent.subCategories || [];
+            parent.subCategories.push(c);
+          });
         sortedcategories = sortedcategories.filter((c) => !c.parent_id);
-        detailMenu = "<div class='space-x-1 text-start mb-3'>\
-                         <button type='button' class='btn btn-outline-secondary fw-light text-dark text-uppercase' id='expandAll'>"+ expand_all + "</button>\
-                       </div>"
-        detailMenu += "<ul>\
+        detailMenu =
+          "<div class='space-x-1 text-start mb-3'>\
+                         <button type='button' class='btn btn-outline-secondary fw-light text-dark text-uppercase' id='expandAll'>" +
+          expand_all +
+          "</button>\
+                       </div>";
+        detailMenu +=
+          "<ul>\
                                                       <li>\
-                                                          <a id='treeMainMenu'><span class='fw-light text-uppercase'>"+ mainmenu + "</span></a>\
-                                                              <ul>"
+                                                          <a id='treeMainMenu'><span class='fw-light text-uppercase'>" +
+          mainmenu +
+          "</span></a>\
+                                                              <ul>";
         for (j in sortedcategories) {
-          const captionlevel_1 = sortedcategories[j]["menu_translations"][0]["translation"]
-          const idMenuLevel_1 = sortedcategories[j]["id_menu"]
-          const sublevel_1 = sortedcategories[j]["subCategories"]
-          const parent_1 = sortedcategories[j]["parent_id"]
-          const status_1 = sortedcategories[j]["status"]
-          const page_1 = sortedcategories[j]["page"]
-          const icon_1 = page_1 === "" ? "<span><i class='fa fa-plus-square'></i></span>" : "";
+          const captionlevel_1 =
+            sortedcategories[j]["menu_translations"][0]["translation"];
+          const idMenuLevel_1 = sortedcategories[j]["id_menu"];
+          const sublevel_1 = sortedcategories[j]["subCategories"];
+          const parent_1 = sortedcategories[j]["parent_id"];
+          const status_1 = sortedcategories[j]["status"];
+          const page_1 = sortedcategories[j]["page"];
+          const icon_1 =
+            page_1 === ""
+              ? "<span><i class='fa fa-plus-square'></i></span>"
+              : "";
           if (status_1 == "1") {
-            cek_1 = "checked"
+            cek_1 = "checked";
           } else {
-            cek_1 = ""
+            cek_1 = "";
           }
-          detailMenu += "\
-                                                                  <li>"+ icon_1 + "<a><span class='fw-light text-dark text-uppercase'>" + captionlevel_1 + " <input class='form-check-input' type='checkbox' value='" + idMenuLevel_1 + "' onclick='parentMenu(id)' id='" + idMenuLevel_1 + "'' name='menuAccesss' " + cek_1 + "></span></a>\
-                                                                      <ul>"
+          detailMenu +=
+            "\
+                                                                  <li>" +
+            icon_1 +
+            "<a><span class='fw-light text-dark text-uppercase'>" +
+            captionlevel_1 +
+            " <input class='form-check-input' type='checkbox' value='" +
+            idMenuLevel_1 +
+            "' onclick='parentMenu(id)' id='" +
+            idMenuLevel_1 +
+            "'' name='menuAccesss' " +
+            cek_1 +
+            "></span></a>\
+                                                                      <ul>";
           for (k in sublevel_1) {
-            const captionlevel_2 = sublevel_1[k]["menu_translations"][0]["translation"]
-            const idMenuLevel_2 = sublevel_1[k]["id_menu"]
-            const parent_2 = sublevel_1[k]["parent_id"]
-            const sublevel_2 = sublevel_1[k]["subCategories"]
-            const status_2 = sublevel_1[k]["status"]
-            const page_2 = sublevel_1[k]["page"]
-            const icon_2 = page_2 === "" ? "<span><i class='fa fa-plus-square'></i></span>" : "";
+            const captionlevel_2 =
+              sublevel_1[k]["menu_translations"][0]["translation"];
+            const idMenuLevel_2 = sublevel_1[k]["id_menu"];
+            const parent_2 = sublevel_1[k]["parent_id"];
+            const sublevel_2 = sublevel_1[k]["subCategories"];
+            const status_2 = sublevel_1[k]["status"];
+            const page_2 = sublevel_1[k]["page"];
+            const icon_2 =
+              page_2 === ""
+                ? "<span><i class='fa fa-plus-square'></i></span>"
+                : "";
             if (status_2 == "1") {
-              cek_2 = "checked"
+              cek_2 = "checked";
             } else {
-              cek_2 = ""
+              cek_2 = "";
             }
-            detailMenu += "\
-                                                                          <li class='parent_li'>"+ icon_2 + "<a><span class='fw-light text-dark text-uppercase'>" + captionlevel_2 + " <input class='form-check-input' type='checkbox' value='" + idMenuLevel_2 + "' parentid='" + parent_2 + "' onclick='parentMenu(id)' id='" + idMenuLevel_2 + "'' name='menuAccesss' " + cek_2 + "></span></a>\
-                                                                          <ul>"
+            detailMenu +=
+              "\
+                                                                          <li class='parent_li'>" +
+              icon_2 +
+              "<a><span class='fw-light text-dark text-uppercase'>" +
+              captionlevel_2 +
+              " <input class='form-check-input' type='checkbox' value='" +
+              idMenuLevel_2 +
+              "' parentid='" +
+              parent_2 +
+              "' onclick='parentMenu(id)' id='" +
+              idMenuLevel_2 +
+              "'' name='menuAccesss' " +
+              cek_2 +
+              "></span></a>\
+                                                                          <ul>";
             for (l in sublevel_2) {
-              const captionlevel_3 = sublevel_2[l]["menu_translations"][0]["translation"]
-              const idMenuLevel_3 = sublevel_2[l]["id_menu"]
-              const parent_3 = sublevel_2[l]["parent_id"]
-              const sublevel_3 = sublevel_2[l]["subCategories"]
-              const status_3 = sublevel_2[l]["status"]
-              const page_3 = sublevel_2[l]["page"]
-              const icon_3 = page_3 === "" ? "<span><i class='fa fa-plus-square'></i></span>" : "";
+              const captionlevel_3 =
+                sublevel_2[l]["menu_translations"][0]["translation"];
+              const idMenuLevel_3 = sublevel_2[l]["id_menu"];
+              const parent_3 = sublevel_2[l]["parent_id"];
+              const sublevel_3 = sublevel_2[l]["subCategories"];
+              const status_3 = sublevel_2[l]["status"];
+              const page_3 = sublevel_2[l]["page"];
+              const icon_3 =
+                page_3 === ""
+                  ? "<span><i class='fa fa-plus-square'></i></span>"
+                  : "";
               if (status_3 == "1") {
-                cek_3 = "checked"
+                cek_3 = "checked";
               } else {
-                cek_3 = ""
+                cek_3 = "";
               }
-              detailMenu += "\
-                                                                              <li class='parent_li'>"+ icon_3 + "<a><span class='fw-light text-dark text-uppercase'>" + captionlevel_3 + " <input class='form-check-input' type='checkbox' value='" + idMenuLevel_3 + "'  parentid='" + parent_3 + "' onclick='parentMenu(id)' id='" + idMenuLevel_3 + "'' name='menuAccesss' " + cek_3 + "></span></a>\
-                                                                                  <ul>"
+              detailMenu +=
+                "\
+                                                                              <li class='parent_li'>" +
+                icon_3 +
+                "<a><span class='fw-light text-dark text-uppercase'>" +
+                captionlevel_3 +
+                " <input class='form-check-input' type='checkbox' value='" +
+                idMenuLevel_3 +
+                "'  parentid='" +
+                parent_3 +
+                "' onclick='parentMenu(id)' id='" +
+                idMenuLevel_3 +
+                "'' name='menuAccesss' " +
+                cek_3 +
+                "></span></a>\
+                                                                                  <ul>";
               for (m in sublevel_3) {
-                const captionlevel_4 = sublevel_3[m]["menu_translations"][0]["translation"]
-                const idMenuLevel_4 = sublevel_3[m]["id_menu"]
-                const parent_4 = sublevel_3[m]["parent_id"]
-                const status_4 = sublevel_3[m]["status"]
+                const captionlevel_4 =
+                  sublevel_3[m]["menu_translations"][0]["translation"];
+                const idMenuLevel_4 = sublevel_3[m]["id_menu"];
+                const parent_4 = sublevel_3[m]["parent_id"];
+                const status_4 = sublevel_3[m]["status"];
                 if (status_4 == "1") {
-                  cek_4 = "checked"
+                  cek_4 = "checked";
                 } else {
-                  cek_4 = ""
+                  cek_4 = "";
                 }
-                detailMenu += "\
-                                                                                                        <li class='parent_li'><a><span class='fw-light text-dark text-uppercase'>" + captionlevel_4 + " <input class='form-check-input' type='checkbox' value='" + idMenuLevel_4 + "' parentid='" + parent_4 + "' onclick='parentMenu(id)' id='" + idMenuLevel_4 + "'' name='menuAccesss' " + cek_4 + "></span></a>"
+                detailMenu +=
+                  "\
+                                                                                                        <li class='parent_li'><a><span class='fw-light text-dark text-uppercase'>" +
+                  captionlevel_4 +
+                  " <input class='form-check-input' type='checkbox' value='" +
+                  idMenuLevel_4 +
+                  "' parentid='" +
+                  parent_4 +
+                  "' onclick='parentMenu(id)' id='" +
+                  idMenuLevel_4 +
+                  "'' name='menuAccesss' " +
+                  cek_4 +
+                  "></span></a>";
               }
 
-              detailMenu += "\
+              detailMenu +=
+                "\
                                                                                                           </ul>\
-                                                                                                        </li>"
+                                                                                                        </li>";
             }
-            detailMenu += "\
+            detailMenu +=
+              "\
                                                                                                           </ul>\
-                                                                                                        </li>"
+                                                                                                        </li>";
           }
-          detailMenu += "\
+          detailMenu +=
+            "\
                                                                   </ul>\
-                                                          </li>"
+                                                          </li>";
         }
-        detailMenu += "\
+        detailMenu +=
+          "\
                                                           </ul>\
                                                       </li>\
-                                                  </ul>"
+                                                  </ul>";
 
-        await scriptTree()
+        await scriptTree();
         document.getElementById("treeAccess").innerHTML = detailMenu;
       } else {
         message = response["message"];
-        Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: message });
+        Dashmix.helpers("jq-notify", {
+          type: "danger",
+          z_index: 2000,
+          message: message,
+        });
         setTimeout(function () {
           window.location.href = "/company";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "Data failed";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+    }
+    if (this.status == 401) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+    }
+    if (this.status == 500) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
@@ -589,12 +774,12 @@ function scriptTree() {
     });
 
     setTimeout(function () {
-      document.getElementById("rowAccess").hidden = false
+      document.getElementById("rowAccess").hidden = false;
     }, 1000);
   });
 }
 async function updateAccess() {
-  const username = document.getElementById("selectUsernameAccess").value
+  const username = document.getElementById("selectUsernameAccess").value;
   const language = await JSON.parse(getCookie("languageLM"));
   const dataLogin = await JSON.parse(getCookie("dataLogin"));
   const usernameLogin = dataLogin["username"];
@@ -603,8 +788,13 @@ async function updateAccess() {
     userAccess.push($(this).val());
   });
   if (userAccess == "") {
-    Dashmix.helpers('jq-notify', { type: 'danger', z_index: 2000, icon: 'fa fa-exclamation me-1', message: select_access });
-    return false
+    Dashmix.helpers("jq-notify", {
+      type: "danger",
+      z_index: 2000,
+      icon: "fa fa-exclamation me-1",
+      message: select_access,
+    });
+    return false;
   }
   var xhr = new XMLHttpRequest();
   var url = mainUrl + "users/update/authentication";
@@ -612,7 +802,9 @@ async function updateAccess() {
     document.getElementById("loadAccess").innerHTML =
       "<button class='btn btn-primary shadow' type='button' disabled>\n\
           <span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>\n\
-          "+ loading + "...\n\
+          " +
+      loading +
+      "...\n\
         </button>";
   };
   xhr.onerror = function () {
@@ -623,23 +815,25 @@ async function updateAccess() {
       message: overload,
     });
     setTimeout(async function () {
-      await keluar()
+      await keluar();
     }, 3000);
   };
-  var menuAcces = []
+  var menuAcces = [];
   for (i = 0; i < userAccess.length; i++) {
-    userprivilege_POST = JSON.parse('{"userprivilege_POST":' + userAccess[i] + '}')
-    username_POST = JSON.parse('{"username_POST":"' + username + '"}')
+    userprivilege_POST = JSON.parse(
+      '{"userprivilege_POST":' + userAccess[i] + "}",
+    );
+    username_POST = JSON.parse('{"username_POST":"' + username + '"}');
     $.extend(userprivilege_POST, username_POST);
-    menuAcces.push(userprivilege_POST)
+    menuAcces.push(userprivilege_POST);
   }
-  const languageData = JSON.parse('{"language_POST":"' + language + '"}')
-  const usernameData = JSON.parse('{"username_POST":"' + usernameLogin + '"}')
+  const languageData = JSON.parse('{"language_POST":"' + language + '"}');
+  const usernameData = JSON.parse('{"username_POST":"' + usernameLogin + '"}');
   var dataMenuAccess = {
     dataAuth: menuAcces,
     dataLanguage: languageData,
     dataUsername: usernameData,
-  }
+  };
   var data = JSON.stringify(dataMenuAccess);
   xhr.onloadend = function () {
     if (this.readyState == 4 && this.status == 200) {
@@ -667,19 +861,34 @@ async function updateAccess() {
           window.location.href = "/users";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "Data failed";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+    }
+    if (this.status == 401) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+    }
+    if (this.status == 500) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
@@ -691,12 +900,21 @@ async function updateAccess() {
   return false;
 }
 function headersMenuAccess(param, cancel, done) {
-  let content = "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" + kapital(cancel) + "</a> ";
+  let content =
+    "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" +
+    kapital(cancel) +
+    "</a> ";
 
   if (param == "edit") {
-    content += "<button type='submit' onclick='updateAccess()' class='btn btn-primary'>" + kapital(done) + "</button>";
+    content +=
+      "<button type='submit' onclick='updateAccess()' class='btn btn-primary'>" +
+      kapital(done) +
+      "</button>";
   } else {
-    content += "<button type='submit' onclick='updateCopyAccess()' class='btn btn-primary'>" + kapital(done) + "</button>";
+    content +=
+      "<button type='submit' onclick='updateCopyAccess()' class='btn btn-primary'>" +
+      kapital(done) +
+      "</button>";
   }
 
   document.getElementById("loadAccess").innerHTML = content;
@@ -709,24 +927,24 @@ async function updateCopyAccess() {
   if (!token) {
     token = await getAccessToken();
   }
-  const target = document.getElementById("selectUsernameAccess").value
-  const source = document.getElementById("selectUsernameCopy").value
+  const target = document.getElementById("selectUsernameAccess").value;
+  const source = document.getElementById("selectUsernameCopy").value;
   !(function () {
     class e {
       static initValidation() {
-        Dashmix.helpers("jq-validation"),
+        (Dashmix.helpers("jq-validation"),
           jQuery("#formAccess").validate({
             ignore: [],
             rules: {
-              "selectUsernameCopy": { required: !0 },
+              selectUsernameCopy: { required: !0 },
             },
             messages: {
-              "selectUsernameCopy": required,
+              selectUsernameCopy: required,
             },
           }),
           jQuery(".js-select2").on("change", (e) => {
             jQuery(e.currentTarget).valid();
-          });
+          }));
         jQuery(".js-flatpickr").on("change", (e) => {
           jQuery(e.currentTarget).valid();
         });
@@ -746,7 +964,9 @@ async function updateCopyAccess() {
     document.getElementById("loadAccess").innerHTML =
       "<button class='btn btn-hero btn-primary shadow' type='button' disabled>\n\
           <span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>\n\
-          "+ loading + "...\n\
+          " +
+      loading +
+      "...\n\
         </button>";
   };
   xhr.onerror = function () {
@@ -757,18 +977,16 @@ async function updateCopyAccess() {
       message: overload,
     });
     setTimeout(async function () {
-      await keluar()
+      await keluar();
     }, 3000);
   };
 
-  var data = JSON.stringify(
-    {
-      language_POST: language,
-      target_POST: target,
-      source_POST: source,
-      username_POST: username
-    }
-  );
+  var data = JSON.stringify({
+    language_POST: language,
+    target_POST: target,
+    source_POST: source,
+    username_POST: username,
+  });
   xhr.onloadend = function () {
     if (this.readyState == 4 && this.status == 200) {
       var response = JSON.parse(xhr.response);
@@ -795,19 +1013,34 @@ async function updateCopyAccess() {
           window.location.href = "/users";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "Data failed";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+    }
+    if (this.status == 401) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+    }
+    if (this.status == 500) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
@@ -822,19 +1055,26 @@ async function updateCopyAccess() {
 async function showModalUpdateMobileAccess(id) {
   let token = await JSON.parse(getCookie("dataToken"));
   if (token == null) {
-    await getAccessToken()
+    await getAccessToken();
     if (token == null) {
       return;
     }
-    var myModal = new bootstrap.Modal(document.getElementById("modalUsersAccess"), { keyboard: false });
+    var myModal = new bootstrap.Modal(
+      document.getElementById("modalUsersAccess"),
+      { keyboard: false },
+    );
     myModal.toggle();
   } else {
-    var myModal = new bootstrap.Modal(document.getElementById("modalUsersAccess"), { keyboard: false });
+    var myModal = new bootstrap.Modal(
+      document.getElementById("modalUsersAccess"),
+      { keyboard: false },
+    );
     myModal.toggle();
   }
-  document.getElementById("titleUsersAccess").innerHTML = mobilemenuaccess
-  document.getElementById("tabList").innerHTML = ""
-  document.getElementById("tabList").innerHTML = `  <ul class="nav nav-tabs nav-tabs-alt"  role="tablist">
+  document.getElementById("titleUsersAccess").innerHTML = mobilemenuaccess;
+  document.getElementById("tabList").innerHTML = "";
+  document.getElementById("tabList").innerHTML =
+    `  <ul class="nav nav-tabs nav-tabs-alt"  role="tablist">
                                 <li class="nav-item">
                                     <a class="nav-link space-x-1 active" onclick="headersMenuAccessMobile('edit',cancel,done)"
                                         data-bs-toggle="tab" data-bs-target="#account-profile" role="tab"
@@ -885,13 +1125,20 @@ async function showModalUpdateMobileAccess(id) {
                                         </div>
                                     </div>
                                 </div>
-                            </div>`
-  const username = document.getElementById("selectUsernameAccess").value = id
-  await selectUsernameMobile()
-  document.getElementById("loadAccess").innerHTML = "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" + kapital(cancel) + "</a> <button type='submit' id='" + id + "' onclick='updateAccessMobile(id)' class='btn btn-primary'>" + kapital(done) + "</button>"
+                            </div>`;
+  const username = (document.getElementById("selectUsernameAccess").value = id);
+  await selectUsernameMobile();
+  document.getElementById("loadAccess").innerHTML =
+    "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" +
+    kapital(cancel) +
+    "</a> <button type='submit' id='" +
+    id +
+    "' onclick='updateAccessMobile(id)' class='btn btn-primary'>" +
+    kapital(done) +
+    "</button>";
   let language = await JSON.parse(getCookie("languageLM"));
   var xhr = new XMLHttpRequest();
-  var url = mainUrl + "users/authenticationmobile"
+  var url = mainUrl + "users/authenticationmobile";
   xhr.onerror = function () {
     Dashmix.helpers("jq-notify", {
       type: "danger",
@@ -900,35 +1147,35 @@ async function showModalUpdateMobileAccess(id) {
       message: overload,
     });
     setTimeout(async function () {
-      await keluar()
+      await keluar();
     }, 3000);
   };
   var data = JSON.stringify({
     language_POST: language,
-    username_POST: username
+    username_POST: username,
   });
   xhr.onloadend = async function () {
     if (this.readyState == 4 && this.status == 200) {
       var response = await JSON.parse(xhr.response);
       if (response["success"] == true) {
-        var responseData = response["data"]
-        dataAuth = responseData['dataAuth']
-        dataMenu = responseData['dataMenu']
-        var arrUserMenu = []
-        var arrMenu = []
+        var responseData = response["data"];
+        dataAuth = responseData["dataAuth"];
+        dataMenu = responseData["dataMenu"];
+        var arrUserMenu = [];
+        var arrMenu = [];
         for (i = 0; i < dataAuth.length; i++) {
-          dataAuthUser = dataAuth[i]['menu_mobile']
-          statusUser = JSON.parse('{"status": 1}')
+          dataAuthUser = dataAuth[i]["menu_mobile"];
+          statusUser = JSON.parse('{"status": 1}');
           $.extend(dataAuthUser, statusUser);
           arrUserMenu.push(dataAuthUser);
         }
         for (i = 0; i < dataMenu.length; i++) {
-          dataMenuUser = dataMenu[i]
-          statusMenu = JSON.parse('{"status": 0}')
+          dataMenuUser = dataMenu[i];
+          statusMenu = JSON.parse('{"status": 0}');
           $.extend(dataMenuUser, statusMenu);
           arrMenu.push(dataMenuUser);
         }
-        categories = arrMenu.concat(arrUserMenu)
+        categories = arrMenu.concat(arrUserMenu);
         // let sortedcategories = categories.sort((c1, c2) => (c1.id_menu > c2.id_menu) ? 1 : (c1.id_menu < c2.id_menu) ? -1 : 0);
         let sortedcategories = categories.sort((c1, c2) => {
           if (c1.level === c2.level) {
@@ -937,120 +1184,214 @@ async function showModalUpdateMobileAccess(id) {
             return c1.level - c2.level;
           }
         });
-        sortedcategories.filter((c) => c.parent_id).forEach((c) => {
-          const parent = sortedcategories.find((p) => p.id_menu === c.parent_id);
-          parent.subCategories = parent.subCategories || [];
-          parent.subCategories.push(c);
-        });
+        sortedcategories
+          .filter((c) => c.parent_id)
+          .forEach((c) => {
+            const parent = sortedcategories.find(
+              (p) => p.id_menu === c.parent_id,
+            );
+            parent.subCategories = parent.subCategories || [];
+            parent.subCategories.push(c);
+          });
         sortedcategories = sortedcategories.filter((c) => !c.parent_id);
-        detailMenu = "<div class='space-x-1 text-start mb-3'>\
-                         <button type='button' class='btn btn-outline-secondary fw-light text-dark text-uppercase' id='expandAll'>"+ expand_all + "</button>\
-                       </div>"
-        detailMenu += "<ul>\
+        detailMenu =
+          "<div class='space-x-1 text-start mb-3'>\
+                         <button type='button' class='btn btn-outline-secondary fw-light text-dark text-uppercase' id='expandAll'>" +
+          expand_all +
+          "</button>\
+                       </div>";
+        detailMenu +=
+          "<ul>\
                                                       <li>\
-                                                          <a id='treeMainMenu'><span class='fw-light text-uppercase'>"+ mainmenu + "</span></a>\
-                                                              <ul>"
+                                                          <a id='treeMainMenu'><span class='fw-light text-uppercase'>" +
+          mainmenu +
+          "</span></a>\
+                                                              <ul>";
         for (j in sortedcategories) {
-          const captionlevel_1 = sortedcategories[j]["menu_mobile_translations"][0]["translation"]
-          const idMenuLevel_1 = sortedcategories[j]["id_menu"]
-          const sublevel_1 = sortedcategories[j]["subCategories"]
-          const parent_1 = sortedcategories[j]["parent_id"]
-          const status_1 = sortedcategories[j]["status"]
-          const page_1 = sortedcategories[j]["page"]
-          const icon_1 = page_1 === "" ? "<span><i class='fa fa-plus-square'></i></span>" : "";
+          const captionlevel_1 =
+            sortedcategories[j]["menu_mobile_translations"][0]["translation"];
+          const idMenuLevel_1 = sortedcategories[j]["id_menu"];
+          const sublevel_1 = sortedcategories[j]["subCategories"];
+          const parent_1 = sortedcategories[j]["parent_id"];
+          const status_1 = sortedcategories[j]["status"];
+          const page_1 = sortedcategories[j]["page"];
+          const icon_1 =
+            page_1 === ""
+              ? "<span><i class='fa fa-plus-square'></i></span>"
+              : "";
           if (status_1 == "1") {
-            cek_1 = "checked"
+            cek_1 = "checked";
           } else {
-            cek_1 = ""
+            cek_1 = "";
           }
-          detailMenu += "\
-                                                                  <li>"+ icon_1 + "<a><span class='fw-light text-dark text-uppercase'>" + captionlevel_1 + " <input class='form-check-input' type='checkbox' value='" + idMenuLevel_1 + "' onclick='parentMenu(id)' id='" + idMenuLevel_1 + "'' name='menuAccesss' " + cek_1 + "></span></a>\
-                                                                      <ul>"
+          detailMenu +=
+            "\
+                                                                  <li>" +
+            icon_1 +
+            "<a><span class='fw-light text-dark text-uppercase'>" +
+            captionlevel_1 +
+            " <input class='form-check-input' type='checkbox' value='" +
+            idMenuLevel_1 +
+            "' onclick='parentMenu(id)' id='" +
+            idMenuLevel_1 +
+            "'' name='menuAccesss' " +
+            cek_1 +
+            "></span></a>\
+                                                                      <ul>";
           for (k in sublevel_1) {
-            const captionlevel_2 = sublevel_1[k]["menu_mobile_translations"][0]["translation"]
-            const idMenuLevel_2 = sublevel_1[k]["id_menu"]
-            const parent_2 = sublevel_1[k]["parent_id"]
-            const sublevel_2 = sublevel_1[k]["subCategories"]
-            const status_2 = sublevel_1[k]["status"]
-            const page_2 = sublevel_1[k]["page"]
-            const icon_2 = page_2 === "" ? "<span><i class='fa fa-plus-square'></i></span>" : "";
+            const captionlevel_2 =
+              sublevel_1[k]["menu_mobile_translations"][0]["translation"];
+            const idMenuLevel_2 = sublevel_1[k]["id_menu"];
+            const parent_2 = sublevel_1[k]["parent_id"];
+            const sublevel_2 = sublevel_1[k]["subCategories"];
+            const status_2 = sublevel_1[k]["status"];
+            const page_2 = sublevel_1[k]["page"];
+            const icon_2 =
+              page_2 === ""
+                ? "<span><i class='fa fa-plus-square'></i></span>"
+                : "";
             if (status_2 == "1") {
-              cek_2 = "checked"
+              cek_2 = "checked";
             } else {
-              cek_2 = ""
+              cek_2 = "";
             }
-            detailMenu += "\
-                                                                          <li class='parent_li'>"+ icon_2 + "<a><span class='fw-light text-dark text-uppercase'>" + captionlevel_2 + " <input class='form-check-input' type='checkbox' value='" + idMenuLevel_2 + "' parentid='" + parent_2 + "' onclick='parentMenu(id)' id='" + idMenuLevel_2 + "'' name='menuAccesss' " + cek_2 + "></span></a>\
-                                                                          <ul>"
+            detailMenu +=
+              "\
+                                                                          <li class='parent_li'>" +
+              icon_2 +
+              "<a><span class='fw-light text-dark text-uppercase'>" +
+              captionlevel_2 +
+              " <input class='form-check-input' type='checkbox' value='" +
+              idMenuLevel_2 +
+              "' parentid='" +
+              parent_2 +
+              "' onclick='parentMenu(id)' id='" +
+              idMenuLevel_2 +
+              "'' name='menuAccesss' " +
+              cek_2 +
+              "></span></a>\
+                                                                          <ul>";
             for (l in sublevel_2) {
-              const captionlevel_3 = sublevel_2[l]["menu_mobile_translations"][0]["translation"]
-              const idMenuLevel_3 = sublevel_2[l]["id_menu"]
-              const parent_3 = sublevel_2[l]["parent_id"]
-              const sublevel_3 = sublevel_2[l]["subCategories"]
-              const status_3 = sublevel_2[l]["status"]
-              const page_3 = sublevel_2[l]["page"]
-              const icon_3 = page_3 === "" ? "<span><i class='fa fa-plus-square'></i></span>" : "";
+              const captionlevel_3 =
+                sublevel_2[l]["menu_mobile_translations"][0]["translation"];
+              const idMenuLevel_3 = sublevel_2[l]["id_menu"];
+              const parent_3 = sublevel_2[l]["parent_id"];
+              const sublevel_3 = sublevel_2[l]["subCategories"];
+              const status_3 = sublevel_2[l]["status"];
+              const page_3 = sublevel_2[l]["page"];
+              const icon_3 =
+                page_3 === ""
+                  ? "<span><i class='fa fa-plus-square'></i></span>"
+                  : "";
               if (status_3 == "1") {
-                cek_3 = "checked"
+                cek_3 = "checked";
               } else {
-                cek_3 = ""
+                cek_3 = "";
               }
-              detailMenu += "\
-                                                                              <li class='parent_li'>"+ icon_3 + "<a><span class='fw-light text-dark text-uppercase'>" + captionlevel_3 + " <input class='form-check-input' type='checkbox' value='" + idMenuLevel_3 + "'  parentid='" + parent_3 + "' onclick='parentMenu(id)' id='" + idMenuLevel_3 + "'' name='menuAccesss' " + cek_3 + "></span></a>\
-                                                                                  <ul>"
+              detailMenu +=
+                "\
+                                                                              <li class='parent_li'>" +
+                icon_3 +
+                "<a><span class='fw-light text-dark text-uppercase'>" +
+                captionlevel_3 +
+                " <input class='form-check-input' type='checkbox' value='" +
+                idMenuLevel_3 +
+                "'  parentid='" +
+                parent_3 +
+                "' onclick='parentMenu(id)' id='" +
+                idMenuLevel_3 +
+                "'' name='menuAccesss' " +
+                cek_3 +
+                "></span></a>\
+                                                                                  <ul>";
               for (m in sublevel_3) {
-                const captionlevel_4 = sublevel_3[m]["menu_mobile_translations"][0]["translation"]
-                const idMenuLevel_4 = sublevel_3[m]["id_menu"]
-                const parent_4 = sublevel_3[m]["parent_id"]
-                const status_4 = sublevel_3[m]["status"]
+                const captionlevel_4 =
+                  sublevel_3[m]["menu_mobile_translations"][0]["translation"];
+                const idMenuLevel_4 = sublevel_3[m]["id_menu"];
+                const parent_4 = sublevel_3[m]["parent_id"];
+                const status_4 = sublevel_3[m]["status"];
                 if (status_4 == "1") {
-                  cek_4 = "checked"
+                  cek_4 = "checked";
                 } else {
-                  cek_4 = ""
+                  cek_4 = "";
                 }
-                detailMenu += "\
-                                                                                                        <li class='parent_li'><a><span class='fw-light text-dark text-uppercase'>" + captionlevel_4 + " <input class='form-check-input' type='checkbox' value='" + idMenuLevel_4 + "' parentid='" + parent_4 + "' onclick='parentMenu(id)' id='" + idMenuLevel_4 + "'' name='menuAccesss' " + cek_4 + "></span></a>"
+                detailMenu +=
+                  "\
+                                                                                                        <li class='parent_li'><a><span class='fw-light text-dark text-uppercase'>" +
+                  captionlevel_4 +
+                  " <input class='form-check-input' type='checkbox' value='" +
+                  idMenuLevel_4 +
+                  "' parentid='" +
+                  parent_4 +
+                  "' onclick='parentMenu(id)' id='" +
+                  idMenuLevel_4 +
+                  "'' name='menuAccesss' " +
+                  cek_4 +
+                  "></span></a>";
               }
 
-              detailMenu += "\
+              detailMenu +=
+                "\
                                                                                                           </ul>\
-                                                                                                        </li>"
+                                                                                                        </li>";
             }
-            detailMenu += "\
+            detailMenu +=
+              "\
                                                                                                           </ul>\
-                                                                                                        </li>"
+                                                                                                        </li>";
           }
-          detailMenu += "\
+          detailMenu +=
+            "\
                                                                   </ul>\
-                                                          </li>"
+                                                          </li>";
         }
-        detailMenu += "\
+        detailMenu +=
+          "\
                                                           </ul>\
                                                       </li>\
-                                                  </ul>"
+                                                  </ul>";
 
-        await scriptTree()
+        await scriptTree();
         document.getElementById("treeAccess").innerHTML = detailMenu;
       } else {
         message = response["message"];
-        Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: message });
+        Dashmix.helpers("jq-notify", {
+          type: "danger",
+          z_index: 2000,
+          message: message,
+        });
         setTimeout(function () {
           window.location.href = "/company";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "Data failed";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+    }
+    if (this.status == 401) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+    }
+    if (this.status == 500) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
@@ -1063,7 +1404,7 @@ async function showModalUpdateMobileAccess(id) {
   return false;
 }
 async function updateAccessMobile() {
-  const username = document.getElementById("selectUsernameAccess").value
+  const username = document.getElementById("selectUsernameAccess").value;
   const language = await JSON.parse(getCookie("languageLM"));
   const dataLogin = await JSON.parse(getCookie("dataLogin"));
   const usernameLogin = dataLogin["username"];
@@ -1076,8 +1417,13 @@ async function updateAccessMobile() {
     userAccess.push($(this).val());
   });
   if (userAccess == "") {
-    Dashmix.helpers('jq-notify', { type: 'danger', z_index: 2000, icon: 'fa fa-exclamation me-1', message: select_access });
-    return false
+    Dashmix.helpers("jq-notify", {
+      type: "danger",
+      z_index: 2000,
+      icon: "fa fa-exclamation me-1",
+      message: select_access,
+    });
+    return false;
   }
   var xhr = new XMLHttpRequest();
   var url = mainUrl + "users/update/authenticationmobile";
@@ -1085,7 +1431,9 @@ async function updateAccessMobile() {
     document.getElementById("loadAccess").innerHTML =
       "<button class='btn btn-primary shadow' type='button' disabled>\n\
           <span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>\n\
-          "+ loading + "...\n\
+          " +
+      loading +
+      "...\n\
         </button>";
   };
   xhr.onerror = function () {
@@ -1096,23 +1444,25 @@ async function updateAccessMobile() {
       message: overload,
     });
     setTimeout(async function () {
-      await keluar()
+      await keluar();
     }, 3000);
   };
-  var menuAcces = []
+  var menuAcces = [];
   for (i = 0; i < userAccess.length; i++) {
-    userprivilege_POST = JSON.parse('{"userprivilege_POST":' + userAccess[i] + '}')
-    username_POST = JSON.parse('{"username_POST":"' + username + '"}')
+    userprivilege_POST = JSON.parse(
+      '{"userprivilege_POST":' + userAccess[i] + "}",
+    );
+    username_POST = JSON.parse('{"username_POST":"' + username + '"}');
     $.extend(userprivilege_POST, username_POST);
-    menuAcces.push(userprivilege_POST)
+    menuAcces.push(userprivilege_POST);
   }
-  const languageData = JSON.parse('{"language_POST":"' + language + '"}')
-  const usernameData = JSON.parse('{"username_POST":"' + usernameLogin + '"}')
+  const languageData = JSON.parse('{"language_POST":"' + language + '"}');
+  const usernameData = JSON.parse('{"username_POST":"' + usernameLogin + '"}');
   var dataMenuAccess = {
     dataAuth: menuAcces,
     dataLanguage: languageData,
     dataUsername: usernameData,
-  }
+  };
   var data = JSON.stringify(dataMenuAccess);
   xhr.onloadend = function () {
     if (this.readyState == 4 && this.status == 200) {
@@ -1140,19 +1490,34 @@ async function updateAccessMobile() {
           window.location.href = "/users";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "Data failed";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+    }
+    if (this.status == 401) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+    }
+    if (this.status == 500) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
@@ -1165,12 +1530,21 @@ async function updateAccessMobile() {
   return false;
 }
 function headersMenuAccessMobile(param, cancel, done) {
-  let content = "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" + kapital(cancel) + "</a> ";
+  let content =
+    "<a id='cancelBtn' onclick='closeModal()' class='btn btn-danger'>" +
+    kapital(cancel) +
+    "</a> ";
 
   if (param == "edit") {
-    content += "<button type='submit' onclick='updateAccessMobile()' class='btn btn-primary'>" + kapital(done) + "</button>";
+    content +=
+      "<button type='submit' onclick='updateAccessMobile()' class='btn btn-primary'>" +
+      kapital(done) +
+      "</button>";
   } else {
-    content += "<button type='submit' onclick='updateCopyAccessMobile()' class='btn btn-primary'>" + kapital(done) + "</button>";
+    content +=
+      "<button type='submit' onclick='updateCopyAccessMobile()' class='btn btn-primary'>" +
+      kapital(done) +
+      "</button>";
   }
   document.getElementById("loadAccess").innerHTML = content;
 }
@@ -1182,24 +1556,24 @@ async function updateCopyAccessMobile() {
   if (!token) {
     token = await getAccessToken();
   }
-  const target = document.getElementById("selectUsernameAccess").value
-  const source = document.getElementById("selectUsernameCopy").value
+  const target = document.getElementById("selectUsernameAccess").value;
+  const source = document.getElementById("selectUsernameCopy").value;
   !(function () {
     class e {
       static initValidation() {
-        Dashmix.helpers("jq-validation"),
+        (Dashmix.helpers("jq-validation"),
           jQuery("#formAccess").validate({
             ignore: [],
             rules: {
-              "selectUsernameCopy": { required: !0 },
+              selectUsernameCopy: { required: !0 },
             },
             messages: {
-              "selectUsernameCopy": required,
+              selectUsernameCopy: required,
             },
           }),
           jQuery(".js-select2").on("change", (e) => {
             jQuery(e.currentTarget).valid();
-          });
+          }));
         jQuery(".js-flatpickr").on("change", (e) => {
           jQuery(e.currentTarget).valid();
         });
@@ -1219,7 +1593,9 @@ async function updateCopyAccessMobile() {
     document.getElementById("loadAccess").innerHTML =
       "<button class='btn btn-hero btn-primary shadow' type='button' disabled>\n\
           <span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>\n\
-          "+ loading + "...\n\
+          " +
+      loading +
+      "...\n\
         </button>";
   };
   xhr.onerror = function () {
@@ -1230,18 +1606,16 @@ async function updateCopyAccessMobile() {
       message: overload,
     });
     setTimeout(async function () {
-      await keluar()
+      await keluar();
     }, 3000);
   };
 
-  var data = JSON.stringify(
-    {
-      language_POST: language,
-      target_POST: target,
-      source_POST: source,
-      username_POST: username
-    }
-  );
+  var data = JSON.stringify({
+    language_POST: language,
+    target_POST: target,
+    source_POST: source,
+    username_POST: username,
+  });
   xhr.onloadend = function () {
     if (this.readyState == 4 && this.status == 200) {
       var response = JSON.parse(xhr.response);
@@ -1268,19 +1642,34 @@ async function updateCopyAccessMobile() {
           window.location.href = "/users";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "Data failed";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+    }
+    if (this.status == 401) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+    }
+    if (this.status == 500) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);

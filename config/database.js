@@ -1,5 +1,5 @@
 const { Sequelize } = require("sequelize");
-require('dotenv').config();
+require("dotenv").config();
 
 const sequelize = new Sequelize(
   process.env.DB_NAME,
@@ -9,16 +9,14 @@ const sequelize = new Sequelize(
     host: process.env.DB_HOST,
     dialect: process.env.DB_DIALECT,
     logging: process.env.NODE_ENV === "production" ? false : console.log,
-  }
+  },
 );
 
 try {
   sequelize.authenticate();
-  sequelize.sync(
-    {
-      alter: true
-    }
-  );
+  sequelize.sync({
+    alter: true,
+  });
   console.log("Connection has been established successfully.");
 } catch (error) {
   console.error("Unable to connect to the database:", error);

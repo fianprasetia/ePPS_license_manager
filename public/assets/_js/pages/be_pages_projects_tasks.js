@@ -5,9 +5,17 @@
  */
 
 // Helper variables
-let taskIdNext, tasks, taskForm, taskInput, taskInputVal,
-        taskList, taskListStarred, taskListCompleted,
-        taskBadge, taskBadgeStarred, taskBadgeCompleted;
+let taskIdNext,
+  tasks,
+  taskForm,
+  taskInput,
+  taskInputVal,
+  taskList,
+  taskListStarred,
+  taskListCompleted,
+  taskBadge,
+  taskBadgeStarred,
+  taskBadgeCompleted;
 
 class pageTasks {
   /*
@@ -18,17 +26,17 @@ class pageTasks {
     let self = this;
 
     // Set variables
-    tasks = jQuery('.js-tasks');
-    taskForm = jQuery('#js-task-form');
-    taskInput = jQuery('#js-task-input');
+    tasks = jQuery(".js-tasks");
+    taskForm = jQuery("#js-task-form");
+    taskInput = jQuery("#js-task-input");
 
-    taskList = jQuery('.js-task-list');
-    taskListStarred = jQuery('.js-task-list-starred');
-    taskListCompleted = jQuery('.js-task-list-completed');
+    taskList = jQuery(".js-task-list");
+    taskListStarred = jQuery(".js-task-list-starred");
+    taskListCompleted = jQuery(".js-task-list-completed");
 
-    taskBadge = jQuery('.js-task-badge');
-    taskBadgeStarred = jQuery('.js-task-badge-starred');
-    taskBadgeCompleted = jQuery('.js-task-badge-completed');
+    taskBadge = jQuery(".js-task-badge");
+    taskBadgeStarred = jQuery(".js-task-badge-starred");
+    taskBadgeCompleted = jQuery(".js-task-badge-completed");
 
     // Set your own next new task id based on your database setup
     taskIdNext = 10;
@@ -37,11 +45,11 @@ class pageTasks {
     this.badgesUpdate();
 
     // New task form submission
-    taskForm.on('submit', e => {
+    taskForm.on("submit", (e) => {
       e.preventDefault();
 
       // Get input value
-      taskInputVal = taskInput.prop('value');
+      taskInputVal = taskInput.prop("value");
 
       // Check if the user entered something
       if (taskInputVal) {
@@ -49,19 +57,19 @@ class pageTasks {
         self.taskAdd(taskInputVal);
 
         // Clear and focus input field
-        taskInput.prop('value', '').focus();
+        taskInput.prop("value", "").focus();
       }
     });
 
     // Task status update on checkbox click
     let stask, staskId;
 
-    tasks.on('click', '.js-task-status', e => {
-      stask = jQuery(e.currentTarget).closest('.js-task');
-      staskId = stask.data('task-id');
+    tasks.on("click", ".js-task-status", (e) => {
+      stask = jQuery(e.currentTarget).closest(".js-task");
+      staskId = stask.data("task-id");
 
       // Check task status and toggle it
-      if (stask.data('task-completed')) {
+      if (stask.data("task-completed")) {
         self.taskSetActive(staskId);
       } else {
         self.taskSetCompleted(staskId);
@@ -71,12 +79,12 @@ class pageTasks {
     // Task starred status update on star click
     let ftask, ftaskId;
 
-    tasks.on('click', '.js-task-star', e => {
-      ftask = jQuery(e.currentTarget).closest('.js-task');
-      ftaskId = ftask.data('task-id');
+    tasks.on("click", ".js-task-star", (e) => {
+      ftask = jQuery(e.currentTarget).closest(".js-task");
+      ftaskId = ftask.data("task-id");
 
       // Check task starred status and toggle it
-      if (ftask.data('task-starred')) {
+      if (ftask.data("task-starred")) {
         self.taskStarRemove(ftaskId);
       } else {
         self.taskStarAdd(ftaskId);
@@ -84,9 +92,9 @@ class pageTasks {
     });
 
     // Remove task on remove button click
-    tasks.on('click', '.js-task-remove', e => {
-      ftask = jQuery(e.currentTarget).closest('.js-task');
-      ftaskId = ftask.data('task-id');
+    tasks.on("click", ".js-task-remove", (e) => {
+      ftask = jQuery(e.currentTarget).closest(".js-task");
+      ftaskId = ftask.data("task-id");
 
       // Remove task
       self.taskRemove(ftaskId);
@@ -98,9 +106,9 @@ class pageTasks {
    *
    */
   static badgesUpdate() {
-    taskBadge.text(taskList.children().length || '');
-    taskBadgeStarred.text(taskListStarred.children().length || '');
-    taskBadgeCompleted.text(taskListCompleted.children().length || '');
+    taskBadge.text(taskList.children().length || "");
+    taskBadgeStarred.text(taskListStarred.children().length || "");
+    taskBadgeCompleted.text(taskListCompleted.children().length || "");
   }
 
   /*
@@ -120,7 +128,7 @@ class pageTasks {
               </div>
             </td>
             <td class="js-task-content fw-semibold ps-0">
-              ${jQuery('<span />').text(taskContent).html()}
+              ${jQuery("<span />").text(taskContent).html()}
             </td>
             <td class="text-end" style="width: 100px;">
               <button type="button" class="js-task-star btn btn-sm btn-link text-warning">
@@ -168,10 +176,10 @@ class pageTasks {
 
     // Check if exists and update accordignly the markup
     if (task.length > 0) {
-      task.data('task-starred', true);
-      task.find('.js-task-star > i').toggleClass('fa far');
+      task.data("task-starred", true);
+      task.find(".js-task-star > i").toggleClass("fa far");
 
-      if (!task.data('task-completed')) {
+      if (!task.data("task-completed")) {
         task.prependTo(taskListStarred);
       }
 
@@ -192,10 +200,10 @@ class pageTasks {
 
     // Check if exists and update accordignly the markup
     if (task.length > 0) {
-      task.data('task-starred', false);
-      task.find('.js-task-star > i').toggleClass('fa far');
+      task.data("task-starred", false);
+      task.find(".js-task-star > i").toggleClass("fa far");
 
-      if (!task.data('task-completed')) {
+      if (!task.data("task-completed")) {
         task.prependTo(taskList);
       }
 
@@ -216,12 +224,12 @@ class pageTasks {
 
     // Check if exists and update accordignly
     if (task.length > 0) {
-      task.data('task-completed', false);
-      task.find('.table').toggleClass('bg-body');
-      task.find('.js-task-status > input').prop('checked', false);
-      task.find('.js-task-content > del').contents().unwrap();
+      task.data("task-completed", false);
+      task.find(".table").toggleClass("bg-body");
+      task.find(".js-task-status > input").prop("checked", false);
+      task.find(".js-task-content > del").contents().unwrap();
 
-      if (task.data('task-starred')) {
+      if (task.data("task-starred")) {
         task.prependTo(taskListStarred);
       } else {
         task.prependTo(taskList);
@@ -244,10 +252,10 @@ class pageTasks {
 
     // Check if exists and update accordignly
     if (task.length > 0) {
-      task.data('task-completed', true);
-      task.find('.table').toggleClass('bg-body');
-      task.find('.js-task-status > input').prop('checked', true);
-      task.find('.js-task-content').wrapInner('<del></del>');
+      task.data("task-completed", true);
+      task.find(".table").toggleClass("bg-body");
+      task.find(".js-task-status > input").prop("checked", true);
+      task.find(".js-task-content").wrapInner("<del></del>");
       task.prependTo(taskListCompleted);
 
       // Update badges

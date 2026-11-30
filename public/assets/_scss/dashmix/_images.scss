@@ -40,30 +40,32 @@
   }
 
   &-thumb {
-    margin: .25rem;
-    box-shadow: 0 0 0 .25rem rgba(255,255,255,.3);
+    margin: 0.25rem;
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.3);
   }
 
   &.img-avatar-rounded {
-    border-radius: .25rem;
+    border-radius: 0.25rem;
   }
 }
 
 // Image Thumb
 .img-thumb {
-  padding: .375rem;
+  padding: 0.375rem;
   background-color: $white;
-  border-radius: .25rem;
+  border-radius: 0.25rem;
 }
 
 // Image Link
 .img-link {
   display: inline-block;
-  transition: transform .25s ease-out, opacity .25s ease-out;
+  transition:
+    transform 0.25s ease-out,
+    opacity 0.25s ease-out;
 
   &:hover {
     transform: scale(1.02);
-    opacity: .75;
+    opacity: 0.75;
   }
 
   &:active {

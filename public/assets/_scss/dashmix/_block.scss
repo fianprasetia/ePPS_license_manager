@@ -5,7 +5,9 @@
 .block {
   margin-bottom: $space-base;
   background-color: $white;
-  box-shadow: 0 1px 3px rgba(darken($body-bg-dark, 2.5%), .5), 0 1px 2px rgba(darken($body-bg-dark, 2.5%), .5);
+  box-shadow:
+    0 1px 3px rgba(darken($body-bg-dark, 2.5%), 0.5),
+    0 1px 2px rgba(darken($body-bg-dark, 2.5%), 0.5);
 
   & &,
   .content-side & {
@@ -18,8 +20,8 @@
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  padding: .75rem $space-block;
-  transition: opacity .25s ease-out;
+  padding: 0.75rem $space-block;
+  transition: opacity 0.25s ease-out;
 
   &.block-header-rtl {
     flex-direction: row-reverse;
@@ -48,32 +50,32 @@
   line-height: 1.75;
 
   small {
-    font-size: .875rem;
+    font-size: 0.875rem;
     line-height: 1.375rem;
     color: $gray-600;
   }
 }
 
 .block-content {
-  transition: opacity .25s ease-out;
+  transition: opacity 0.25s ease-out;
   @include content-layout($space-block, $space-block);
 
   &.block-content-sm {
-    padding-top: $space-block * .5;
+    padding-top: $space-block * 0.5;
 
     > .pull-t,
     > .pull-y,
     > .pull {
-      margin-top: -($space-block * .5);
+      margin-top: -($space-block * 0.5);
     }
 
     &.block-content-full {
-      padding-bottom: $space-block * .5;
+      padding-bottom: $space-block * 0.5;
 
       > .pull-b,
       > .pull-y,
       > .pull {
-        margin-bottom: -($space-block * .5);
+        margin-bottom: -($space-block * 0.5);
       }
     }
   }
@@ -129,10 +131,10 @@
     background-color: $primary;
 
     > .block-title {
-      color: rgba($white, .9);
+      color: rgba($white, 0.9);
 
       small {
-        color: rgba($white, .7);
+        color: rgba($white, 0.7);
       }
     }
   }
@@ -168,7 +170,7 @@
       display: block;
       z-index: 9;
       content: " ";
-      background-color: rgba($white, .85);
+      background-color: rgba($white, 0.85);
     }
 
     &::after {
@@ -184,7 +186,7 @@
       font-size: 1.125rem;
       text-align: center;
       z-index: 10;
-      content: '\e09a';
+      content: "\e09a";
       animation: fa-spin 1.75s infinite linear;
       border-radius: 1.5rem;
     }
@@ -198,7 +200,7 @@
 
     &.block-mode-loading-dark {
       &::before {
-        background-color: rgba($black, .85);
+        background-color: rgba($black, 0.85);
       }
 
       &::after {
@@ -207,29 +209,29 @@
     }
 
     &.block-mode-loading-location::after {
-      content: '\e06e';
+      content: "\e06e";
     }
 
     &.block-mode-loading-energy::after {
-      content: '\e020';
+      content: "\e020";
     }
 
     &.block-mode-loading-refresh::after {
-      font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Pro';
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro";
       font-weight: 900;
-      content: '\f021';
+      content: "\f021";
     }
 
     &.block-mode-loading-sun::after {
-      font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Pro';
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro";
       font-weight: 900;
-      content: '\f185';
+      content: "\f185";
     }
 
     &.block-mode-loading-repeat::after {
-      font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Pro';
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro";
       font-weight: 900;
-      content: '\f01e';
+      content: "\f01e";
     }
   }
 
@@ -260,13 +262,13 @@
 
   &.block-mode-pinned {
     position: fixed;
-    right: .75rem;
+    right: 0.75rem;
     bottom: 0;
     margin-bottom: 0 !important;
     width: 100%;
     max-width: 300px;
     z-index: $zindex-block-pinned;
-    box-shadow: 0 0 2rem rgba(0,0,0,.1);
+    box-shadow: 0 0 2rem rgba(0, 0, 0, 0.1);
 
     > .block-content {
       max-height: 250px;
@@ -284,11 +286,14 @@ a.block {
   display: block;
   color: $body-color;
   font-weight: normal;
-  transition: transform .15s ease-out, opacity .15s ease-out, box-shadow .15s ease-out;
+  transition:
+    transform 0.15s ease-out,
+    opacity 0.15s ease-out,
+    box-shadow 0.15s ease-out;
 
   &:hover {
     color: $body-color;
-    opacity: .65;
+    opacity: 0.65;
   }
 
   &:active {
@@ -308,13 +313,13 @@ a.block {
 
   &.block-link-pop {
     &:hover {
-      box-shadow: 0 .5rem 2rem darken($body-bg, 8%);
+      box-shadow: 0 0.5rem 2rem darken($body-bg, 8%);
       transform: translateY(-2px);
       opacity: 1;
     }
 
     &:active {
-      box-shadow: 0 .25rem .75rem darken($body-bg, 1%);
+      box-shadow: 0 0.25rem 0.75rem darken($body-bg, 1%);
       transform: translateY(0);
     }
   }
@@ -339,7 +344,7 @@ a.block {
   }
 
   &.block-fx-pop {
-    box-shadow: 0 .5rem 2rem darken($body-bg, 8%);
+    box-shadow: 0 0.5rem 2rem darken($body-bg, 8%);
     opacity: 1;
   }
 
@@ -360,7 +365,7 @@ a.block {
   padding-left: $space-block;
 
   .block-options-item {
-    padding: 0 .25rem;
+    padding: 0 0.25rem;
     line-height: 1.2;
 
     .block.block-themed & {
@@ -379,7 +384,7 @@ a.block {
 
   .block-options {
     position: absolute;
-    top: .875rem;
+    top: 0.875rem;
     right: $space-block;
 
     &.block-options-left {
@@ -393,7 +398,7 @@ a.block {
 
 .btn-block-option {
   display: inline-block;
-  padding: .375rem .25rem;
+  padding: 0.375rem 0.25rem;
   line-height: 1;
   color: $primary;
   background: none;
@@ -435,7 +440,7 @@ a.block {
 
   .block.block-themed & {
     color: $white;
-    opacity: .7;
+    opacity: 0.7;
 
     &:hover {
       color: $white;
@@ -458,7 +463,7 @@ a.block {
 
     &:active {
       color: $white;
-      opacity: .6;
+      opacity: 0.6;
     }
   }
 }

@@ -1,107 +1,111 @@
-require('dotenv').config();
+require("dotenv").config();
 const model = require("../models/index");
 const koneksi = require("../config/database");
 const messages = require("./message");
-const logger = require('morgan');
+const logger = require("morgan");
 const md5 = require("md5");
 const { Op } = require("sequelize");
 // const logger = require('./logger');
-const responseHelper = require('../helpers/responseHelper');
+const responseHelper = require("../helpers/responseHelper");
 
 const controller = {};
 
 controller.selectLogin = async function (req, res) {
-    const transaction = await koneksi.transaction();
-    try {
-        const {
-            language_POST: language,
-            password_POST: password,
-            username_POST: username,
-        } = req.body;
+  const transaction = await koneksi.transaction();
+  try {
+    const {
+      language_POST: language,
+      password_POST: password,
+      username_POST: username,
+    } = req.body;
 
-        const selectLoginData = await model.user_login.findAll({
-            include: [
-                {
-                    model: model.employee,
-                },
-            ],
-            where: {
-                [Op.and]: [
-                    { username: username },
-                    { password: md5(password) }
-                ],
-            },
-            transaction
-        });
+    const selectLoginData = await model.user_login.findAll({
+      include: [
+        {
+          model: model.employee,
+        },
+      ],
+      where: {
+        [Op.and]: [{ username: username }, { password: md5(password) }],
+      },
+      transaction,
+    });
 
-        if (selectLoginData.length === 0) {
-            await transaction.rollback();
-            return responseHelper.Unsuccessful(res, messages[language]?.accessFailed);
-        }
-
-        if (selectLoginData[0].status === 0) {
-            await transaction.rollback();
-            return responseHelper.Unsuccessful(res, messages[language]?.userStatus);
-        }
-
-        const change_password = selectLoginData[0].change_password;
-        if (change_password == 0) {
-            await transaction.rollback();
-            return responseHelper.Unsuccessful(res, messages[language]?.resetPassword, username);
-        }
-
-        // Query Authentication
-        const selectAuthenticationData = await model.authentication.findAll({
-            where: {
-                username: username
-            },
-            transaction
-        });
-
-        if (selectAuthenticationData.length === 0) {
-            await transaction.rollback();
-            return responseHelper.Unsuccessful(res, messages[language]?.userAccess);
-        }
-       
-        const arrIdMenu = selectAuthenticationData.map(auth => auth.id_menu);
-        const selectMenuData = await model.menu.findAll({
-            include: [
-                {
-                    model: model.menu_translations,
-                    attributes: ["translation"],
-                    where: {
-                        language_code: language
-                    },
-                }
-            ],
-            where: {
-                id_menu: arrIdMenu,
-            },
-            transaction,
-            order: [
-                ['parent_id', 'ASC'],
-                ['level', 'ASC'],
-                ['no_ordinal', 'ASC'],
-            ],
-        });
-
-        if (selectMenuData.length === 0) {
-            await transaction.rollback();
-            return responseHelper.Unsuccessful(res, messages[language]?.userAccess);
-        }
-
-        await transaction.commit();
-
-        const responseData = {
-            dataLogin: selectLoginData,
-            dataMenu: selectMenuData
-        };
-        return responseHelper.  success(res, messages[language]?.accessSuccess, responseData);
-
-    } catch (error) {
-        await transaction.rollback();
-        return responseHelper.error(res, error, "Terjadi kesalahan pada server");
+    if (selectLoginData.length === 0) {
+      await transaction.rollback();
+      return responseHelper.Unsuccessful(res, messages[language]?.accessFailed);
     }
+
+    if (selectLoginData[0].status === 0) {
+      await transaction.rollback();
+      return responseHelper.Unsuccessful(res, messages[language]?.userStatus);
+    }
+
+    const change_password = selectLoginData[0].change_password;
+    if (change_password == 0) {
+      await transaction.rollback();
+      return responseHelper.Unsuccessful(
+        res,
+        messages[language]?.resetPassword,
+        username,
+      );
+    }
+
+    // Query Authentication
+    const selectAuthenticationData = await model.authentication.findAll({
+      where: {
+        username: username,
+      },
+      transaction,
+    });
+
+    if (selectAuthenticationData.length === 0) {
+      await transaction.rollback();
+      return responseHelper.Unsuccessful(res, messages[language]?.userAccess);
+    }
+
+    const arrIdMenu = selectAuthenticationData.map((auth) => auth.id_menu);
+    const selectMenuData = await model.menu.findAll({
+      include: [
+        {
+          model: model.menu_translations,
+          attributes: ["translation"],
+          where: {
+            language_code: language,
+          },
+        },
+      ],
+      where: {
+        id_menu: arrIdMenu,
+      },
+      transaction,
+      order: [
+        ["parent_id", "ASC"],
+        ["level", "ASC"],
+        ["no_ordinal", "ASC"],
+      ],
+    });
+
+    if (selectMenuData.length === 0) {
+      await transaction.rollback();
+      return responseHelper.Unsuccessful(res, messages[language]?.userAccess);
+    }
+
+    await transaction.commit();
+
+    const responseData = {
+      dataLogin: selectLoginData,
+      dataMenu: selectMenuData,
+    };
+    return responseHelper.success(
+      res,
+      messages[language]?.accessSuccess,
+      responseData,
+    );
+  } catch (error) {
+    await transaction.rollback();
+    return responseHelper.error(res, error, "Terjadi kesalahan pada server");
+  }
 };
 
 // 2. UPDATE PASSWORD

@@ -3,7 +3,9 @@ async function showModalInsertMenu(id) {
   const level = element.getAttribute("leveladd");
   const parent = element.getAttribute("parentadd");
   await selectLanguage();
-  var myModal = new bootstrap.Modal(document.getElementById("modalMenu"), { keyboard: false });
+  var myModal = new bootstrap.Modal(document.getElementById("modalMenu"), {
+    keyboard: false,
+  });
   myModal.toggle();
   document.getElementById("level").value = level;
   document.getElementById("parent").value = id;
@@ -18,14 +20,14 @@ async function insertMenu() {
   !(function () {
     class e {
       static initValidation() {
-        Dashmix.helpers("jq-validation"), jQuery(".js-validation").validate(
-          {
+        (Dashmix.helpers("jq-validation"),
+          jQuery(".js-validation").validate({
             // ignore: [],
-          }
-        ), jQuery(".js-select2").on("change", e => {
-          jQuery(e.currentTarget).valid();
-        });
-        jQuery(".js-flatpickr").on("change", e => {
+          }),
+          jQuery(".js-select2").on("change", (e) => {
+            jQuery(e.currentTarget).valid();
+          }));
+        jQuery(".js-flatpickr").on("change", (e) => {
           jQuery(e.currentTarget).valid();
         });
       }
@@ -45,14 +47,14 @@ async function insertMenu() {
   const batch = document.getElementById("batch").value;
   const elements = document.getElementsByName("language[]");
   let valuesLanguage = [];
-  elements.forEach(element => {
+  elements.forEach((element) => {
     valuesLanguage.push(element.value);
   });
   var detail = [];
   var dataMenu = [];
   for (var i = 0; i < valuesLanguage.length; i++) {
     const languageData = JSON.parse(
-      '{"language_POST":"' + valuesLanguage[i] + '"}'
+      '{"language_POST":"' + valuesLanguage[i] + '"}',
     );
     $.extend(languageData);
     detail.push(languageData);
@@ -64,9 +66,18 @@ async function insertMenu() {
   const urlMenu = JSON.parse('{"url_POST":"' + urlPage + '"}');
   const iconMenu = JSON.parse('{"icon_POST":"' + icon + '"}');
   const batchMenu = JSON.parse('{"batch_POST":' + batch + "}");
-  $.extend(levelMenu, usernameMenu, parentMenu, urlMenu, iconMenu, batchMenu, languageMenu, {
-    detail
-  });
+  $.extend(
+    levelMenu,
+    usernameMenu,
+    parentMenu,
+    urlMenu,
+    iconMenu,
+    batchMenu,
+    languageMenu,
+    {
+      detail,
+    },
+  );
   dataMenu.push(levelMenu);
   var xhr = new XMLHttpRequest();
   var url = mainUrl + "menu/insert";
@@ -84,7 +95,7 @@ async function insertMenu() {
       z_index: 2000,
       type: "danger",
       icon: "fa fa-exclamation me-1",
-      message: overload
+      message: overload,
     });
     setTimeout(function () {
       window.location.href = "/login";
@@ -101,7 +112,7 @@ async function insertMenu() {
           z_index: 2000,
           type: "success",
           icon: "fa fa-check me-1",
-          message: message
+          message: message,
         });
         setTimeout(function () {
           window.location.href = "/menu_directory";
@@ -112,7 +123,7 @@ async function insertMenu() {
           z_index: 2000,
           type: "danger",
           icon: "fa fa-times me-1",
-          message: message
+          message: message,
         });
         setTimeout(function () {
           window.location.href = "/menu_directory";
@@ -125,7 +136,7 @@ async function insertMenu() {
         type: "danger",
         z_index: 2000,
         icon: "fa fa-times me-1",
-        message: status_404
+        message: status_404,
       });
       setTimeout(function () {
         window.location.href = "/";
@@ -136,7 +147,7 @@ async function insertMenu() {
         type: "danger",
         z_index: 2000,
         icon: "fa fa-times me-1",
-        message: status_401
+        message: status_401,
       });
       setTimeout(function () {
         window.location.href = "/";
@@ -147,7 +158,7 @@ async function insertMenu() {
         type: "danger",
         z_index: 2000,
         icon: "fa fa-times me-1",
-        message: status_500
+        message: status_500,
       });
       setTimeout(function () {
         window.location.href = "/";

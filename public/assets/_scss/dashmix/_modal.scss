@@ -10,14 +10,14 @@
 // Modal Transitions
 .modal {
   &.fade .modal-dialog {
-    transition-duration: .4s;
+    transition-duration: 0.4s;
 
     &.modal-dialog-popin {
       transform: scale(1.25, 1.25);
     }
 
     &.modal-dialog-popout {
-      transform: scale(.75, .75);
+      transform: scale(0.75, 0.75);
     }
 
     &.modal-dialog-slideup {
@@ -33,11 +33,11 @@
     }
 
     &.modal-dialog-fromright {
-      transform: translateX(30%) rotate(10deg) scale(.75);
+      transform: translateX(30%) rotate(10deg) scale(0.75);
     }
 
     &.modal-dialog-fromleft {
-      transform: translateX(-30%) rotate(-10deg) scale(.75);
+      transform: translateX(-30%) rotate(-10deg) scale(0.75);
     }
   }
 

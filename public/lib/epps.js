@@ -50,7 +50,6 @@
 //     localStorage.setItem("bandwidthKeterangan", keterangan);
 //     localStorage.setItem("bandwidthSpeed", speedMbps.toFixed(2));
 
-
 //     // Tampilkan ikon koneksi
 //     document.getElementById("connection").innerHTML = `<i class="fa-solid fa-signal ${iconColor}"></i>`;
 //     document.getElementById("textConnection").innerHTML = `${keterangan} (${speedMbps.toFixed(2)} Mbps)`
@@ -63,13 +62,15 @@
 //   };
 //   xhr.send();
 // }
-authorize()
+authorize();
 async function authorize() {
   const path = window.location.pathname;
   if (path === "/") return; // Skip pengecekan untuk root path
   try {
-    const { dataMenu } = JSON.parse(sessionStorage.getItem("epps_session_menu_lm"))[0];
-    const pathExists = dataMenu.some(item => item.page?.trim() === path);
+    const { dataMenu } = JSON.parse(
+      sessionStorage.getItem("epps_session_menu_lm"),
+    )[0];
+    const pathExists = dataMenu.some((item) => item.page?.trim() === path);
     if (!pathExists) {
       window.location.href = "/";
       return;
@@ -95,7 +96,9 @@ function toggleDarkMode() {
   } else {
     Dashmix.layout("dark_mode_toggle");
     document.body.classList.remove("dark-mode");
-    document.getElementById("page-container").classList.remove("page-header-dark");
+    document
+      .getElementById("page-container")
+      .classList.remove("page-header-dark");
   }
   setTimeout(() => {
     location.reload();
@@ -110,11 +113,15 @@ function checkDarkMode() {
   if (isDarkMode) {
     document.body.classList.add("dark-mode");
     document.getElementById("page-container").classList.add("page-header-dark");
-    document.getElementById("iconNavigator").innerHTML = `<i class="fa fa-moon" id="dark-mode-toggler"></i>`;
+    document.getElementById("iconNavigator").innerHTML =
+      `<i class="fa fa-moon" id="dark-mode-toggler"></i>`;
   } else {
     document.body.classList.remove("dark-mode");
-    document.getElementById("page-container").classList.remove("page-header-dark");
-    document.getElementById("iconNavigator").innerHTML = `<i class="far fa-moon" id="dark-mode-toggler"></i>`;
+    document
+      .getElementById("page-container")
+      .classList.remove("page-header-dark");
+    document.getElementById("iconNavigator").innerHTML =
+      `<i class="far fa-moon" id="dark-mode-toggler"></i>`;
   }
 }
 function getCookie(name) {
@@ -138,27 +145,27 @@ let alertLogout;
 let purchase_request;
 let goods_receipt;
 let approval;
-let add
-let overload
-let select
-let done
-let cancel
-let loading
-let edit
-let required
-let status_500
-let status_404
-let status_401
-let worksite
-let action
-let approval_type
-let all
-let minutes
-let active
-let nonactive
-let employee_id
-let record
-let no_new_record
+let add;
+let overload;
+let select;
+let done;
+let cancel;
+let loading;
+let edit;
+let required;
+let status_500;
+let status_404;
+let status_401;
+let worksite;
+let action;
+let approval_type;
+let all;
+let minutes;
+let active;
+let nonactive;
+let employee_id;
+let record;
+let no_new_record;
 let notice_posting;
 let notice_delete;
 let notice_date_request;
@@ -175,10 +182,10 @@ let currency;
 let receivingLocations;
 let note;
 let master_coa;
-let mainmenu
-let number
-let select_access
-let expand_all
+let mainmenu;
+let number;
+let select_access;
+let expand_all;
 let no_item;
 let changepassword;
 let passwordnotmacth;
@@ -198,102 +205,102 @@ let pending_payment;
 let paid;
 let damaged;
 let retired_asset;
-let posting
-let lost
-let leasing
-let nonleasing
-let please_wait
-let process
-let minlength
-let company
-let hide_account
-let show
-let no_show
-let total
-let item_already_exists
-let status
-let message
-let dataa
-let no_fields
-let goods_issue
-let list_data
-let purchase_order
-let transaction_number
-let inn
-let out
-let transfer
-let giro
-let cheque
-let weak
-let enough
-let normal
-let good
-let fast
-let reconciliation
-let not_balance
-let close_warehouse
-let duplicate
-let coa_code
-let amount
-let vat
-let down_payment
-let remaining
-let partners
-let depreciation
-let meter
-let entisol
-let histosol
-let inceptisol
-let ultisol
-let mineral
-let mud
-let undulating
-let flat
-let hill
-let nucleus_estate
-let plasma_estate
-let auto_translate
-let working_day
-let holiday
-let abw
-let block
-let employee
-let work_results
-let harvest_area
-let brondolan
-let harvest_on_credit
-let normal_harvest
-let desktop
-let mobile
-let work_results_kg
-let harvest_incentive
-let extra_basis_panen
-let extra_basis_bonus
-let lebih_basis_rp
-let brondolan__rp
-let hour
-let minute
-let time_no_empty
-let trash
-let stagnation
-let breakdown
-let commercial_downtime
-let duplicate_machine
-let continu
-let preventive_maintenance
-let calibration
-let fabrication
-let corrective_maintenance
-let project
-let service
-let empoyee_approval
-let comparison_sheet
-let notice_done
-let closed
-let returnd
-let notice_return
-let estate
-let vehicle_number
+let posting;
+let lost;
+let leasing;
+let nonleasing;
+let please_wait;
+let process;
+let minlength;
+let company;
+let hide_account;
+let show;
+let no_show;
+let total;
+let item_already_exists;
+let status;
+let message;
+let dataa;
+let no_fields;
+let goods_issue;
+let list_data;
+let purchase_order;
+let transaction_number;
+let inn;
+let out;
+let transfer;
+let giro;
+let cheque;
+let weak;
+let enough;
+let normal;
+let good;
+let fast;
+let reconciliation;
+let not_balance;
+let close_warehouse;
+let duplicate;
+let coa_code;
+let amount;
+let vat;
+let down_payment;
+let remaining;
+let partners;
+let depreciation;
+let meter;
+let entisol;
+let histosol;
+let inceptisol;
+let ultisol;
+let mineral;
+let mud;
+let undulating;
+let flat;
+let hill;
+let nucleus_estate;
+let plasma_estate;
+let auto_translate;
+let working_day;
+let holiday;
+let abw;
+let block;
+let employee;
+let work_results;
+let harvest_area;
+let brondolan;
+let harvest_on_credit;
+let normal_harvest;
+let desktop;
+let mobile;
+let work_results_kg;
+let harvest_incentive;
+let extra_basis_panen;
+let extra_basis_bonus;
+let lebih_basis_rp;
+let brondolan__rp;
+let hour;
+let minute;
+let time_no_empty;
+let trash;
+let stagnation;
+let breakdown;
+let commercial_downtime;
+let duplicate_machine;
+let continu;
+let preventive_maintenance;
+let calibration;
+let fabrication;
+let corrective_maintenance;
+let project;
+let service;
+let empoyee_approval;
+let comparison_sheet;
+let notice_done;
+let closed;
+let returnd;
+let notice_return;
+let estate;
+let vehicle_number;
 
 async function content() {
   let language = await JSON.parse(getCookie("languageLM"));
@@ -302,7 +309,9 @@ async function content() {
   const jsonData = await response.json();
   await dataContent(jsonData);
   async function dataContent(data) {
-    filterLanguage = data.filter(filtercontent => filtercontent.language == language);
+    filterLanguage = data.filter(
+      (filtercontent) => filtercontent.language == language,
+    );
     home = await filterLanguage[0]["content"]["home"];
     mainMenu = await filterLanguage[0]["content"]["main_menu"];
     alertLogout = await filterLanguage[0]["content"]["alert_logout"];
@@ -311,49 +320,51 @@ async function content() {
     purchase_request = await filterLanguage[0]["content"]["purchase_request"];
     goods_receipt = await filterLanguage[0]["content"]["goods_receipt"];
     approval = await filterLanguage[0]["content"]["approval"];
-    add = await filterLanguage[0]["content"]["add"]
-    overload = await filterLanguage[0]["content"]["overload"]
-    select = await filterLanguage[0]["content"]["select"]
-    done = await filterLanguage[0]["content"]["done"]
-    cancel = await filterLanguage[0]["content"]["cancel"]
-    loading = await filterLanguage[0]["content"]["loading"]
-    edit = await filterLanguage[0]["content"]["edit"]
-    required = await filterLanguage[0]["content"]["required"]
-    status_500 = await filterLanguage[0]["content"]["status_500"]
-    status_404 = await filterLanguage[0]["content"]["status_404"]
-    status_401 = await filterLanguage[0]["content"]["status_401"]
-    approval = await filterLanguage[0]["content"]["approval"]
-    worksite = await filterLanguage[0]["content"]["worksite"]
-    action = await filterLanguage[0]["content"]["actions"]
-    approval_type = await filterLanguage[0]["content"]["approval_type"]
-    all = await filterLanguage[0]["content"]["all"]
-    minutes = await filterLanguage[0]["content"]["minutes"]
-    active = await filterLanguage[0]["content"]["active"]
-    nonactive = await filterLanguage[0]["content"]["nonactive"]
-    employee_id = await filterLanguage[0]["content"]["employee_id"]
-    record = await filterLanguage[0]["content"]["record"]
-    no_new_record = await filterLanguage[0]["content"]["no_new_record"]
+    add = await filterLanguage[0]["content"]["add"];
+    overload = await filterLanguage[0]["content"]["overload"];
+    select = await filterLanguage[0]["content"]["select"];
+    done = await filterLanguage[0]["content"]["done"];
+    cancel = await filterLanguage[0]["content"]["cancel"];
+    loading = await filterLanguage[0]["content"]["loading"];
+    edit = await filterLanguage[0]["content"]["edit"];
+    required = await filterLanguage[0]["content"]["required"];
+    status_500 = await filterLanguage[0]["content"]["status_500"];
+    status_404 = await filterLanguage[0]["content"]["status_404"];
+    status_401 = await filterLanguage[0]["content"]["status_401"];
+    approval = await filterLanguage[0]["content"]["approval"];
+    worksite = await filterLanguage[0]["content"]["worksite"];
+    action = await filterLanguage[0]["content"]["actions"];
+    approval_type = await filterLanguage[0]["content"]["approval_type"];
+    all = await filterLanguage[0]["content"]["all"];
+    minutes = await filterLanguage[0]["content"]["minutes"];
+    active = await filterLanguage[0]["content"]["active"];
+    nonactive = await filterLanguage[0]["content"]["nonactive"];
+    employee_id = await filterLanguage[0]["content"]["employee_id"];
+    record = await filterLanguage[0]["content"]["record"];
+    no_new_record = await filterLanguage[0]["content"]["no_new_record"];
     notice_posting = await filterLanguage[0]["content"]["notice_posting"];
     notice_delete = await filterLanguage[0]["content"]["notice_delete"];
     notice_done = await filterLanguage[0]["content"]["notice_done"];
-    notice_date_request = await filterLanguage[0]["content"]["notice_date_request"];
+    notice_date_request =
+      await filterLanguage[0]["content"]["notice_date_request"];
     request = await filterLanguage[0]["content"]["request"];
     waiting_approval = await filterLanguage[0]["content"]["waiting_approval"];
     approve = await filterLanguage[0]["content"]["approve"];
     finding_suppliers = await filterLanguage[0]["content"]["finding_suppliers"];
     reject = await filterLanguage[0]["content"]["reject"];
     minlengthchar = await filterLanguage[0]["content"]["minlengthchar"];
-    termofpayment = await filterLanguage[0]["content"]["term_of_payment"]
-    datepo = await filterLanguage[0]["content"]["date_po"]
-    deliveryDate = await filterLanguage[0]["content"]["delivery_date"]
-    currency = await filterLanguage[0]["content"]["currency"]
-    note = await filterLanguage[0]["content"]["note"]
-    master_coa = await filterLanguage[0]["content"]["master_coa"]
-    receivingLocations = await filterLanguage[0]["content"]["receiving_locations"]
-    mainmenu = await filterLanguage[0]["content"]["main_menu"]
+    termofpayment = await filterLanguage[0]["content"]["term_of_payment"];
+    datepo = await filterLanguage[0]["content"]["date_po"];
+    deliveryDate = await filterLanguage[0]["content"]["delivery_date"];
+    currency = await filterLanguage[0]["content"]["currency"];
+    note = await filterLanguage[0]["content"]["note"];
+    master_coa = await filterLanguage[0]["content"]["master_coa"];
+    receivingLocations =
+      await filterLanguage[0]["content"]["receiving_locations"];
+    mainmenu = await filterLanguage[0]["content"]["main_menu"];
     number = await filterLanguage[0]["content"]["number"];
-    expand_all = await filterLanguage[0]["content"]["expand_all"]
-    select_access = await filterLanguage[0]["content"]["select_access"]
+    expand_all = await filterLanguage[0]["content"]["expand_all"];
+    select_access = await filterLanguage[0]["content"]["select_access"];
     no_item = await filterLanguage[0]["content"]["no_item"];
     changepassword = await filterLanguage[0]["content"]["changepassword"];
     passwordnotmacth = await filterLanguage[0]["content"]["password_not_match"];
@@ -365,7 +376,8 @@ async function content() {
     cash = await filterLanguage[0]["content"]["cash"];
     credit = await filterLanguage[0]["content"]["credit"];
     user = await filterLanguage[0]["content"]["user"];
-    notif_qty_received = await filterLanguage[0]["content"]["notif_qty_received"];
+    notif_qty_received =
+      await filterLanguage[0]["content"]["notif_qty_received"];
     out_of_period = await filterLanguage[0]["content"]["out_of_period"];
     release = await filterLanguage[0]["content"]["release"];
     goods_received = await filterLanguage[0]["content"]["goods_received"];
@@ -385,7 +397,8 @@ async function content() {
     show = await filterLanguage[0]["content"]["show"];
     no_show = await filterLanguage[0]["content"]["no_show"];
     total = await filterLanguage[0]["content"]["total"];
-    item_already_exists = await filterLanguage[0]["content"]["item_already_exists"];
+    item_already_exists =
+      await filterLanguage[0]["content"]["item_already_exists"];
     status = await filterLanguage[0]["content"]["status"];
     message = await filterLanguage[0]["content"]["message"];
     dataa = await filterLanguage[0]["content"]["data"];
@@ -393,7 +406,8 @@ async function content() {
     goods_issue = await filterLanguage[0]["content"]["goods_issue"];
     list_data = await filterLanguage[0]["content"]["list_data"];
     purchase_order = await filterLanguage[0]["content"]["purchase_order"];
-    transaction_number = await filterLanguage[0]["content"]["transaction_number"];
+    transaction_number =
+      await filterLanguage[0]["content"]["transaction_number"];
     inn = await filterLanguage[0]["content"]["in"];
     out = await filterLanguage[0]["content"]["out"];
     giro = await filterLanguage[0]["content"]["giro"];
@@ -452,13 +466,16 @@ async function content() {
     trash = await filterLanguage[0]["content"]["delete"];
     stagnation = await filterLanguage[0]["content"]["stagnation"];
     breakdown = await filterLanguage[0]["content"]["breakdown"];
-    commercial_downtime = await filterLanguage[0]["content"]["commercial_downtime"];
+    commercial_downtime =
+      await filterLanguage[0]["content"]["commercial_downtime"];
     duplicate_machine = await filterLanguage[0]["content"]["duplicate_machine"];
     continu = await filterLanguage[0]["content"]["continue"];
     calibration = await filterLanguage[0]["content"]["calibration"];
-    preventive_maintenance = await filterLanguage[0]["content"]["preventive_maintenance"];
+    preventive_maintenance =
+      await filterLanguage[0]["content"]["preventive_maintenance"];
     fabrication = await filterLanguage[0]["content"]["fabrication"];
-    corrective_maintenance = await filterLanguage[0]["content"]["corrective_maintenance"];
+    corrective_maintenance =
+      await filterLanguage[0]["content"]["corrective_maintenance"];
     project = await filterLanguage[0]["content"]["project"];
     service = await filterLanguage[0]["content"]["service"];
     empoyee_approval = await filterLanguage[0]["content"]["empoyee_approval"];
@@ -468,16 +485,19 @@ async function content() {
     notice_return = await filterLanguage[0]["content"]["notice_return"];
     estate = await filterLanguage[0]["content"]["estate"];
     vehicle_number = await filterLanguage[0]["content"]["vehicle_number"];
-    document.getElementById("mainMenuNav").innerHTML = await filterLanguage[0]["content"]["main_menu"];
-    document.getElementById("homeNav").innerHTML = await filterLanguage[0]["content"]["home"];;
-    document.getElementById("pleaseWait").innerHTML = await filterLanguage[0]["content"]["please_wait"];;
+    document.getElementById("mainMenuNav").innerHTML =
+      await filterLanguage[0]["content"]["main_menu"];
+    document.getElementById("homeNav").innerHTML =
+      await filterLanguage[0]["content"]["home"];
+    document.getElementById("pleaseWait").innerHTML =
+      await filterLanguage[0]["content"]["please_wait"];
   }
 }
 async function keluar() {
   const modalEl = document.getElementById("loadingModal");
   loadingModalInstance = new bootstrap.Modal(modalEl, {
     keyboard: false,
-    backdrop: 'static'
+    backdrop: "static",
   });
   // }
   loadingModalInstance.show();
@@ -494,14 +514,18 @@ async function keluar() {
 }
 getePPSSessionMenu();
 async function getePPSSessionMenu() {
-  categoriesMenu = await JSON.parse(sessionStorage.getItem("epps_session_menu_lm"));
+  categoriesMenu = await JSON.parse(
+    sessionStorage.getItem("epps_session_menu_lm"),
+  );
   categories = categoriesMenu[0]["dataMenu"];
-  categories.filter(c => c.parent_id).forEach(c => {
-    const parent = categories.find(p => p.id_menu === c.parent_id);
-    parent.subCategories = parent.subCategories || [];
-    parent.subCategories.push(c);
-  });
-  categories = categories.filter(c => !c.parent_id);
+  categories
+    .filter((c) => c.parent_id)
+    .forEach((c) => {
+      const parent = categories.find((p) => p.id_menu === c.parent_id);
+      parent.subCategories = parent.subCategories || [];
+      parent.subCategories.push(c);
+    });
+  categories = categories.filter((c) => !c.parent_id);
   indexSidebarMenu =
     "\
                                                     <li class='nav-main-item'>\
@@ -521,8 +545,12 @@ async function getePPSSessionMenu() {
       "\
                                                     <li class='nav-main-item'>\
                                                         <a class='nav-main-link nav-main-link-submenu' data-toggle='submenu' aria-haspopup='true' aria-expanded='false' href='#'>\
-                                                        <i class='nav-main-link-icon " + iconlevel_1 + "'></i>\
-                                                        <span class='nav-main-link-name text-uppercase'>" + captionlevel_1 + "</span>\
+                                                        <i class='nav-main-link-icon " +
+      iconlevel_1 +
+      "'></i>\
+                                                        <span class='nav-main-link-name text-uppercase'>" +
+      captionlevel_1 +
+      "</span>\
                                                         </a>\
                                                       <ul class='nav-main-submenu'>";
     for (j in sublevel_1) {
@@ -531,7 +559,8 @@ async function getePPSSessionMenu() {
       pagelevel_2 = sublevel_1[j]["page"];
       sublevel_2 = sublevel_1[j]["subCategories"];
       if (pagelevel_2 == null || pagelevel_2 == "") {
-        navigasi_2 = "data-toggle='submenu' aria-haspopup='true' aria-expanded='false'";
+        navigasi_2 =
+          "data-toggle='submenu' aria-haspopup='true' aria-expanded='false'";
         iconsubmenu_2 = "nav-main-link-submenu";
       } else {
         navigasi_2 = "";
@@ -540,8 +569,16 @@ async function getePPSSessionMenu() {
       indexSidebarMenu +=
         "\
                                                           <li class='nav-main-item'>\
-                                                          <a class='nav-main-link " + iconsubmenu_2 + "' " + navigasi_2 + " href='" + pagelevel_2 + "' >\
-                                                          <span class='nav-main-link-name text-uppercase'>" + captionlevel_2 + "</span>\
+                                                          <a class='nav-main-link " +
+        iconsubmenu_2 +
+        "' " +
+        navigasi_2 +
+        " href='" +
+        pagelevel_2 +
+        "' >\
+                                                          <span class='nav-main-link-name text-uppercase'>" +
+        captionlevel_2 +
+        "</span>\
                                                           </a>\
                                                           <ul class='nav-main-submenu'>";
       for (k in sublevel_2) {
@@ -550,7 +587,8 @@ async function getePPSSessionMenu() {
         pagelevel_3 = sublevel_2[k]["page"];
         sublevel_3 = sublevel_2[k]["subCategories"];
         if (pagelevel_3 == "" || pagelevel_3 == null) {
-          navigasi_3 = "data-toggle='submenu' aria-haspopup='true' aria-expanded='false'";
+          navigasi_3 =
+            "data-toggle='submenu' aria-haspopup='true' aria-expanded='false'";
           iconsubmenu_3 = "nav-main-link-submenu";
         } else {
           navigasi_3 = "";
@@ -559,8 +597,16 @@ async function getePPSSessionMenu() {
         indexSidebarMenu +=
           "\
                                                           <li class='nav-main-item'>\
-                                                          <a class='nav-main-link " + iconsubmenu_3 + "' " + navigasi_3 + " href='" + pagelevel_3 + "'>\
-                                                          <span class='nav-main-link-name text-uppercase'>" + captionlevel_3 + "</span>\
+                                                          <a class='nav-main-link " +
+          iconsubmenu_3 +
+          "' " +
+          navigasi_3 +
+          " href='" +
+          pagelevel_3 +
+          "'>\
+                                                          <span class='nav-main-link-name text-uppercase'>" +
+          captionlevel_3 +
+          "</span>\
                                                           </a>\
                                                           <ul class='nav-main-submenu'>";
         for (l in sublevel_3) {
@@ -569,7 +615,8 @@ async function getePPSSessionMenu() {
           pagelevel_4 = sublevel_3[l]["page"];
           sublevel_4 = sublevel_3[l]["subCategories"];
           if (pagelevel_4 == "") {
-            navigasi_4 = "data-toggle='submenu' aria-haspopup='true' aria-expanded='false'";
+            navigasi_4 =
+              "data-toggle='submenu' aria-haspopup='true' aria-expanded='false'";
             iconsubmenu_4 = "nav-main-link-submenu";
           } else {
             navigasi_4 = "";
@@ -578,17 +625,27 @@ async function getePPSSessionMenu() {
           indexSidebarMenu +=
             "\
                                                             <li class='nav-main-item'>\
-                                                            <a class='nav-main-link " + iconsubmenu_4 + "' " + navigasi_4 + "  href='" + pagelevel_4 + "'>\
-                                                            <span class='nav-main-link-name text-uppercase'>" + captionlevel_4 + "</span>\
+                                                            <a class='nav-main-link " +
+            iconsubmenu_4 +
+            "' " +
+            navigasi_4 +
+            "  href='" +
+            pagelevel_4 +
+            "'>\
+                                                            <span class='nav-main-link-name text-uppercase'>" +
+            captionlevel_4 +
+            "</span>\
                                                             </a>\
                                                             <ul class='nav-main-submenu'>";
           for (m in sublevel_4) {
-            captionlevel_5 = sublevel_4[m]["menu_translations"][0]["translation"];
+            captionlevel_5 =
+              sublevel_4[m]["menu_translations"][0]["translation"];
             iconlevel_5 = sublevel_4[m]["icon"];
             pagelevel_5 = sublevel_4[m]["page"];
             sublevel_5 = sublevel_4[m]["subCategories"];
             if (pagelevel_5 == "") {
-              navigasi_5 = "data-toggle='submenu' aria-haspopup='true' aria-expanded='false'";
+              navigasi_5 =
+                "data-toggle='submenu' aria-haspopup='true' aria-expanded='false'";
               iconsubmenu_5 = "nav-main-link-submenu";
             } else {
               navigasi_5 = "";
@@ -597,21 +654,33 @@ async function getePPSSessionMenu() {
             indexSidebarMenu +=
               "\
                                                               <li class='nav-main-item'>\
-                                                              <a class='nav-main-link " + iconsubmenu_5 + "' " + navigasi_5 + " href='" + pagelevel_5 + "'>\
-                                                              <span class='nav-main-link-name text-uppercase'>" + captionlevel_5 + "</span>\
+                                                              <a class='nav-main-link " +
+              iconsubmenu_5 +
+              "' " +
+              navigasi_5 +
+              " href='" +
+              pagelevel_5 +
+              "'>\
+                                                              <span class='nav-main-link-name text-uppercase'>" +
+              captionlevel_5 +
+              "</span>\
                                                               </a>\
                                                               <ul class='nav-main-submenu'>";
           }
-          indexSidebarMenu += "                      </ul>\
+          indexSidebarMenu +=
+            "                      </ul>\
                                                             </li>";
         }
-        indexSidebarMenu += "                      </ul>\
+        indexSidebarMenu +=
+          "                      </ul>\
                                                           </li>";
       }
-      indexSidebarMenu += "                      </ul>\
+      indexSidebarMenu +=
+        "                      </ul>\
                                                         </li>";
     }
-    indexSidebarMenu += "\
+    indexSidebarMenu +=
+      "\
                                                       </ul>\
                                                     </li>";
   }
@@ -636,12 +705,14 @@ async function getePPSSessionNameEmplyee() {
 // }
 function ddmmyyyy(tanggal) {
   var bagianTanggal = tanggal.split("-");
-  var tanggalBaru = bagianTanggal[2] + "-" + bagianTanggal[1] + "-" + bagianTanggal[0];
+  var tanggalBaru =
+    bagianTanggal[2] + "-" + bagianTanggal[1] + "-" + bagianTanggal[0];
   return tanggalBaru;
 }
 function yyyymmdd(tanggal) {
   var bagianTanggal = tanggal.split("-");
-  var tanggalBaru = bagianTanggal[2] + "-" + bagianTanggal[1] + "-" + bagianTanggal[0];
+  var tanggalBaru =
+    bagianTanggal[2] + "-" + bagianTanggal[1] + "-" + bagianTanggal[0];
   return tanggalBaru;
 }
 function yyyymm(tanggal) {
@@ -668,7 +739,7 @@ async function selectLanguage() {
           type: "danger",
           z_index: 2000,
           icon: "fa fa-exclamation me-1",
-          message: overload
+          message: overload,
         });
         setTimeout(async function () {
           await keluar();
@@ -677,7 +748,7 @@ async function selectLanguage() {
       };
 
       var data = JSON.stringify({
-        language_POST: language
+        language_POST: language,
       });
 
       xhr.onloadend = async function () {
@@ -718,7 +789,7 @@ async function selectLanguage() {
             type: "danger",
             z_index: 2000,
             icon: "fa fa-times me-1",
-            message: status_404
+            message: status_404,
           });
           setTimeout(() => {
             window.location.href = "/";
@@ -729,7 +800,7 @@ async function selectLanguage() {
             type: "danger",
             z_index: 2000,
             icon: "fa fa-times me-1",
-            message: status_401
+            message: status_401,
           });
           setTimeout(() => {
             window.location.href = "/";
@@ -740,7 +811,7 @@ async function selectLanguage() {
             type: "danger",
             z_index: 2000,
             icon: "fa fa-times me-1",
-            message: status_500
+            message: status_500,
           });
           setTimeout(() => {
             window.location.href = "/";
@@ -758,7 +829,7 @@ async function selectLanguage() {
   });
 }
 async function autoTranslate(param) {
-  const text = document.getElementById('translate').value;
+  const text = document.getElementById("translate").value;
   var xhr = new XMLHttpRequest();
   var url = mainUrl + "translate";
   xhr.onloadstart = function () {
@@ -775,30 +846,29 @@ async function autoTranslate(param) {
       message: overload,
     });
     setTimeout(async function () {
-      await keluar()
+      await keluar();
     }, 3000);
   };
   var data = JSON.stringify({
     text: text,
-    targetLangs: param.map(item => item.description)
+    targetLangs: param.map((item) => item.description),
   });
   xhr.onloadend = async function () {
     if (this.readyState == 4 && this.status == 200) {
       var response = JSON.parse(xhr.response);
       if (response["success"] == true) {
-        var responseData = response["data"]
+        var responseData = response["data"];
         var values = Object.values(responseData);
         // console.log(param)
         // return false
         // var languageData = await param[0]["translations"]
         for (i = 0; i < param.length; i++) {
-          document.getElementById("language" + i).value = values[i]
+          document.getElementById("language" + i).value = values[i];
         }
         document.getElementById("loadTranslate").innerHTML = `
           <a id="doneBtn" type="submit" onclick='autoTranslate(${JSON.stringify(param)})' class="btn btn-primary">
             ${kapital(process)}
-          </a>`
-
+          </a>`;
       } else if (response["access"] == "failed") {
         message = response["message"];
         Dashmix.helpers("jq-notify", {
@@ -811,19 +881,34 @@ async function autoTranslate(param) {
           window.location.href = "/purchase_request_quotation";
         }, 3000);
       }
-    } if (this.status == 404) {
+    }
+    if (this.status == 404) {
       message = "data failed to load";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+    }
+    if (this.status == 401) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
-    } if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+    }
+    if (this.status == 500) {
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
@@ -845,7 +930,7 @@ async function dictionary(param) {
 
     var data = JSON.stringify({
       text: param,
-      targetLangs: language
+      targetLangs: language,
     });
 
     xhr.onloadend = function () {
@@ -884,57 +969,76 @@ async function table() {
   !(function () {
     class a {
       static initDataTables() {
-        jQuery.extend(jQuery.fn.dataTable.ext.classes, {
+        (jQuery.extend(jQuery.fn.dataTable.ext.classes, {
           sWrapper: "dataTables_wrapper dt-bootstrap5",
           sFilterInput: "form-control",
-          sLengthSelect: "form-select"
-        }), jQuery.extend(!0, jQuery.fn.dataTable.defaults, {
-          language: {
-            lengthMenu: "_MENU_",
-            search: "_INPUT_",
-            searchPlaceholder: "Search..",
-            info: "Page <strong>_PAGE_</strong> of <strong>_PAGES_</strong>",
-            paginate: {
-              first: '<i class="fa fa-angle-double-left"></i>',
-              previous: '<i class="fa fa-angle-left"></i>',
-              next: '<i class="fa fa-angle-right"></i>',
-              last: '<i class="fa fa-angle-double-right"></i>'
-            }
-          }
-        }), jQuery.extend(!0, jQuery.fn.DataTable.Buttons.defaults, {
-          dom: { button: { className: "btn btn-sm btn-primary" } }
-        }), jQuery(".js-dataTable-full").DataTable().destroy();
-        jQuery(".js-dataTable-full").DataTable({
+          sLengthSelect: "form-select",
+        }),
+          jQuery.extend(!0, jQuery.fn.dataTable.defaults, {
+            language: {
+              lengthMenu: "_MENU_",
+              search: "_INPUT_",
+              searchPlaceholder: "Search..",
+              info: "Page <strong>_PAGE_</strong> of <strong>_PAGES_</strong>",
+              paginate: {
+                first: '<i class="fa fa-angle-double-left"></i>',
+                previous: '<i class="fa fa-angle-left"></i>',
+                next: '<i class="fa fa-angle-right"></i>',
+                last: '<i class="fa fa-angle-double-right"></i>',
+              },
+            },
+          }),
+          jQuery.extend(!0, jQuery.fn.DataTable.Buttons.defaults, {
+            dom: { button: { className: "btn btn-sm btn-primary" } },
+          }),
+          jQuery(".js-dataTable-full").DataTable().destroy());
+        (jQuery(".js-dataTable-full").DataTable({
           pageLength: 10,
-          lengthMenu: [[10, 50, 100], [10, 50, 100]],
-          autoWidth: !1
-        }), jQuery(".js-dataTable-buttons").DataTable().destroy();
-        jQuery(".js-dataTable-buttons").DataTable({
+          lengthMenu: [
+            [10, 50, 100],
+            [10, 50, 100],
+          ],
+          autoWidth: !1,
+        }),
+          jQuery(".js-dataTable-buttons").DataTable().destroy());
+        (jQuery(".js-dataTable-buttons").DataTable({
           pageLength: 10,
-          lengthMenu: [[10, 50, 100], [10, 50, 100]],
+          lengthMenu: [
+            [10, 50, 100],
+            [10, 50, 100],
+          ],
           autoWidth: !1,
           buttons: ["copy", "csv", "excel", "pdf", "print"],
-          dom: "<'row'<'col-sm-12'<'text-center bg-body-light py-2 mb-2'B>>><'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>><'row'<'col-sm-12'tr>><'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>"
-        }), jQuery(".js-dataTable-full-pagination").DataTable().destroy();
-        jQuery(".js-dataTable-full-pagination").DataTable({
+          dom: "<'row'<'col-sm-12'<'text-center bg-body-light py-2 mb-2'B>>><'row'<'col-sm-12 col-md-6'l><'col-sm-12 col-md-6'f>><'row'<'col-sm-12'tr>><'row'<'col-sm-12 col-md-5'i><'col-sm-12 col-md-7'p>>",
+        }),
+          jQuery(".js-dataTable-full-pagination").DataTable().destroy());
+        (jQuery(".js-dataTable-full-pagination").DataTable({
           pagingType: "full_numbers",
           pageLength: 10,
-          lengthMenu: [[10, 50, 100], [10, 50, 100]],
-          autoWidth: !1
-        }), jQuery(".js-dataTable-simple").DataTable().destroy();
-        jQuery(".js-dataTable-simple").DataTable({
+          lengthMenu: [
+            [10, 50, 100],
+            [10, 50, 100],
+          ],
+          autoWidth: !1,
+        }),
+          jQuery(".js-dataTable-simple").DataTable().destroy());
+        (jQuery(".js-dataTable-simple").DataTable({
           pageLength: 5,
           lengthMenu: !1,
           searching: !1,
           autoWidth: !1,
-          dom: "<'row'<'col-sm-12'tr>><'row'<'col-sm-6'i><'col-sm-6'p>>"
-        }), jQuery(".js-dataTable-responsive").DataTable({
-          pagingType: "full_numbers",
-          pageLength: 10,
-          lengthMenu: [[10, 50, 100], [10, 50, 100]],
-          autoWidth: !1,
-          responsive: !0
-        });
+          dom: "<'row'<'col-sm-12'tr>><'row'<'col-sm-6'i><'col-sm-6'p>>",
+        }),
+          jQuery(".js-dataTable-responsive").DataTable({
+            pagingType: "full_numbers",
+            pageLength: 10,
+            lengthMenu: [
+              [10, 50, 100],
+              [10, 50, 100],
+            ],
+            autoWidth: !1,
+            responsive: !0,
+          }));
       }
       // static resetDataTables() {
       //   jQuery(".js-dataTable-full").DataTable().clear().draw();
@@ -1085,12 +1189,14 @@ function convertToMinutes(time) {
 //   };
 //   xhr.open("POST", url, true);
 //   xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
-//  
+//
 //   xhr.send(data);
 //   return false;
 // }
 function formatRupiah(money) {
-  return new Intl.NumberFormat("id-ID", { minimumFractionDigits: 0 }).format(money);
+  return new Intl.NumberFormat("id-ID", { minimumFractionDigits: 0 }).format(
+    money,
+  );
 }
 async function deleteFile(fileUrl) {
   const language = await JSON.parse(getCookie("languageLM"));
@@ -1101,7 +1207,7 @@ async function deleteFile(fileUrl) {
       z_index: 2000,
       type: "danger",
       icon: "fa fa-exclamation me-1",
-      message: overload
+      message: overload,
     });
     setTimeout(async function () {
       await keluar();
@@ -1109,7 +1215,7 @@ async function deleteFile(fileUrl) {
   };
   var data = JSON.stringify({
     language_POST: language,
-    delete_POST: fileUrl
+    delete_POST: fileUrl,
   });
   xhr.onloadend = async function () {
     if (this.readyState == 4 && this.status == 200) {
@@ -1120,7 +1226,7 @@ async function deleteFile(fileUrl) {
           z_index: 2000,
           type: "success",
           icon: "fa fa-check me-1",
-          message: message
+          message: message,
         });
       } else if (response["access"] == "failed") {
         message = response["message"];
@@ -1128,7 +1234,7 @@ async function deleteFile(fileUrl) {
           z_index: 2000,
           type: "danger",
           icon: "fa fa-times me-1",
-          message: message
+          message: message,
         });
         setTimeout(function () {
           window.location.href = "/purchase_request_quotation";
@@ -1137,19 +1243,31 @@ async function deleteFile(fileUrl) {
     }
     if (this.status == 404) {
       message = "data failed to load";
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_404 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_404,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
     }
     if (this.status == 401) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_401 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_401,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
     }
     if (this.status == 500) {
-      Dashmix.helpers("jq-notify", { type: "danger", z_index: 2000, message: status_500 });
+      Dashmix.helpers("jq-notify", {
+        type: "danger",
+        z_index: 2000,
+        message: status_500,
+      });
       setTimeout(function () {
         window.location.href = "/";
       }, 3000);
@@ -1161,10 +1279,10 @@ async function deleteFile(fileUrl) {
   xhr.send(data);
 }
 function unformatRupiah(formatted) {
-  if (typeof formatted === 'number') {
+  if (typeof formatted === "number") {
     return formatted;
   }
-  return Number(formatted.replace(/\./g, ''));
+  return Number(formatted.replace(/\./g, ""));
 }
 function customRound(number) {
   return Math.floor(number + 0.5);
@@ -1173,7 +1291,7 @@ function roundToNearest(value) {
   return Math.round(value / 1000) * 1000;
 }
 function typeformatRupiah(el) {
-  let angka = el.value.replace(/\./g, ''); // Hapus titik yang sudah ada
+  let angka = el.value.replace(/\./g, ""); // Hapus titik yang sudah ada
   if (!isNaN(angka)) {
     el.value = Number(angka).toLocaleString("id-ID"); // Format ke ribuan dengan titik
   } else {
@@ -1190,42 +1308,52 @@ function formatAccounting(money) {
   return money < 0 ? `(${formatted})` : formatted;
 }
 function formatTimestamp(ts) {
-  const [datePart, timePart] = ts.split(' ');
-  const [year, month, day] = datePart.split('-');
+  const [datePart, timePart] = ts.split(" ");
+  const [year, month, day] = datePart.split("-");
   return `${day}-${month}-${year} ${timePart}`;
 }
 function validateNumber(input) {
-  input.value = input.value.replace(/[^0-9]/g, ''); // hanya angka 0-9
+  input.value = input.value.replace(/[^0-9]/g, ""); // hanya angka 0-9
 }
 function validateDouble(input) {
-  input.value = input.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');// hanya angka 0-9
+  input.value = input.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1"); // hanya angka 0-9
 }
 var get_login = JSON.parse(getCookie("dataLogin"));
-var epps_session_menu_lm = JSON.parse(sessionStorage.getItem("epps_session_menu_lm"));
+var epps_session_menu_lm = JSON.parse(
+  sessionStorage.getItem("epps_session_menu_lm"),
+);
 if (get_login == null || epps_session_menu_lm == null) {
   window.location.href = "/login";
 }
 function formatDate(date) {
-  return [
-    String(date.getDate()).padStart(2, '0'),
-    String(date.getMonth() + 1).padStart(2, '0'),
-    date.getFullYear()
-  ].join('-') + ' ' +
+  return (
     [
-      String(date.getHours()).padStart(2, '0'),
-      String(date.getMinutes()).padStart(2, '0'),
-      String(date.getSeconds()).padStart(2, '0')
-    ].join(':');
+      String(date.getDate()).padStart(2, "0"),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      date.getFullYear(),
+    ].join("-") +
+    " " +
+    [
+      String(date.getHours()).padStart(2, "0"),
+      String(date.getMinutes()).padStart(2, "0"),
+      String(date.getSeconds()).padStart(2, "0"),
+    ].join(":")
+  );
 }
 function formatDateTime(dateStr) {
   const date = new Date(dateStr);
 
   return (
-    String(date.getUTCDate()).padStart(2, '0') + '-' +
-    String(date.getUTCMonth() + 1).padStart(2, '0') + '-' +
-    date.getUTCFullYear() + ' ' +
-    String(date.getUTCHours()).padStart(2, '0') + ':' +
-    String(date.getUTCMinutes()).padStart(2, '0') + ':' +
-    String(date.getUTCSeconds()).padStart(2, '0')
+    String(date.getUTCDate()).padStart(2, "0") +
+    "-" +
+    String(date.getUTCMonth() + 1).padStart(2, "0") +
+    "-" +
+    date.getUTCFullYear() +
+    " " +
+    String(date.getUTCHours()).padStart(2, "0") +
+    ":" +
+    String(date.getUTCMinutes()).padStart(2, "0") +
+    ":" +
+    String(date.getUTCSeconds()).padStart(2, "0")
   );
 }

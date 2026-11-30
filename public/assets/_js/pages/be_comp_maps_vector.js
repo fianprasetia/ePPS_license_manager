@@ -6,21 +6,21 @@
 
 // Set default options for all maps
 let mapOptions = {
-  map: '',
-  backgroundColor: '#ffffff',
+  map: "",
+  backgroundColor: "#ffffff",
   regionStyle: {
     initial: {
-      fill: '#1F75D5',
-      'fill-opacity': 1,
-      stroke: 'none',
-      'stroke-width': 0,
-      'stroke-opacity': 1
+      fill: "#1F75D5",
+      "fill-opacity": 1,
+      stroke: "none",
+      "stroke-width": 0,
+      "stroke-opacity": 1,
     },
     hover: {
-      'fill-opacity': .8,
-      cursor: 'pointer'
-    }
-  }
+      "fill-opacity": 0.8,
+      cursor: "pointer",
+    },
+  },
 };
 
 // jVectorMap, for more examples you can check out http://jvectormap.com/documentation/
@@ -31,10 +31,10 @@ class pageCompMapsVector {
    */
   static initMapWorld() {
     // Set Active Map
-    mapOptions['map'] = 'world_mill_en';
+    mapOptions["map"] = "world_mill_en";
 
     // Init Map
-    jQuery('.js-vector-map-world').vectorMap(mapOptions);
+    jQuery(".js-vector-map-world").vectorMap(mapOptions);
   }
 
   /*
@@ -43,10 +43,10 @@ class pageCompMapsVector {
    */
   static initMapEurope() {
     // Set Active Map
-    mapOptions['map'] = 'europe_mill_en';
+    mapOptions["map"] = "europe_mill_en";
 
     // Init Map
-    jQuery('.js-vector-map-europe').vectorMap(mapOptions);
+    jQuery(".js-vector-map-europe").vectorMap(mapOptions);
   }
 
   /*
@@ -55,10 +55,10 @@ class pageCompMapsVector {
    */
   static initMapUsa() {
     // Set Active Map
-    mapOptions['map'] = 'us_aea_en';
+    mapOptions["map"] = "us_aea_en";
 
     // Init Map
-    jQuery('.js-vector-map-usa').vectorMap(mapOptions);
+    jQuery(".js-vector-map-usa").vectorMap(mapOptions);
   }
 
   /*
@@ -67,10 +67,10 @@ class pageCompMapsVector {
    */
   static initMapIndia() {
     // Set Active Map
-    mapOptions['map'] = 'in_mill_en';
+    mapOptions["map"] = "in_mill_en";
 
     // Init Map
-    jQuery('.js-vector-map-india').vectorMap(mapOptions);
+    jQuery(".js-vector-map-india").vectorMap(mapOptions);
   }
 
   /*
@@ -79,10 +79,10 @@ class pageCompMapsVector {
    */
   static initMapChina() {
     // Set Active Map
-    mapOptions['map'] = 'cn_mill_en';
+    mapOptions["map"] = "cn_mill_en";
 
     // Init Map
-    jQuery('.js-vector-map-china').vectorMap(mapOptions);
+    jQuery(".js-vector-map-china").vectorMap(mapOptions);
   }
 
   /*
@@ -91,10 +91,10 @@ class pageCompMapsVector {
    */
   static initMapAustralia() {
     // Set Active Map
-    mapOptions['map'] = 'au_mill_en';
+    mapOptions["map"] = "au_mill_en";
 
     // Init Map
-    jQuery('.js-vector-map-australia').vectorMap(mapOptions);
+    jQuery(".js-vector-map-australia").vectorMap(mapOptions);
   }
 
   /*
@@ -103,10 +103,10 @@ class pageCompMapsVector {
    */
   static initMapSouthAfrica() {
     // Set Active Map
-    mapOptions['map'] = 'za_mill_en';
+    mapOptions["map"] = "za_mill_en";
 
     // Init Map
-    jQuery('.js-vector-map-south-africa').vectorMap(mapOptions);
+    jQuery(".js-vector-map-south-africa").vectorMap(mapOptions);
   }
 
   /*
@@ -115,10 +115,10 @@ class pageCompMapsVector {
    */
   static initMapFrance() {
     // Set Active Map
-    mapOptions['map'] = 'fr_mill_en';
+    mapOptions["map"] = "fr_mill_en";
 
     // Init Map
-    jQuery('.js-vector-map-france').vectorMap(mapOptions);
+    jQuery(".js-vector-map-france").vectorMap(mapOptions);
   }
 
   /*
@@ -127,10 +127,10 @@ class pageCompMapsVector {
    */
   static initMapGermany() {
     // Set Active Map
-    mapOptions['map'] = 'de_mill_en';
+    mapOptions["map"] = "de_mill_en";
 
     // Init Map
-    jQuery('.js-vector-map-germany').vectorMap(mapOptions);
+    jQuery(".js-vector-map-germany").vectorMap(mapOptions);
   }
 
   /*

@@ -2040,33 +2040,33 @@ class pageIcons {
     ];
 
     // Grab icon containers
-    let regularContainer = document.getElementById('regular-container');
-    let solidContainer = document.getElementById('solid-container');
-    let brandsContainer = document.getElementById('brands-container');
+    let regularContainer = document.getElementById("regular-container");
+    let solidContainer = document.getElementById("solid-container");
+    let brandsContainer = document.getElementById("brands-container");
 
     // Set icons counters
-    document.getElementById('regular-counter').innerText = regularList.length;
-    document.getElementById('solid-counter').innerText = solidList.length;
-    document.getElementById('brands-counter').innerText = brandsList.length;
+    document.getElementById("regular-counter").innerText = regularList.length;
+    document.getElementById("solid-counter").innerText = solidList.length;
+    document.getElementById("brands-counter").innerText = brandsList.length;
 
     // Add regular icons
-    regularList.forEach(icon => {
+    regularList.forEach((icon) => {
       // Create icon element
-      let iconRegularDiv = document.createElement('div');
-      let iconRegularP = document.createElement('p');
-      let iconRegularI = document.createElement('i');
-      let iconRegularCode = document.createElement('code');
+      let iconRegularDiv = document.createElement("div");
+      let iconRegularP = document.createElement("p");
+      let iconRegularI = document.createElement("i");
+      let iconRegularCode = document.createElement("code");
 
       // Set up elements
-      iconRegularDiv.classList.add('col');
-      iconRegularDiv.classList.add('col-sm-6');
-      iconRegularDiv.classList.add('col-lg-4');
-      iconRegularDiv.classList.add('col-xl-3');
+      iconRegularDiv.classList.add("col");
+      iconRegularDiv.classList.add("col-sm-6");
+      iconRegularDiv.classList.add("col-lg-4");
+      iconRegularDiv.classList.add("col-xl-3");
 
-      iconRegularI.classList.add('far');
-      iconRegularI.classList.add('fa-2x');
-      iconRegularI.classList.add('fa-' + icon);
-      
+      iconRegularI.classList.add("far");
+      iconRegularI.classList.add("fa-2x");
+      iconRegularI.classList.add("fa-" + icon);
+
       iconRegularP.appendChild(iconRegularI);
 
       iconRegularCode.innerText = icon;
@@ -2079,23 +2079,23 @@ class pageIcons {
     });
 
     // Add solid icons
-    solidList.forEach(icon => {
+    solidList.forEach((icon) => {
       // Create icon element
-      let iconSolidDiv = document.createElement('div');
-      let iconSolidP = document.createElement('p');
-      let iconSolidI = document.createElement('i');
-      let iconSolidCode = document.createElement('code');
+      let iconSolidDiv = document.createElement("div");
+      let iconSolidP = document.createElement("p");
+      let iconSolidI = document.createElement("i");
+      let iconSolidCode = document.createElement("code");
 
       // Set up elements
-      iconSolidDiv.classList.add('col');
-      iconSolidDiv.classList.add('col-sm-6');
-      iconSolidDiv.classList.add('col-lg-4');
-      iconSolidDiv.classList.add('col-xl-3');
+      iconSolidDiv.classList.add("col");
+      iconSolidDiv.classList.add("col-sm-6");
+      iconSolidDiv.classList.add("col-lg-4");
+      iconSolidDiv.classList.add("col-xl-3");
 
-      iconSolidI.classList.add('fa');
-      iconSolidI.classList.add('fa-2x');
-      iconSolidI.classList.add('fa-' + icon);
-      
+      iconSolidI.classList.add("fa");
+      iconSolidI.classList.add("fa-2x");
+      iconSolidI.classList.add("fa-" + icon);
+
       iconSolidP.appendChild(iconSolidI);
 
       iconSolidCode.innerText = icon;
@@ -2108,23 +2108,23 @@ class pageIcons {
     });
 
     // Add brands icons
-    brandsList.forEach(icon => {
+    brandsList.forEach((icon) => {
       // Create icon element
-      let iconBrandsDiv = document.createElement('div');
-      let iconBrandsP = document.createElement('p');
-      let iconBrandsI = document.createElement('i');
-      let iconBrandsCode = document.createElement('code');
+      let iconBrandsDiv = document.createElement("div");
+      let iconBrandsP = document.createElement("p");
+      let iconBrandsI = document.createElement("i");
+      let iconBrandsCode = document.createElement("code");
 
       // Set up elements
-      iconBrandsDiv.classList.add('col');
-      iconBrandsDiv.classList.add('col-sm-6');
-      iconBrandsDiv.classList.add('col-lg-4');
-      iconBrandsDiv.classList.add('col-xl-3');
+      iconBrandsDiv.classList.add("col");
+      iconBrandsDiv.classList.add("col-sm-6");
+      iconBrandsDiv.classList.add("col-lg-4");
+      iconBrandsDiv.classList.add("col-xl-3");
 
-      iconBrandsI.classList.add('fab');
-      iconBrandsI.classList.add('fa-2x');
-      iconBrandsI.classList.add('fa-' + icon);
-      
+      iconBrandsI.classList.add("fab");
+      iconBrandsI.classList.add("fa-2x");
+      iconBrandsI.classList.add("fa-" + icon);
+
       iconBrandsP.appendChild(iconBrandsI);
 
       iconBrandsCode.innerText = icon;
@@ -2142,29 +2142,31 @@ class pageIcons {
    *
    */
   static iconSearch() {
-    let searchItems = document.querySelectorAll('.js-icon-list > div > code');
-    let searchForm = document.querySelector('.js-form-icon-search');
-    let searchInput = document.querySelector('.js-icon-search');
-    let searchValue = '';
+    let searchItems = document.querySelectorAll(".js-icon-list > div > code");
+    let searchForm = document.querySelector(".js-form-icon-search");
+    let searchInput = document.querySelector(".js-icon-search");
+    let searchValue = "";
 
     // Disable form submission
-    searchForm.addEventListener('submit', e => e.preventDefault());
+    searchForm.addEventListener("submit", (e) => e.preventDefault());
 
     // When user types
-    searchInput.addEventListener('keyup', e => {
+    searchInput.addEventListener("keyup", (e) => {
       searchValue = searchInput.value;
 
-      if (searchValue.length > 2) { // If ore than 2 characters, search the icons
-        searchItems.forEach(item => {
+      if (searchValue.length > 2) {
+        // If ore than 2 characters, search the icons
+        searchItems.forEach((item) => {
           if (item.textContent.includes(searchValue)) {
-            item.parentNode.classList.remove('d-none');
+            item.parentNode.classList.remove("d-none");
           } else {
-            item.parentNode.classList.add('d-none');
+            item.parentNode.classList.add("d-none");
           }
         });
-      } else if (searchValue.length === 0) { // If text was deleted, show all icons
-        searchItems.forEach(item => {
-          item.parentNode.classList.remove('d-none');
+      } else if (searchValue.length === 0) {
+        // If text was deleted, show all icons
+        searchItems.forEach((item) => {
+          item.parentNode.classList.remove("d-none");
         });
       }
     });

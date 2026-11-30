@@ -9,9 +9,9 @@
 
 .ribbon-box {
   position: absolute;
-  top: .75rem;
+  top: 0.75rem;
   right: 0;
-  padding: 0 .75rem;
+  padding: 0 0.75rem;
   height: 2rem;
   line-height: 2rem;
   z-index: 5;
@@ -24,14 +24,14 @@
     display: block;
     width: 0;
     height: 0;
-    content: '';
+    content: "";
   }
 }
 
 // Bookmark variation
 .ribbon-bookmark {
   .ribbon-box {
-    padding-left: .625rem;
+    padding-left: 0.625rem;
     border-radius: 0 !important;
   }
 
@@ -40,7 +40,7 @@
     right: 100%;
     height: 2rem;
     border: 1rem solid;
-    border-left-width: .625rem;
+    border-left-width: 0.625rem;
     border-right-width: 0;
   }
 }
@@ -48,10 +48,10 @@
 // Modern variation
 .ribbon-modern {
   .ribbon-box {
-    top: .75rem;
-    right: -.5rem;
-    padding-left: .75rem;
-    padding-right: .75rem;
+    top: 0.75rem;
+    right: -0.5rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
     border-radius: $border-radius !important;
   }
 
@@ -72,21 +72,21 @@
 
   &.ribbon-bookmark {
     .ribbon-box {
-      padding-left: .75rem;
-      padding-right: .625rem;
+      padding-left: 0.75rem;
+      padding-right: 0.625rem;
     }
 
     .ribbon-box::before {
       right: auto;
       left: 100%;
       border-left-width: 0;
-      border-right-width: .625rem;
+      border-right-width: 0.625rem;
     }
   }
 
   &.ribbon-modern {
     .ribbon-box {
-      left: -.5rem;
+      left: -0.5rem;
     }
   }
 }
@@ -94,7 +94,7 @@
 .ribbon-bottom {
   .ribbon-box {
     top: auto;
-    bottom: .75rem;
+    bottom: 0.75rem;
   }
 }
 
@@ -130,17 +130,17 @@
 .ribbon-glass {
   .ribbon-box {
     color: $white;
-    background-color: rgba(255,255,255,.4);
+    background-color: rgba(255, 255, 255, 0.4);
   }
 
   &.ribbon-bookmark {
     .ribbon-box::before {
-      border-color: rgba(255,255,255,.4);
+      border-color: rgba(255, 255, 255, 0.4);
       border-left-color: transparent;
     }
 
     &.ribbon-left .ribbon-box::before {
-      border-color: rgba(255,255,255,.4);
+      border-color: rgba(255, 255, 255, 0.4);
       border-right-color: transparent;
     }
   }

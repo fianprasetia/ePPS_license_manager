@@ -12,56 +12,56 @@ class pageInstallation {
    */
   static initValidationInstallation() {
     // Load default options for jQuery Validation plugin
-    Dashmix.helpers('jq-validation');
+    Dashmix.helpers("jq-validation");
 
     // Init Form Validation
-    jQuery('.js-validation-installation').validate({
+    jQuery(".js-validation-installation").validate({
       rules: {
-        'install-db-name': {
-          required: true
-        },
-        'install-db-username': {
-          required: true
-        },
-        'install-db-password': {
-          required: true
-        },
-        'install-admin-email': {
+        "install-db-name": {
           required: true,
-          emailWithDot: true
         },
-        'install-admin-password': {
+        "install-db-username": {
           required: true,
-          minlength: 5
         },
-        'install-admin-password-confirm': {
+        "install-db-password": {
           required: true,
-          equalTo: '#install-admin-password'
-        }
+        },
+        "install-admin-email": {
+          required: true,
+          emailWithDot: true,
+        },
+        "install-admin-password": {
+          required: true,
+          minlength: 5,
+        },
+        "install-admin-password-confirm": {
+          required: true,
+          equalTo: "#install-admin-password",
+        },
       },
       messages: {
-        'install-db-name': {
-          required: 'Please provide the name of your database'
+        "install-db-name": {
+          required: "Please provide the name of your database",
         },
-        'install-db-username': {
-          required: 'Please provide the username with access to your database'
+        "install-db-username": {
+          required: "Please provide the username with access to your database",
         },
-        'install-db-password': {
-          required: 'Please provide the password of your database user'
+        "install-db-password": {
+          required: "Please provide the password of your database user",
         },
-        'install-admin-email': {
-          required: 'Please enter your email'
+        "install-admin-email": {
+          required: "Please enter your email",
         },
-        'install-admin-password': {
-          required: 'Please provide a password',
-          minlength: 'Your password must be at least 5 characters long'
+        "install-admin-password": {
+          required: "Please provide a password",
+          minlength: "Your password must be at least 5 characters long",
         },
-        'install-admin-password-confirm': {
-          required: 'Please provide a password',
-          minlength: 'Your password must be at least 5 characters long',
-          equalTo: 'Please enter the same password as above'
-        }
-      }
+        "install-admin-password-confirm": {
+          required: "Please provide a password",
+          minlength: "Your password must be at least 5 characters long",
+          equalTo: "Please enter the same password as above",
+        },
+      },
     });
   }
 

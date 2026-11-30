@@ -12,12 +12,12 @@ class pageCompImageCropper {
    */
   static initImageCropper() {
     // Get Image Container
-    let image = document.getElementById('js-img-cropper');
+    let image = document.getElementById("js-img-cropper");
 
     // Set Options
     Cropper.setDefaults({
       aspectRatio: 4 / 3,
-      preview: '.js-img-cropper-preview'
+      preview: ".js-img-cropper-preview",
     });
 
     // Init Image Cropper
@@ -28,15 +28,15 @@ class pageCompImageCropper {
         // Since this event is fired each time you set the crop section, you could also use getData()
         // method on demand. Please check out https://fengyuanchen.github.io/cropperjs/ for more info
         // console.log(e.detail);
-      }
+      },
     });
 
     // Mini Cropper API
-    document.querySelectorAll('[data-toggle="cropper"]').forEach(btn => {
-      btn.addEventListener('click', e => {
+    document.querySelectorAll('[data-toggle="cropper"]').forEach((btn) => {
+      btn.addEventListener("click", (e) => {
         let method = btn.dataset.method || false;
         let option = btn.dataset.option || false;
-  
+
         // Method selection with object literals
         let cropperAPI = {
           zoom: () => {
@@ -50,11 +50,11 @@ class pageCompImageCropper {
           },
           scaleX: () => {
             cropper.scaleX(option);
-            btn.dataset.option = -(option);
+            btn.dataset.option = -option;
           },
           scaleY: () => {
             cropper.scaleY(option);
-            btn.dataset.option = -(option);
+            btn.dataset.option = -option;
           },
           setAspectRatio: () => {
             cropper.setAspectRatio(option);
@@ -64,9 +64,9 @@ class pageCompImageCropper {
           },
           clear: () => {
             cropper.clear();
-          }
+          },
         };
-  
+
         // If method exists, execute it
         if (cropperAPI[method]) {
           cropperAPI[method]();

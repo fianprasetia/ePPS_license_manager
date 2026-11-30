@@ -11,48 +11,48 @@ class pageAuthSignUp {
    */
   static initValidation() {
     // Load default options for jQuery Validation plugin
-    Dashmix.helpers('jq-validation');
+    Dashmix.helpers("jq-validation");
 
     // Init Form Validation
-    jQuery('.js-validation-signup').validate({
+    jQuery(".js-validation-signup").validate({
       rules: {
-        'signup-username': {
+        "signup-username": {
           required: true,
-          minlength: 3
+          minlength: 3,
         },
-        'signup-email': {
+        "signup-email": {
           required: true,
-          emailWithDot: true
+          emailWithDot: true,
         },
-        'signup-password': {
+        "signup-password": {
           required: true,
-          minlength: 5
+          minlength: 5,
         },
-        'signup-password-confirm': {
+        "signup-password-confirm": {
           required: true,
-          equalTo: '#signup-password'
+          equalTo: "#signup-password",
         },
-        'signup-terms': {
-          required: true
-        }
+        "signup-terms": {
+          required: true,
+        },
       },
       messages: {
-        'signup-username': {
-          required: 'Please enter a username',
-          minlength: 'Your username must consist of at least 3 characters'
+        "signup-username": {
+          required: "Please enter a username",
+          minlength: "Your username must consist of at least 3 characters",
         },
-        'signup-email': 'Please enter a valid email address',
-        'signup-password': {
-          required: 'Please provide a password',
-          minlength: 'Your password must be at least 5 characters long'
+        "signup-email": "Please enter a valid email address",
+        "signup-password": {
+          required: "Please provide a password",
+          minlength: "Your password must be at least 5 characters long",
         },
-        'signup-password-confirm': {
-          required: 'Please provide a password',
-          minlength: 'Your password must be at least 5 characters long',
-          equalTo: 'Please enter the same password as above'
+        "signup-password-confirm": {
+          required: "Please provide a password",
+          minlength: "Your password must be at least 5 characters long",
+          equalTo: "Please enter the same password as above",
         },
-        'signup-terms': 'You must agree to the service terms!'
-      }
+        "signup-terms": "You must agree to the service terms!",
+      },
     });
   }
 

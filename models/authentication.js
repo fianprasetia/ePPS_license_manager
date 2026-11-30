@@ -1,7 +1,7 @@
 var koneksi = require("../config/database");
 const Sequelize = require("sequelize");
 const menu = require("./menu");
-const authentication= koneksi.define(
+const authentication = koneksi.define(
   "authentication",
   {
     username: {
@@ -9,25 +9,25 @@ const authentication= koneksi.define(
       allowNull: false,
       references: {
         model: "user_login",
-        key: "username"
+        key: "username",
       },
       onDelete: "Cascade",
-      onUpdate: "Cascade"
+      onUpdate: "Cascade",
     },
     id_menu: {
       type: Sequelize.INTEGER,
       allowNull: false,
       references: {
         model: "menu",
-        key: "id_menu"
+        key: "id_menu",
       },
       onDelete: "Cascade",
-      onUpdate: "Cascade"
+      onUpdate: "Cascade",
     },
   },
   {
     freezeTableName: true,
-  }
+  },
 );
 authentication.belongsTo(menu, { foreignKey: "id_menu" });
 module.exports = authentication;
