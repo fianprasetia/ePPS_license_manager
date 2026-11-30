@@ -24,4 +24,4 @@ jobs:
           source: "./"
           target: "/home/license_manager"
           script: |
-            pm2 restart
+            pm2 restart all
