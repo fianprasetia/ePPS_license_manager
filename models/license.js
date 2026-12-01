@@ -5,20 +5,20 @@ const license = koneksi.define(
   "license",
   {
     code_license: {
-      type: Sequelize.STRING(100),
+      type: Sequelize.STRING,
       primaryKey: true,
       // field: "license_id",
     },
     client_name: {
-      type: Sequelize.STRING(20),
+      type: Sequelize.STRING,
       allowNull: false,
     },
     client_code: {
-      type: Sequelize.STRING(20),
+      type: Sequelize.STRING,
       allowNull: false,
     },
     status: {
-      type: Sequelize.STRING(20),
+      type: Sequelize.STRING,
       allowNull: false,
     },
     max_installations: {
