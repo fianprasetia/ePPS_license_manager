@@ -113,7 +113,7 @@ controller.insertLicense = async function (req, res) {
     }
 
     await transaction.commit();
-    return responseHelper.created(res, messages[language]?.insertData);
+    return responseHelper.success(res, messages[language]?.insertData);
 
     async function insertLicense() {
       return await model.license.create(

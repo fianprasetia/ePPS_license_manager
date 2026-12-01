@@ -87,11 +87,9 @@ async function insertLicense() {
   // ==========================================
   var xhr = new XMLHttpRequest();
   var url = mainUrl + "license/insert";
-
   xhr.onloadstart = function () {
-    document.getElementById("load").innerHTML = "<button class='btn btn-hero btn-primary shadow' type='button' disabled>" + "<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>" + loading + "...</button>";
+    document.getElementById("load").innerHTML = "<button class='btn btn-hero btn-primary shadow' type='button' disabled>" + "<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span> " + loading + "...</button>";
   };
-
   xhr.onerror = function () {
     Dashmix.helpers("jq-notify", {
       z_index: 2000,
@@ -121,7 +119,6 @@ async function insertLicense() {
   xhr.onloadend = function () {
     if (this.readyState == 4 && this.status == 200) {
       var responseLogin = JSON.parse(xhr.response);
-
       if (responseLogin["success"] == true) {
         message = responseLogin["message"];
 
@@ -153,7 +150,6 @@ async function insertLicense() {
 
     if (this.status == 404) {
       message = "data failed to load";
-
       Dashmix.helpers("jq-notify", {
         type: "danger",
         z_index: 2000,
@@ -192,7 +188,6 @@ async function insertLicense() {
 
   xhr.open("POST", url, true);
   xhr.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
-
   xhr.send(data);
 
   return false;
