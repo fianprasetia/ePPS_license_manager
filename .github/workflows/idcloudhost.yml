@@ -7,28 +7,33 @@ on:
 
 jobs:
   deploy:
+    name: Deploy to Production
     runs-on: ubuntu-latest
+
+    # Pastikan hanya main yang dapat melakukan deployment
+    if: github.ref == 'refs/heads/main'
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
-    - name: Upload files via SFTP
-      uses: appleboy/scp-action@v0.1.7
-      with:
-        host: ${{ secrets.SSH_HOST_IDCLOUDHOST_PROD }}
-        username: ${{ secrets.SSH_USER_IDCLOUDHOST_PROD }}
-        password: ${{ secrets.SSH_PASSWORD_IDCLOUDHOST_PROD }}
-        source: ./
-        target: "/home/license_manager"
-    
-    - name: Restart PM2
-      uses: appleboy/ssh-action@v1.2.2
-      with:
-           host: ${{ secrets.SSH_HOST_IDCLOUDHOST_PROD }}
-           username: ${{ secrets.SSH_USER_IDCLOUDHOST_PROD }}
-           password: ${{ secrets.SSH_PASSWORD_IDCLOUDHOST_PROD }}
-           port: ${{ secrets.SSH_PORT_IDCLOUDHOST_PROD }}
-           script: |
-            cd ./
+      - name: Upload files via SFTP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST_IDCLOUDHOST_PROD }}
+          username: ${{ secrets.SSH_USER_IDCLOUDHOST_PROD }}
+          password: ${{ secrets.SSH_PASSWORD_IDCLOUDHOST_PROD }}
+          port: ${{ secrets.SSH_PORT_IDCLOUDHOST_PROD }}
+          source: "./"
+          target: "/home/license_manager"
+
+      - name: Restart PM2
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.SSH_HOST_IDCLOUDHOST_PROD }}
+          username: ${{ secrets.SSH_USER_IDCLOUDHOST_PROD }}
+          password: ${{ secrets.SSH_PASSWORD_IDCLOUDHOST_PROD }}
+          port: ${{ secrets.SSH_PORT_IDCLOUDHOST_PROD }}
+          script: |
+            cd /home/license_manager
             pm2 restart all
