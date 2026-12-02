@@ -1,3 +1,4 @@
+
 name: Deploy via SFTP (Idcloudhost PROD)
 
 on:
@@ -26,14 +27,5 @@ jobs:
           port: ${{ secrets.SSH_PORT_IDCLOUDHOST_PROD }}
           source: "./"
           target: "/home/license_manager"
-
-      - name: Restart PM2
-        uses: appleboy/ssh-action@v1.2.2
-        with:
-          host: ${{ secrets.SSH_HOST_IDCLOUDHOST_PROD }}
-          username: ${{ secrets.SSH_USER_IDCLOUDHOST_PROD }}
-          password: ${{ secrets.SSH_PASSWORD_IDCLOUDHOST_PROD }}
-          port: ${{ secrets.SSH_PORT_IDCLOUDHOST_PROD }}
           script: |
-            cd /home/license_manager
             pm2 restart all
